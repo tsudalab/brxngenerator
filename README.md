@@ -1,472 +1,431 @@
-# brxngenerator Instructions & User Guide
-
-**Binary Variational Autoencoder for Molecular Synthesis Route Generation**
-
-A consolidated Python package for generating novel molecules and synthesis routes using binary VAE with molecular optimization capabilities.
-
-## 🚀 Overview
-
-brxngenerator combines cutting-edge machine learning with computational chemistry to:
-
-- **Generate novel molecular structures** using binary latent representations
-- **Optimize molecular properties** (QED, logP, synthetic accessibility)
-- **Design synthesis routes** with template-based reaction planning
-- **Evaluate generation quality** with comprehensive metrics
-
-### Key Features
-
-- ✨ **Binary VAE Architecture**: Discrete latent space for improved molecular generation
-- 🧪 **Chemistry Integration**: RDKit-based molecular validation and property computation
-- 🎯 **Property Optimization**: Gurobi-based QUBO optimization for molecular properties
-- 📊 **Comprehensive Metrics**: MOSES-compatible evaluation with novelty, uniqueness, and SA scoring
-- 🖥️ **Multi-Device Support**: CUDA, MPS (Apple Silicon), and CPU compatibility
-- ⚡ **Optimized Training**: Mixed precision, early stopping, and progress tracking
-
-## 📦 Installation
-
-### Prerequisites
-
-```bash
-# Python 3.8+ required
-conda create -n brxngenerator python=3.8
-conda activate brxngenerator
-```
-
-### Core Dependencies
-
-```bash
-# Essential packages
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-pip install rdkit numpy scipy scikit-learn tqdm
-
-# Optimization (optional but recommended)
-pip install gurobi-optimods
-
-# Visualization (optional)
-pip install matplotlib seaborn pandas
-```
-
-### Project Setup
-
-```bash
-git clone <repository-url>
-cd brxngenerator
-pip install -e .
-```
-
-### Gurobi License (for optimization)
-
-Place your `gurobi.lic` file in the project root for molecular property optimization features.
-
-## 🏗️ Project Structure
-
-```
-brxngenerator/
-├── brxngenerator/              # Core package
-│   ├── chemistry/              # Chemical utilities
-│   │   ├── chemistry_core.py   # Consolidated chemistry utilities
-│   │   ├── fragments/          # Fragment processing
-│   │   └── reactions/          # Reaction handling
-│   ├── core/                   # VAE implementation
-│   │   ├── vae.py             # Binary VAE models
-│   │   └── binary_vae_utils.py # Training utilities
-│   ├── models/                 # Neural architectures
-│   │   └── models.py          # Encoders, decoders, networks
-│   ├── metrics/                # Evaluation metrics
-│   │   └── metrics.py         # Molecular and latent metrics
-│   ├── utils/                  # Core utilities
-│   │   └── core.py            # Config and device management
-│   └── optimization/           # Property optimization
-├── data/                       # Training data
-├── weights/                    # Model checkpoints
-├── trainvae.py                # Training script
-├── sample.py                  # Sampling script
-├── mainstream.py              # Optimization pipeline
-└── README.md                  # Project overview
-```
-
-## 🚀 Quick Start Guide
-
-### Step 1: Prepare Your Data
-
-Place your molecular reaction data in the `data/` directory:
-```bash
-# Expected format: data/data.txt
-# Each line should contain reaction SMILES or molecular data
-```
-
-### Step 2: Train a Binary VAE Model
-
-```bash
-# Basic training with recommended settings
-CUDA_VISIBLE_DEVICES=0 python trainvae.py -n 1
-
-# For different model sizes:
-python trainvae.py -n 0  # Small model (100,100,2)
-python trainvae.py -n 1  # Recommended (200,100,2)
-python trainvae.py -n 4  # Larger latent (200,200,2)
-python trainvae.py -n 7  # Largest model (500,300,5)
-```
-
-**Parameter Sets Available:**
-- Set 0: `(100,100,2)` - Small/fast training
-- Set 1: `(200,100,2)` - **Recommended balance**
-- Set 4: `(200,200,2)` - Larger latent space
-- Set 5: `(200,300,2)` - Large latent space
-- Set 7: `(500,300,5)` - Largest model
-
-### Step 3: Generate New Molecules
-
-```bash
-# Generate molecules using your trained model
-CUDA_VISIBLE_DEVICES=0 python sample.py -n 1 \
-    --w_save_path weights/bvae_best_model_with.pt \
-    --subset 500
-```
-
-### Step 4: Optimize Molecular Properties
-
-```bash
-# Run property optimization pipeline
-python mainstream.py --seed 1
-```
-
-## 📊 Understanding the Metrics
-
-The project provides **5 standardized evaluation metrics**:
-
-### 1. Validity (0.0 - 1.0, higher better)
-- Fraction of chemically valid generated molecules
-- Uses RDKit sanitization and validation
-
-### 2. Uniqueness (0.0 - 1.0, higher better)
-- Fraction of unique molecules among valid ones
-- Based on canonical SMILES deduplication
-
-### 3. Novelty (0.0 - 1.0, higher better)
-- Fraction of molecules not in training set
-- Measures true generative capability vs. memorization
-
-### 4. Average QED (0.0 - 1.0, higher better)
-- Quantitative Estimate of Drug-likeness
-- Values >0.67 considered drug-like
-
-### 5. Average SA Score (1.0 - 10.0, lower better)
-- Synthetic Accessibility Score
-- 1-3: easy to synthesize, 6+: difficult
-
-## 🔧 Configuration Guide
-
-### Training Configuration
-
-Key training parameters you can modify:
-
-```python
-# In trainvae.py or via command line
-batch_size = 1000       # Larger batches work well with GPU
-patience = 10           # Early stopping patience
-learning_rate = 0.001   # Learning rate
-beta = 1.0             # KL divergence weight
-```
-
-### Device Configuration
-
-The system automatically detects the best device:
-
-```bash
-# Force CPU usage
-export DISABLE_MPS=1
-
-# Specify GPU
-export CUDA_VISIBLE_DEVICES=0
-
-# Check device detection
-python -c "from brxngenerator import get_device; print(get_device())"
-```
-
-### Memory Optimization
-
-For limited GPU memory:
-```bash
-# Use smaller model
-python trainvae.py -n 0
-
-# Reduce dataset size
-python trainvae.py -n 1 --subset 1000
-
-# Reduce batch size (edit in script)
-```
-
-## 🧪 API Usage Examples
-
-### Basic Model Usage
-
-```python
-from brxngenerator import bFTRXNVAE, get_device
-import torch
-
-# Setup
-device = get_device()
-
-# Load vocabularies (implement based on your data)
-# fragment_vocab, reactant_vocab, template_vocab = load_vocabularies()
-
-# Initialize model
-model = bFTRXNVAE(
-    fragment_vocab=fragment_vocab,
-    reactant_vocab=reactant_vocab,
-    template_vocab=template_vocab,
-    hidden_size=200,
-    latent_size=100,
-    depth=2,
-    device=device
-).to(device)
-
-# Load trained weights
-checkpoint = torch.load('weights/bvae_best_model_with.pt', map_location=device)
-model.load_state_dict(checkpoint)
-```
-
-### Molecule Generation
-
-```python
-from brxngenerator import Evaluator
-
-# Initialize evaluator
-evaluator = Evaluator(latent_size=100, model=model)
-
-# Generate molecules
-ft_latent = evaluator.generate_discrete_latent(50)  # Half latent size
-rxn_latent = evaluator.generate_discrete_latent(50)
-
-for product, reaction in evaluator.decode_from_prior(ft_latent, rxn_latent, n=10):
-    if product:
-        print(f"Generated molecule: {product}")
-```
-
-### Evaluation and Metrics
-
-```python
-from brxngenerator import compute_molecular_metrics
-
-# Evaluate generated molecules
-generated_smiles = ['CCO', 'CC(=O)O', 'c1ccccc1', ...]
-training_smiles = ['CCO', 'CC(C)O', ...]  # Your training set
-
-metrics = compute_molecular_metrics(
-    generated_smiles=generated_smiles,
-    training_smiles=training_smiles
-)
-
-print(f"Validity: {metrics['validity']:.3f}")
-print(f"Uniqueness: {metrics['uniqueness']:.3f}")
-print(f"Novelty: {metrics['novelty']:.3f}")
-print(f"Average QED: {metrics['avg_qed']:.3f}")
-print(f"Average SA: {metrics['avg_sa']:.3f}")
-```
-
-### Custom Training Loop
-
-```python
-import torch.optim as optim
-from torch.utils.data import DataLoader
-from torch.cuda.amp import GradScaler, autocast
-
-# Setup training
-optimizer = optim.Adam(model.parameters(), lr=0.001)
-scaler = GradScaler()  # For mixed precision
-
-for epoch in range(epochs):
-    model.train()
-    total_loss = 0
-
-    for batch in train_loader:
-        optimizer.zero_grad()
-
-        with autocast():  # Mixed precision
-            loss, *other_losses = model(batch, beta=1.0, temp=0.4)
-
-        scaler.scale(loss).backward()
-        scaler.step(optimizer)
-        scaler.update()
-
-        total_loss += loss.item()
-
-    print(f"Epoch {epoch}, Loss: {total_loss/len(train_loader):.4f}")
-```
-
-## 🛠️ Command Line Reference
-
-### Training Commands
-
-```bash
-# Basic training
-python trainvae.py -n 1
-
-# With options
-python trainvae.py -n 1 --subset 5000 --patience 15
-
-# Quick test (small dataset, early stopping)
-python trainvae.py -n 0 --subset 500 --patience 3
-```
-
-### Sampling Commands
-
-```bash
-# Basic sampling
-python sample.py -n 1 --w_save_path weights/bvae_best_model_with.pt
-
-# Limited sampling for testing
-python sample.py -n 1 --w_save_path weights/bvae_best_model_with.pt --subset 100
-```
-
-### Optimization Commands
-
-```bash
-# Property optimization
-python mainstream.py --seed 42
-
-# Multiple runs with different seeds
-for seed in {1..5}; do
-    python mainstream.py --seed $seed
-done
-```
-
-## 🐛 Troubleshooting
-
-### Common Issues and Solutions
-
-#### 1. CUDA Out of Memory
-```bash
-# Solution 1: Use smaller model
-python trainvae.py -n 0
-
-# Solution 2: Reduce data size
-python trainvae.py -n 1 --subset 1000
-
-# Solution 3: Use CPU
-export CUDA_VISIBLE_DEVICES=""
-```
-
-#### 2. MPS Issues (Apple Silicon)
-```bash
-# Disable MPS acceleration
-export DISABLE_MPS=1
-python trainvae.py -n 1
-```
-
-#### 3. Import Errors
-```bash
-# Ensure proper installation
-pip install -e .
-
-# Check Python path
-python -c "import brxngenerator; print('Installation OK')"
-```
-
-#### 4. RDKit Issues
-```bash
-# Reinstall RDKit
-conda install -c conda-forge rdkit
-
-# Verify installation
-python -c "from rdkit import Chem; print('RDKit OK')"
-```
-
-#### 5. Gurobi License Issues
-```bash
-# Check license file
-ls gurobi.lic
-
-# Set environment variable
-export GRB_LICENSE_FILE=/path/to/gurobi.lic
-
-# Test Gurobi
-python -c "import gurobipy; print('Gurobi OK')"
-```
-
-### Performance Optimization Tips
-
-1. **Use GPU**: 10-50x speedup over CPU
-2. **Larger Batches**: Better GPU utilization (1000-3000)
-3. **Mixed Precision**: Automatic on GPU, faster training
-4. **Early Stopping**: Prevents overfitting, saves time
-5. **Parameter Sets**: Start with Set 1, scale up as needed
-
-### Debugging Training
-
-```python
-# Monitor training progress
-# Check generated_reactions.txt for sample outputs
-# Watch loss curves in terminal output
-# Monitor GPU usage: nvidia-smi -l 1
-
-# Validation checks
-assert model.latent_size == 100  # Check model configuration
-assert len(data_pairs) > 0       # Ensure data loaded
-assert torch.cuda.is_available() # GPU availability
-```
-
-## 📈 Best Practices
-
-### 1. Data Preparation
-- Ensure reaction data is clean and properly formatted
-- Use subset for initial testing: `--subset 1000`
-- Validate data loading before full training
-
-### 2. Model Selection
-- Start with parameter set 1 (balanced performance)
-- Use set 0 for quick prototyping
-- Scale to larger sets (4, 7) for production
-
-### 3. Training Strategy
-- Always use early stopping (patience=10)
-- Monitor validation loss trends
-- Save multiple checkpoints for comparison
-
-### 4. Evaluation Protocol
-- Generate at least 1000 molecules for reliable metrics
-- Include training set for novelty computation
-- Compare multiple model configurations
-
-### 5. Production Deployment
-- Use GPU for best performance
-- Set up proper logging and monitoring
-- Implement proper error handling
-
-## 📚 References and Further Reading
-
-- **MOSES Benchmark**: [Polykovskiy et al., Frontiers in Pharmacology (2020)](https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2020.565644/full)
-- **QED Drug-likeness**: [Bickerton et al., Nature Chemistry (2012)](https://pubmed.ncbi.nlm.nih.gov/22270643/)
-- **Synthetic Accessibility**: [Ertl & Schuffenhauer, J. Cheminformatics (2009)](https://jcheminf.biomedcentral.com/articles/10.1186/1758-2946-1-8)
-- **RDKit Documentation**: [https://www.rdkit.org/docs/](https://www.rdkit.org/docs/)
-- **PyTorch Documentation**: [https://pytorch.org/docs/](https://pytorch.org/docs/)
-
-## 🤝 Support and Contributing
-
-### Getting Help
-1. Check this guide for common solutions
-2. Review error messages carefully
-3. Test with smaller datasets first
-4. Check device compatibility
-
-### Contributing Guidelines
-- Maintain the consolidated architecture
-- Update imports when adding new modules
-- Include proper documentation
-- Test on multiple devices when possible
-
-### Architecture Notes
-This project uses a **consolidated architecture** for maintainability:
-- `chemistry/chemistry_core.py` - All chemistry utilities
-- `models/models.py` - All neural network components
-- `metrics/metrics.py` - All evaluation metrics
-- `utils/core.py` - Configuration and device management
-
-When extending the project, follow this consolidation pattern.
+# brxngenerator
+
+**Binary Variational Autoencoder (B-VAE) for molecular synthesis route generation and
+molecular property optimization.**
+
+`brxngenerator` learns to encode retrosynthesis trees (fragment trees + reaction template
+trees) into a discrete binary latent space and decode them back, then optimizes molecular
+properties (QED, logP) with a Factorization Machine surrogate and a QUBO solver.
+
+- Runs on **macOS (Apple Silicon, MPS or CPU)**, **Linux (CUDA or CPU)** and Windows (CPU).
+- **No Gurobi required**: the default QUBO solver is a built-in, device-vectorised
+  Ising-machine-style solver (multi-start simulated annealing). Gurobi is optional.
+- Modern Python packaging (`pyproject.toml` + `uv.lock`), Python >= 3.12.
 
 ---
 
-**Happy molecular generation! 🧬✨**
+## Table of contents
 
-For additional support, please refer to the consolidated module documentation within each file.
+1. [Features](#features)
+2. [Installation](#installation)
+3. [Quick start](#quick-start)
+4. [Device selection and performance](#device-selection-and-performance)
+5. [Configuration](#configuration)
+6. [Command-line reference](#command-line-reference)
+7. [Model architecture](#model-architecture)
+8. [Evaluation metrics](#evaluation-metrics)
+9. [Repository layout](#repository-layout)
+10. [Data and checkpoints](#data-and-checkpoints)
+11. [Testing](#testing)
+12. [Troubleshooting](#troubleshooting)
+13. [Security and reproducibility notes](#security-and-reproducibility-notes)
+14. [License](#license)
+
+---
+
+## Features
+
+- **Binary VAE architecture** (`bFTRXNVAE`): discrete latent space split into
+  `latent_size // 2` bits for the fragment tree and `latent_size // 2` bits for the reaction
+  template tree, trained with Gumbel-Softmax and KL regularisation.
+- **Message-passing encoders/decoders** for fragment trees (FTEncoder / FTDecoder) and
+  reaction trees (RXNEncoder / RXNDecoder), with an RDKit graph MPN for reactant features.
+- **Optional error-correcting codes** (repetition code, `--ecc-type repetition --ecc-R R`)
+  on the binary latent vector.
+- **Molecular property optimization**: encode a dataset into binary latent vectors →
+  train a Factorization Machine surrogate → solve the induced QUBO → decode new molecules →
+  add them back to the training set.
+- **Built-in QUBO solvers**: `IsingMachineSolver` (default, no licence) and optional
+  `GurobiQuboSolver`.
+- **Standardised evaluation metrics**: validity, QED, uniqueness, novelty, SAS.
+- **Device-agnostic and fast**: single device selection path, fully batched tensor ops on
+  CPU / MPS / CUDA (see [performance](#device-selection-and-performance)).
+
+---
+
+## Installation
+
+### Requirements
+
+- Python **3.12+**
+- A C/C++ toolchain is not needed (all dependencies ship wheels for CPython 3.12 on macOS
+  arm64, Linux x86_64/aarch64 and Windows).
+
+### Option A — uv (recommended, reproducible)
+
+[uv](https://docs.astral.sh/uv/) reads `pyproject.toml` and the pinned `uv.lock`.
+
+```bash
+git clone https://github.com/tsudalab/brxngenerator.git
+cd brxngenerator
+
+uv sync                    # runtime dependencies only
+# optional extras:
+uv sync --extra dev        # + pytest
+uv sync --extra viz        # + matplotlib, pandas, seaborn (plots / KDE / distributions)
+uv sync --extra gurobi     # + gurobipy, gurobi-optimods (needs a Gurobi licence)
+```
+
+Run commands inside the environment with `uv run python ...` (or activate
+`.venv/bin/python`).
+
+### Option B — pip / venv
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -e .                 # or: pip install -e ".[viz,dev]"
+```
+
+### Linux server with CUDA
+
+The default PyPI `torch` wheel for Linux already contains CUDA kernels for recent CUDA
+versions. If you need a specific CUDA build, install PyTorch first from the official index
+(see <https://pytorch.org/get-started/previous-versions/>), e.g.:
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cu124
+pip install -e .
+```
+
+`get_device()` automatically uses CUDA when `torch.cuda.is_available()` is true.
+
+### Upgrading dependencies
+
+```bash
+uv lock --upgrade && uv sync   # refresh uv.lock to the newest compatible versions
+```
+
+---
+
+## Quick start
+
+All commands are run from the repository root.
+
+### 1. Train a B-VAE
+
+```bash
+# Recommended default (parameter set 1: hidden 200, latent 100, depth 2)
+uv run python trainvae.py -n 1
+
+# Quick smoke test on a subset (seconds on CPU)
+uv run python trainvae.py -n 0 --subset 500 --patience 3
+
+# With repetition-code ECC (requires latent_size % ecc_R == 0)
+uv run python trainvae.py -n 5 --ecc-type repetition --ecc-R 3
+```
+
+Training uses full-precision Adam, early stopping (`--patience`, default 10) and a tqdm
+progress bar. The best model is written to
+
+```
+weights/hidden_size_<H>_latent_size_<L>_depth_<D>_beta_<B>_lr_<LR>/bvae_best_model_with.pt
+```
+
+and losses are appended to `loss_record_with.txt` in the same directory.
+
+> Training overwrites files under `weights/`. Copy the directory first if you want to keep
+> the shipped checkpoint (parameter set 0).
+
+### 2. Sample molecules
+
+```bash
+uv run python sample.py -n 1 \
+  --w_save_path weights/hidden_size_200_latent_size_100_depth_2_beta_1.0_lr_0.00001/bvae_best_model_with.pt
+# optional: --subset 500 for a fast run, --ecc-type/--ecc-R to match training
+```
+
+`sample.py` decodes 10 (subset mode) or 100 (full mode) samples from the prior, writes
+valid reactions to `generated_reactions.txt` and prints the validity ratio.
+
+### 3. Optimize molecular properties (no Gurobi needed)
+
+```bash
+# default configuration: QED, Ising-machine solver, 100 iterations
+uv run python mainstream.py --seed 1
+
+# quick local smoke run
+uv run python mainstream.py --seed 1 --subset 500 --iterations 2 \
+  --weights weights/hidden_size_100_latent_size_100_depth_2_beta_1.0_lr_0.001/bvae_best_model_with.pt \
+  --fm-epochs 200 --fm-patience 50
+```
+
+For each iteration the optimizer trains the FM surrogate, converts it to a QUBO, solves it
+with `IsingMachineSolver` (or Gurobi if `CLIENT = "gurobi"` in
+`brxngenerator/utils/core.py` and the `gurobi` extra is installed), decodes candidate
+latent vectors into molecules, scores them and appends new data points. Results are written
+to `Results/<seed>_<metric>.txt`, and the trained FM cache to
+`cache/fm_model-<PROP>-<client>-dim<N>-seed<seed>`.
+
+---
+
+## Device selection and performance
+
+Device selection lives in one place: `brxngenerator/utils/core.py::get_device()`.
+
+| Environment | Behaviour |
+|---|---|
+| default | CUDA if available, else MPS if available, else CPU |
+| `BRXN_DEVICE=cpu` / `BRXN_DEVICE=mps` / `BRXN_DEVICE=cuda` | force that device |
+| `DISABLE_MPS=1` | force CPU (legacy switch) |
+
+All tensor creation (`create_var`, `long_var`, `zeros_var`, `float_var` in
+`brxngenerator/models/networks/nnutils.py`) allocates directly on the active device — no
+per-call `torch.mps.synchronize()` and no CPU→device copies. The model must be moved to the
+same device returned by `get_device()`.
+
+### Measured performance (Apple Silicon, forward + backward, median of 7 warmed runs)
+
+| batch | hidden | latent | CPU (ms/sample) | MPS (ms/sample) |
+|---:|---:|---:|---:|---:|
+| 256 | 100 | 100 | **1.57** | 4.33 |
+| 256 | 300 | 100 | **3.27** | 5.46 |
+| 256 | 500 | 100 | **4.88** | 5.67 |
+| 64 | 100 | 100 | **2.84** | 10.63 |
+
+**Guidance**
+
+- At the default width (hidden=100) the tree encoder/decoder has a large number of short
+  sequential steps (tree depth / DFS trace length) with small tensors, so per-op dispatch
+  dominates on MPS. **On macOS at hidden ≤ 300 use CPU: `BRXN_DEVICE=cpu`** (about 2.8×
+  faster than MPS at hidden=100).
+- At wider layers (hidden ≈ 500) MPS reaches parity, and on CUDA GPUs the batched kernels
+  are the right choice. The implementation is fully device-agnostic; no code changes are
+  needed when switching devices.
+- These numbers were measured with the dense message-table implementation
+  (`index_select` gathers + `cat` row appends; `index_copy` is not available on MPS).
+
+### Reproducing the benchmark
+
+```bash
+# quick timing on a subset: 3 warmup + 7 timed forward/backward steps
+BRXN_DEVICE=cpu uv run python - <<'PY'
+# (see tests/test_smoke.py for dataset/vocab construction helpers)
+PY
+```
+
+---
+
+## Configuration
+
+All defaults live in `brxngenerator/utils/core.py` (there is no YAML config; the old
+`config/config.yaml` was unused and removed):
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `RANDOM_SEED` | 42 | seed for solver / FM / optimization |
+| `HIDDEN_SIZE`, `LATENT_SIZE`, `DEPTH` | 100, 100, 2 | B-VAE defaults (parameter set 0) |
+| `WEIGHTS_SAVE_PATH` | `weights/hidden_size_100_.../bvae_best_model_with.pt` | default checkpoint for `mainstream.py` |
+| `DATA_FILENAME` | `data/data.txt` | route dataset |
+| `LOGP_VALUES_PATH`, `SA_SCORES_PATH`, `CYCLE_SCORES_PATH` | `data/*.txt` | logP metric normalisation statistics |
+| `FACTOR_NUM` | 8 | FM factor dimension `k` |
+| `PARAM_INIT` | 0.03 | FM initialisation scale |
+| `METRIC` | `"qed"` | optimized metric (`"qed"` or `"logp"`) |
+| `PROP` | `"QED"` | property name used in cache file names |
+| `MAX_EPOCH`, `PATIENCE`, `LR`, `BATCH_SIZE`, `DECAY_WEIGHT` | 10000, 300, 0.001, 3000, 0.01 | FM surrogate training |
+| `OPTIMIZE_NUM` | 100 | optimization iterations |
+| `CLIENT` | `"ising"` | QUBO solver: `"ising"` (default, no licence) or `"gurobi"` |
+| `GUROBI_OPTIONS` | `{}` | passed to `GurobiQuboSolver` when `CLIENT="gurobi"` |
+
+### Model parameter sets (`-n`)
+
+| Set | hidden | latent | depth | beta | lr |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 100 | 100 | 2 | 1.0 | 1e-3 |
+| 1 | 200 | 100 | 2 | 1.0 | 1e-5 |
+| 2 | 200 | 100 | 3 | 1.0 | 1e-3 |
+| 3 | 200 | 100 | 5 | 1.0 | 1e-3 |
+| 4 | 200 | 200 | 2 | 1.0 | 1e-3 |
+| 5 | 200 | 300 | 2 | 1.0 | 1e-3 |
+| 6 | 300 | 100 | 2 | 1.0 | 1e-3 |
+| 7 | 500 | 300 | 5 | 1.0 | 1e-3 |
+
+(`trainvae.py` uses lr 1e-5 for set 1, all others 1e-3.)
+
+---
+
+## Command-line reference
+
+### `trainvae.py`
+
+| Flag | Default | Description |
+|---|---|---|
+| `-n` | `0` | parameter set index 0–7 |
+| `--ecc-type` | `none` | `none` or `repetition` |
+| `--ecc-R` | `3` | repetition factor (must divide `latent_size`) |
+| `--subset` | all | limit dataset to first N routes (fast testing) |
+| `--patience` | `10` | early-stopping patience (epochs) |
+| `--min-delta` | `0.0` | minimum validation improvement |
+
+### `sample.py`
+
+| Flag | Default | Description |
+|---|---|---|
+| `-n` | `4` | parameter set index 0–7 (must match the checkpoint) |
+| `--w_save_path` | required | path to a trained checkpoint |
+| `--ecc-type` | `none` | `none` or `repetition` |
+| `--ecc-R` | `3` | repetition factor |
+| `--subset` | all | limit dataset / sample count |
+
+### `mainstream.py`
+
+| Flag | Default | Description |
+|---|---|---|
+| `--seed` | required | random seed for the experiment |
+| `--subset` | all | limit dataset for a quick run |
+| `--iterations` | `config.OPTIMIZE_NUM` (100) | optimization iterations |
+| `--weights` | `config.WEIGHTS_SAVE_PATH` | B-VAE checkpoint path |
+| `--fm-epochs` | `config.MAX_EPOCH` (10000) | FM surrogate max epochs |
+| `--fm-patience` | `config.PATIENCE` (300) | FM early-stopping patience |
+
+---
+
+## Model architecture
+
+```
+                 fragment tree (fragments, clique graph)
+                           │
+                       FTEncoder ──► root_vec_ft ──► FT_mean  (2·binary_size logits)
+                                                      └► gumbel_softmax ──► ft bits
+                       FTDecoder ◄── ft bits (one-hot, 2·binary_size)
+ reaction tree (templates, molecules)
+                           │
+                       RXNEncoder ──► root_vec_rxn ──► RXN_mean (2·binary_size logits)
+                 (leaf reactants via MPN on RDKit graphs)  └► gumbel_softmax ──► rxn bits
+                       RXNDecoder ◄── rxn bits + attention over FTEncoder node states
+```
+
+- `binary_size = latent_size // 2`; the latent representation concatenates the
+  `binary_size` fragment bits and `binary_size` reaction bits (`latent_size` bits total,
+  `encode()` returns the MAP bit vector).
+- Encoders/decoders maintain a dense row table of edge/molecule messages
+  (`H`, row 0 = zero padding), build integer gather index tables on CPU once per batch, and
+  run propagation steps entirely as batched `index_select` / `cat` / linear ops.
+- `mpn.py` implements an RDKit graph message-passing network with a per-SMILES graph cache.
+- `bFTRXNVAE.encode()` / `encode_posteriors()` provide deterministic bits / posterior
+  probabilities `p(z_i=1|x)` for metrics and the FM surrogate features.
+- Surrogate: `TorchFM` (`x @ V`, `lin(x)`), QUBO `Q = V Vᵀ` with diagonal replaced by the
+  linear weights (`_build_qubo_tensor`). Solvers share the same objective so
+  `IsingMachineSolver` and `GurobiQuboSolver` are interchangeable.
+- ECC (`core/ecc.py`): repetition code over groups of `R` bits, majority-vote decoding;
+  enabled with `--ecc-type repetition`; when enabled, an extra consistency loss is added
+  during training and later decoding expands information bits to code bits.
+
+---
+
+## Evaluation metrics
+
+Implemented in `brxngenerator/metrics/` and `brxngenerator/chemistry/utils/evaluate.py`:
+
+| Metric | Definition | Direction |
+|---|---|---|
+| Valid reaction rate | fraction of generated reactions passing RDKit parsing/validation | higher better |
+| Average QED | RDKit `QED.qed`, drug-likeness | higher better |
+| Uniqueness | unique canonical SMILES / valid molecules | higher better |
+| Novelty | unique valid molecules not in the training set | higher better |
+| Average SAS | RDKit synthetic accessibility score (`sascorer`, uses `fpscores.pkl.gz`) | lower better |
+
+---
+
+## Repository layout
+
+```
+brxngenerator/
+├── brxngenerator/
+│   ├── chemistry/            # RDKit helpers, fragment/reaction trees, evaluate.py
+│   ├── core/                 # bFTRXNVAE, binary_vae_utils (FM, QUBO solvers, optimizer), ecc.py
+│   ├── metrics/              # molecular & latent metrics
+│   ├── models/
+│   │   ├── encoders/         # FTEncoder, RXNEncoder
+│   │   ├── decoders/         # FTDecoder, RXNDecoder
+│   │   └── networks/         # MPN, nnutils (GRU, attention, device helpers)
+│   └── utils/core.py         # single config + device selection
+├── data/                     # data.txt (routes) + logP/SA/cycle statistics
+├── weights/                  # shipped checkpoints + loss records
+├── tests/test_smoke.py       # fast pytest suite
+├── fm_testing/               # standalone FM experiments
+├── fpscores.pkl.gz           # SAS frequency scores
+├── trainvae.py               # training CLI
+├── sample.py                 # sampling CLI
+├── mainstream.py             # property-optimization CLI
+├── pyproject.toml / uv.lock  # packaging & lockfile
+└── README.md
+```
+
+---
+
+## Data and checkpoints
+
+- `data/data.txt`: one multistep reaction route per line (21217 routes). Each line encodes
+  molecule–template steps; `ReactionTree` parses it and `FragmentTree` decomposes the target
+  molecule into fragments.
+- `data/logP_values.txt`, `data/SA_scores.txt`, `data/cycle_scores.txt`: means and standard
+  deviations used by the logP score.
+- `weights/`: shipped checkpoints (parameter set 0 at hidden 100/latent 100 and comparison
+  checkpoints). Loadable with `strict=True`.
+
+**Fragment vocabulary determinism:** the fragment vocabulary is built from
+`sorted(fragment_smiles)` in every script (`trainvae.py`, `sample.py`, `mainstream.py`), so
+train/sample/optimize processes always map SMILES to the same embedding rows. Earlier
+versions used `list(set(...))`, whose order changed between processes; checkpoints trained
+that way are not compatible with the sorted ordering and should be retrained.
+
+---
+
+## Testing
+
+```bash
+uv sync --extra dev
+uv run --extra dev pytest -q
+```
+
+`tests/test_smoke.py` runs in a few seconds and checks: imports and device selection /
+`BRXN_DEVICE` override, `IsingMachineSolver` against brute-force QUBO optimum on 8 bits,
+a VAE forward/backward pass on a tiny dataset (finite losses and gradients, `encode()`
+bits, `encode_posteriors()` range), deterministic vocabulary ordering, and `strict=True`
+loading of the shipped checkpoint.
+
+---
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `[Warning] Visualization dependencies not available` | install plotting extras: `uv sync --extra viz` (only plotting functions are unavailable; everything else works) |
+| `Placeholder storage has not been allocated on MPS device` / device mismatch | move the model to the device returned by `get_device()`, or force CPU (`BRXN_DEVICE=cpu`) before creating tensors |
+| MPS is slower than CPU | expected at hidden ≤ 300 on Apple Silicon: run with `BRXN_DEVICE=cpu` |
+| `No module named 'gurobipy'` with `CLIENT="gurobi"` | Gurobi is optional; keep `CLIENT="ising"` or `uv sync --extra gurobi` and provide a licence |
+| `No module named 'fpscores'` while computing SAS | run from the repository root (or install the package) so `fpscores.pkl.gz` is found |
+| Out of memory during training | reduce `BATCH_SIZE` in `brxngenerator/utils/core.py` / use `--subset` |
+| RDKit `Chem` warnings | cosmetic; caused by deprecated RDKit stereo-module import |
+
+---
+
+## Security and reproducibility notes
+
+- **No credentials are tracked.** `gurobi.lic` and the obsolete prototype notebooks
+  (`mainstream.ipynb`, `notebooks/mainstream.ipynb`) that contained Gurobi WLS credentials
+  were removed, and `*.lic`, `.env` are git-ignored.
+- **Action required by maintainers:** the old Gurobi WLS credentials are still present in
+  the git history of earlier commits. Revoke/rotate them in the Gurobi license manager if
+  that has not been done already (history rewrite is a separate decision).
+- Training is deterministic given the data order and seeds (`RANDOM_SEED`, `--seed`); the
+  fragment vocabulary is sorted so mapping is stable across processes.
+- Large data/weights are still tracked in git (96 MB `data/`, 23 MB `weights/`) for
+  out-of-the-box usability; move them to releases or Git LFS if the repository size becomes
+  a problem.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE) (Copyright (c) 2022 Dai Hai Nguyen).
