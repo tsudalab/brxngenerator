@@ -1,7 +1,29 @@
-./_pycache_
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+
+# OS / editors
 .DS_Store
-*.npy
-*.pyc
+.idea/
+.vscode/
+
+# Runtime outputs
 cache/
 logs/
 Results/
+generated_reactions.txt
+*.npy
+
+# Secrets / local licence files
+gurobi.lic
+*.lic
+.env
