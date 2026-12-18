@@ -50,7 +50,16 @@ uv run --extra dev pytest -q              # fast smoke tests
 - Tracked weights live in `weights/`; training runs overwrite
   `weights/.../bvae_best_model_with.pt` and append to `loss_record_with.txt`, so back them
   up before smoke tests.
-- Deterministic fragment vocabulary: always build `FragmentVocab(sorted(cset))`.
+- Deterministic fragment vocabulary: always build `FragmentVocab(sorted(cset))`;
+  `trainvae.py` saves the ordered vocab as `fragment_vocab.txt` next to each checkpoint.
+  The canonical checkpoint `weights/hidden_size_100_.../bvae_best_model_with.pt` was
+  retrained with this sorted vocab on the full dataset (`-n 0 --epochs 100`, best val loss
+  35.674 at epoch 99); the original checkpoint is preserved as
+  `bvae_best_model_with_legacy_vocab.pt` (old random vocab order, cannot be mapped back).
+  `trainvae.py` saves resumable `train_state.pt` (git-ignored) every epoch and supports
+  `--resume` / `--epochs`.
+- Original pre-modernization code/formats live on the `legacy` branch (sanitized tip);
+  `master` is the modernized main line.
 - Data: `data/data.txt` (21217 routes), plus `data/logP_values.txt`, `data/SA_scores.txt`,
   `data/cycle_scores.txt` for logP metric normalization.
 - Do not commit `gurobi.lic`, `*.lic`, `.env`, `cache/`, `Results/`,

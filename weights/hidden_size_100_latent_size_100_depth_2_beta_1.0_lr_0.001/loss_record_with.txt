@@ -1,200 +1,1000 @@
-Epoch 0, Counter 1, Beta 0.0
-Validation Loss: 112.553955078125
+Epoch 0, Counter 20, Beta 0.00095
+Validation Loss: 76.81137084960938
 Train Losses:
-  pred loss: 77.85252380371094, pred acc: 0.001142041408456862
-  stop loss: 23.06417465209961, stop acc: 0.4948514401912689
-  template loss: 6.246799468994141, template acc: 0.00328137818723917
-  molecule label loss: 6.490875244140625, molecule acc: 0.0008818341884762049
-  kl loss: 1.7133269309997559
-  reconstruction loss: 113.65940856933594
+  pred loss: 77.8656494140625, pred acc: 0.2405656831600936
+  stop loss: 20.014630126953126, stop acc: 0.6977115020155906
+  template loss: 8.010401916503906, template acc: 0.011536359786987305
+  molecule label loss: 7.352626800537109, molecule acc: 0.3255551099777222
+  kl loss: 0.36512279510498047
+  reconstruction loss: 113.2432200278759
 
-Epoch 1, Counter 2, Beta 5e-05
-Validation Loss: 110.60067749023438
+Epoch 1, Counter 40, Beta 0.0019500000000000001
+Validation Loss: 68.67060852050781
 Train Losses:
-  pred loss: 76.39459228515625, pred acc: 0.045396145433187485
-  stop loss: 22.381927490234375, stop acc: 0.549352765083313
-  template loss: 6.18426513671875, template acc: 0.004101722501218319
-  molecule label loss: 6.397499084472656, molecule acc: 0.0008818341884762049
-  kl loss: 1.6427812576293945
-  reconstruction loss: 111.36330592246055
+  pred loss: 49.94818115234375, pred acc: 0.2828949972987175
+  stop loss: 13.41072998046875, stop acc: 0.8308482736349105
+  template loss: 7.434495544433593, template acc: 0.023740802705287934
+  molecule label loss: 5.791850662231445, molecule acc: 0.38193206787109374
+  kl loss: 0.6935873985290527
+  reconstruction loss: 76.58493900847913
 
-Epoch 2, Counter 3, Beta 0.0001
-Validation Loss: 108.64753723144531
+Epoch 2, Counter 60, Beta 0.00295
+Validation Loss: 64.49595642089844
 Train Losses:
-  pred loss: 74.92134094238281, pred acc: 0.19186295568943024
-  stop loss: 21.824031829833984, stop acc: 0.6104001402854919
-  template loss: 6.09522008895874, template acc: 0.011484823189675808
-  molecule label loss: 6.309496879577637, molecule acc: 0.07098765671253204
-  kl loss: 1.5591645240783691
-  reconstruction loss: 109.15513277983665
+  pred loss: 45.72289123535156, pred acc: 0.32986571788787844
+  stop loss: 10.956034088134766, stop acc: 0.8658348023891449
+  template loss: 7.1299385070800785, template acc: 0.033228525519371034
+  molecule label loss: 5.594870758056641, molecule acc: 0.383263087272644
+  kl loss: 0.7178723812103271
+  reconstruction loss: 69.40339375108479
 
-Epoch 3, Counter 4, Beta 0.00015
-Validation Loss: 106.35218048095703
+Epoch 3, Counter 80, Beta 0.00395
+Validation Loss: 61.17253875732422
 Train Losses:
-  pred loss: 73.37218475341797, pred acc: 0.2639543116092682
-  stop loss: 21.315053939819336, stop acc: 0.6115033626556396
-  template loss: 6.020299434661865, template acc: 0.01394585706293583
-  molecule label loss: 6.198062896728516, molecule acc: 0.34171074628829956
-  kl loss: 1.4632759094238281
-  reconstruction loss: 106.91063103351593
+  pred loss: 42.66786193847656, pred acc: 0.35980002880096434
+  stop loss: 9.36550521850586, stop acc: 0.8900429487228394
+  template loss: 6.774632263183594, template acc: 0.05117839574813843
+  molecule label loss: 5.516005325317383, molecule acc: 0.38401780128479
+  kl loss: 0.7346665859222412
+  reconstruction loss: 64.3236605669856
 
-Epoch 4, Counter 5, Beta 0.0002
-Validation Loss: 103.9878921508789
+Epoch 4, Counter 100, Beta 0.0049499999999999995
+Validation Loss: 57.598670959472656
 Train Losses:
-  pred loss: 71.58130645751953, pred acc: 0.28351178765296936
-  stop loss: 20.818193435668945, stop acc: 0.6263607144355774
-  template loss: 5.931392192840576, template acc: 0.014766201376914978
-  molecule label loss: 6.059852123260498, molecule acc: 0.354938268661499
-  kl loss: 1.3696072101593018
-  reconstruction loss: 104.39582135443688
+  pred loss: 39.489447021484374, pred acc: 0.38317507803440093
+  stop loss: 8.412728118896485, stop acc: 0.9007541537284851
+  template loss: 6.368096160888672, template acc: 0.07629528641700745
+  molecule label loss: 5.42791976928711, molecule acc: 0.3828343152999878
+  kl loss: 0.7552978992462158
+  reconstruction loss: 59.6978420859456
 
-Epoch 0, Counter 1, Beta 0.0
-Validation Loss: 112.19462585449219
+Epoch 5, Counter 120, Beta 0.0059499999999999996
+Validation Loss: 54.84447479248047
 Train Losses:
-  pred loss: 77.86421203613281, pred acc: 0.001427551731467247
-  stop loss: 23.168066024780273, stop acc: 0.4345395565032959
-  template loss: 6.257780075073242, template acc: 0.0024610336404293776
-  molecule label loss: 6.415639877319336, molecule acc: 0.0
-  kl loss: 1.5440490245819092
-  reconstruction loss: 113.70570373535156
+  pred loss: 36.89517517089844, pred acc: 0.4240258142352104
+  stop loss: 7.7894645690917965, stop acc: 0.9084304839372634
+  template loss: 5.864479446411133, template acc: 0.10846455097198486
+  molecule label loss: 5.274580001831055, molecule acc: 0.38253376483917234
+  kl loss: 0.8171374320983886
+  reconstruction loss: 55.82331796391964
 
-Epoch 1, Counter 2, Beta 5e-05
-Validation Loss: 109.98937225341797
+Epoch 6, Counter 140, Beta 0.00695
+Validation Loss: 52.38810729980469
 Train Losses:
-  pred loss: 76.30978393554688, pred acc: 0.0786581039428711
-  stop loss: 22.4737606048584, stop acc: 0.5388349294662476
-  template loss: 6.179518699645996, template acc: 0.0008203445468097925
-  molecule label loss: 6.319808006286621, molecule acc: 0.1587301641702652
-  kl loss: 1.6901471614837646
-  reconstruction loss: 111.28287447701693
+  pred loss: 34.23980712890625, pred acc: 0.47507750391960146
+  stop loss: 7.289398956298828, stop acc: 0.9137195438146591
+  template loss: 5.350236129760742, template acc: 0.14791641235351563
+  molecule label loss: 5.10916748046875, molecule acc: 0.3816730260848999
+  kl loss: 0.8452918052673339
+  reconstruction loss: 51.98821091531276
 
-Epoch 2, Counter 3, Beta 0.0001
-Validation Loss: 107.56078338623047
+Epoch 7, Counter 160, Beta 0.00795
+Validation Loss: 50.65631866455078
 Train Losses:
-  pred loss: 74.66278076171875, pred acc: 0.2809421718120575
-  stop loss: 21.95852279663086, stop acc: 0.5980435609817505
-  template loss: 6.114170074462891, template acc: 0.011484823189675808
-  molecule label loss: 6.211516857147217, molecule acc: 0.354938268661499
-  kl loss: 2.0453550815582275
-  reconstruction loss: 108.94699242494106
+  pred loss: 31.944342041015624, pred acc: 0.5153513371944427
+  stop loss: 6.9429069519042965, stop acc: 0.9177539974451066
+  template loss: 4.907263565063476, template acc: 0.18590209484100342
+  molecule label loss: 4.8836933135986325, molecule acc: 0.38535850048065184
+  kl loss: 0.8733262062072754
+  reconstruction loss: 48.67779521584034
 
-Epoch 3, Counter 4, Beta 0.00015
-Validation Loss: 105.03439331054688
+Epoch 8, Counter 180, Beta 0.00895
+Validation Loss: 49.01210403442383
 Train Losses:
-  pred loss: 72.87336730957031, pred acc: 0.29093503952026367
-  stop loss: 21.51490020751953, stop acc: 0.5945866703987122
-  template loss: 6.040776252746582, template acc: 0.01968826912343502
-  molecule label loss: 6.077347278594971, molecule acc: 0.354938268661499
-  kl loss: 2.6105222702026367
-  reconstruction loss: 106.50639095339776
+  pred loss: 30.191146850585938, pred acc: 0.5405413180589675
+  stop loss: 6.6354515075683596, stop acc: 0.9216059982776642
+  template loss: 4.529232406616211, template acc: 0.2229606866836548
+  molecule label loss: 4.6876781463623045, molecule acc: 0.3862313985824585
+  kl loss: 0.9007333755493164
+  reconstruction loss: 46.04307369019509
 
-Epoch 4, Counter 5, Beta 0.0002
-Validation Loss: 101.9081039428711
+Epoch 9, Counter 200, Beta 0.00995
+Validation Loss: 47.957340240478516
 Train Losses:
-  pred loss: 70.65425872802734, pred acc: 0.29093503952026367
-  stop loss: 21.05795669555664, stop acc: 0.607310950756073
-  template loss: 5.959292888641357, template acc: 0.036915503442287445
-  molecule label loss: 5.905069828033447, molecule acc: 0.354938268661499
-  kl loss: 3.4210550785064697
-  reconstruction loss: 103.5765862967968
+  pred loss: 28.91116943359375, pred acc: 0.5598257184028625
+  stop loss: 6.360808563232422, stop acc: 0.9255929172039032
+  template loss: 4.1761219024658205, template acc: 0.26105270385742185
+  molecule label loss: 4.478394317626953, molecule acc: 0.3895426750183105
+  kl loss: 0.9193817138671875
+  reconstruction loss: 43.926057230072026
 
-Epoch 0, Counter 1, Beta 0.0
-Validation Loss: 93.27145385742188
+Epoch 10, Counter 220, Beta 0.01095
+Validation Loss: 47.01681137084961
 Train Losses:
-  pred loss: 63.74729919433594, pred acc: 0.03920220211148262
-  stop loss: 22.507831573486328, stop acc: 0.5152482390403748
-  template loss: 4.815141677856445, template acc: 0.0077220075763762
-  molecule label loss: 5.10909366607666, molecule acc: 0.0060606058686971664
-  kl loss: 1.8385995626449585
-  reconstruction loss: 96.17935943603516
+  pred loss: 27.96478271484375, pred acc: 0.5747174978256225
+  stop loss: 6.103118896484375, stop acc: 0.929406362771988
+  template loss: 3.926253890991211, template acc: 0.2922952651977539
+  molecule label loss: 4.328324508666992, molecule acc: 0.39316740036010744
+  kl loss: 0.9348357200622559
+  reconstruction loss: 42.322041991248135
 
-Epoch 1, Counter 2, Beta 5e-05
-Validation Loss: 91.0297622680664
+Epoch 11, Counter 240, Beta 0.01195
+Validation Loss: 46.1883544921875
 Train Losses:
-  pred loss: 62.29958724975586, pred acc: 0.14649243652820587
-  stop loss: 21.79254150390625, stop acc: 0.5258865356445312
-  template loss: 4.72345495223999, template acc: 0.023166023194789886
-  molecule label loss: 5.003750801086426, molecule acc: 0.014141414314508438
-  kl loss: 1.8822344541549683
-  reconstruction loss: 93.81933337851167
+  pred loss: 27.085992431640626, pred acc: 0.585102093219757
+  stop loss: 5.8973442077636715, stop acc: 0.9314393192529679
+  template loss: 3.6751922607421874, template acc: 0.324092960357666
+  molecule label loss: 4.170747756958008, molecule acc: 0.39908733367919924
+  kl loss: 0.951502799987793
+  reconstruction loss: 40.82882119193077
 
-Epoch 2, Counter 3, Beta 0.0001
-Validation Loss: 88.86304473876953
+Epoch 12, Counter 260, Beta 0.01295
+Validation Loss: 45.62793731689453
 Train Losses:
-  pred loss: 60.87995529174805, pred acc: 0.1960110068321228
-  stop loss: 21.230222702026367, stop acc: 0.6003546118736267
-  template loss: 4.637012004852295, template acc: 0.0617760606110096
-  molecule label loss: 4.922184467315674, molecule acc: 0.12525252997875214
-  kl loss: 2.134270191192627
-  reconstruction loss: 91.6693727546215
+  pred loss: 26.39464416503906, pred acc: 0.5950357377529144
+  stop loss: 5.7642768859863285, stop acc: 0.9330181956291199
+  template loss: 3.470912551879883, template acc: 0.3538915395736694
+  molecule label loss: 4.029090499877929, molecule acc: 0.40440802574157714
+  kl loss: 0.9692159652709961
+  reconstruction loss: 39.65846916106224
 
-Epoch 3, Counter 4, Beta 0.00015
-Validation Loss: 86.61531066894531
+Epoch 13, Counter 280, Beta 0.01395
+Validation Loss: 44.9114875793457
 Train Losses:
-  pred loss: 59.424598693847656, pred acc: 0.24209079146385193
-  stop loss: 20.744157791137695, stop acc: 0.6095744967460632
-  template loss: 4.541500091552734, template acc: 0.07722007483243942
-  molecule label loss: 4.837001323699951, molecule acc: 0.3373737335205078
-  kl loss: 2.590876340866089
-  reconstruction loss: 89.54725693739653
+  pred loss: 25.747113037109376, pred acc: 0.6049368202686309
+  stop loss: 5.576023101806641, stop acc: 0.9353069096803666
+  template loss: 3.278628921508789, template acc: 0.3813743591308594
+  molecule label loss: 3.8768856048583986, molecule acc: 0.41307868957519533
+  kl loss: 0.9814235687255859
+  reconstruction loss: 38.4781853619194
 
-Epoch 4, Counter 5, Beta 0.0002
-Validation Loss: 84.07677459716797
+Epoch 14, Counter 300, Beta 0.014950000000000001
+Validation Loss: 44.22743606567383
 Train Losses:
-  pred loss: 57.875892639160156, pred acc: 0.24209079146385193
-  stop loss: 20.266984939575195, stop acc: 0.6280142068862915
-  template loss: 4.437197685241699, template acc: 0.1428571492433548
-  molecule label loss: 4.732624530792236, molecule acc: 0.34545454382896423
-  kl loss: 3.257638454437256
-  reconstruction loss: 87.31269533510208
+  pred loss: 25.16584167480469, pred acc: 0.6130910605192185
+  stop loss: 5.387615585327149, stop acc: 0.9371985137462616
+  template loss: 3.1076501846313476, template acc: 0.40967535972595215
+  molecule label loss: 3.7517841339111326, molecule acc: 0.41873888969421386
+  kl loss: 0.992735767364502
+  reconstruction loss: 37.4124291080904
 
-Epoch 0, Counter 1, Beta 0.0
-Validation Loss: 71.74575805664062
+Epoch 15, Counter 320, Beta 0.01595
+Validation Loss: 44.04738235473633
 Train Losses:
-  pred loss: 56.92253875732422, pred acc: 0.034700315445661545
-  stop loss: 23.90774154663086, stop acc: 0.5016233921051025
-  template loss: 3.5019218921661377, template acc: 0.03448275849223137
-  molecule label loss: 3.5157182216644287, molecule acc: 0.08411215245723724
-  kl loss: 0.015549088828265667
-  reconstruction loss: 87.84791564941406
+  pred loss: 24.614817810058593, pred acc: 0.6205719172954559
+  stop loss: 5.289350891113282, stop acc: 0.9382956802845002
+  template loss: 2.956490135192871, template acc: 0.4305721282958984
+  molecule label loss: 3.6265232086181642, molecule acc: 0.426066255569458
+  kl loss: 1.006131362915039
+  reconstruction loss: 36.4867079420662
 
-Epoch 1, Counter 2, Beta 5e-05
-Validation Loss: 70.98771667480469
+Epoch 16, Counter 340, Beta 0.01695
+Validation Loss: 43.28397750854492
 Train Losses:
-  pred loss: 55.31898498535156, pred acc: 0.12302839010953903
-  stop loss: 23.0825138092041, stop acc: 0.5892857313156128
-  template loss: 3.4069039821624756, template acc: 0.1034482792019844
-  molecule label loss: 3.391986608505249, molecule acc: 0.37383177876472473
-  kl loss: 0.014981341548264027
-  reconstruction loss: 85.2003852982962
+  pred loss: 24.094320678710936, pred acc: 0.6277887910604477
+  stop loss: 5.146604919433594, stop acc: 0.9399608165025711
+  template loss: 2.8213850021362306, template acc: 0.45209031105041503
+  molecule label loss: 3.5058483123779296, molecule acc: 0.4359405517578125
+  kl loss: 1.0163228988647461
+  reconstruction loss: 35.567676280965806
 
-Epoch 2, Counter 3, Beta 0.0001
-Validation Loss: 69.74169921875
+Epoch 17, Counter 360, Beta 0.01795
+Validation Loss: 43.060768127441406
 Train Losses:
-  pred loss: 53.450416564941406, pred acc: 0.22397476434707642
-  stop loss: 22.44908905029297, stop acc: 0.5990259647369385
-  template loss: 3.278622627258301, template acc: 0.1551724076271057
-  molecule label loss: 3.2597920894622803, molecule acc: 0.37383177876472473
-  kl loss: 0.01481388509273529
-  reconstruction loss: 82.43791813531071
+  pred loss: 23.670622253417967, pred acc: 0.6352103561162948
+  stop loss: 5.143168258666992, stop acc: 0.9400200456380844
+  template loss: 2.7198936462402346, template acc: 0.4658845901489258
+  molecule label loss: 3.4056529998779297, molecule acc: 0.44266958236694337
+  kl loss: 1.0265862464904785
+  reconstruction loss: 34.938848167500495
 
-Epoch 3, Counter 4, Beta 0.00015
-Validation Loss: 68.4539566040039
+Epoch 18, Counter 380, Beta 0.01895
+Validation Loss: 42.83157730102539
 Train Losses:
-  pred loss: 52.05390167236328, pred acc: 0.28391167521476746
-  stop loss: 21.86159896850586, stop acc: 0.5974025726318359
-  template loss: 3.202157735824585, template acc: 0.1551724076271057
-  molecule label loss: 3.142246723175049, molecule acc: 0.37383177876472473
-  kl loss: 0.014946019276976585
-  reconstruction loss: 80.25990071219867
+  pred loss: 23.236996459960938, pred acc: 0.6414145857095719
+  stop loss: 4.997330093383789, stop acc: 0.9419839054346084
+  template loss: 2.586231803894043, template acc: 0.48826236724853517
+  molecule label loss: 3.3023487091064454, molecule acc: 0.4509143352508545
+  kl loss: 1.0328689575195313
+  reconstruction loss: 34.122413217239384
 
-Epoch 4, Counter 5, Beta 0.0002
-Validation Loss: 67.85124969482422
+Epoch 19, Counter 400, Beta 0.019950000000000002
+Validation Loss: 42.08819580078125
 Train Losses:
-  pred loss: 50.57542037963867, pred acc: 0.312302827835083
-  stop loss: 21.237524032592773, stop acc: 0.6087662577629089
-  template loss: 3.032562732696533, template acc: 0.1551724076271057
-  molecule label loss: 3.007134199142456, molecule acc: 0.37383177876472473
-  kl loss: 0.015369019471108913
-  reconstruction loss: 77.85263517082501
+  pred loss: 22.935008239746093, pred acc: 0.6460841625928879
+  stop loss: 4.949760818481446, stop acc: 0.9430270522832871
+  template loss: 2.5095972061157226, template acc: 0.5009680271148682
+  molecule label loss: 3.2133331298828125, molecule acc: 0.45841279029846194
+  kl loss: 1.0424842834472656
+  reconstruction loss: 33.60720536823273
+
+Epoch 20, Counter 420, Beta 1.0
+Validation Loss: 41.75672912597656
+Train Losses:
+  pred loss: 22.5176513671875, pred acc: 0.6489385575056076
+  stop loss: 4.781198120117187, stop acc: 0.9446966618299484
+  template loss: 2.4168254852294924, template acc: 0.516473388671875
+  molecule label loss: 3.1322832107543945, molecule acc: 0.46352877616882326
+  kl loss: 1.0320393562316894
+  reconstruction loss: 32.84796247482299
+
+Epoch 21, Counter 440, Beta 1.0
+Validation Loss: 41.56327438354492
+Train Losses:
+  pred loss: 22.199139404296876, pred acc: 0.6545372515916824
+  stop loss: 4.710567855834961, stop acc: 0.9455890715122223
+  template loss: 2.3175237655639647, template acc: 0.5360508918762207
+  molecule label loss: 3.0470762252807617, molecule acc: 0.4725783824920654
+  kl loss: 1.0119040489196778
+  reconstruction loss: 32.27430810928345
+
+Epoch 22, Counter 460, Beta 1.0
+Validation Loss: 41.17341995239258
+Train Losses:
+  pred loss: 21.90679473876953, pred acc: 0.6588921636343003
+  stop loss: 4.694321823120117, stop acc: 0.9457536190748215
+  template loss: 2.2585121154785157, template acc: 0.5422859191894531
+  molecule label loss: 2.976643371582031, molecule acc: 0.47829127311706543
+  kl loss: 1.00308256149292
+  reconstruction loss: 31.83627290725708
+
+Epoch 23, Counter 480, Beta 1.0
+Validation Loss: 41.011260986328125
+Train Losses:
+  pred loss: 21.62969055175781, pred acc: 0.6635185062885285
+  stop loss: 4.668017578125, stop acc: 0.9457870453596116
+  template loss: 2.1976856231689452, template acc: 0.5547764301300049
+  molecule label loss: 2.91219482421875, molecule acc: 0.4873847961425781
+  kl loss: 0.9967794418334961
+  reconstruction loss: 31.40759677886963
+
+Epoch 24, Counter 500, Beta 1.0
+Validation Loss: 40.73048400878906
+Train Losses:
+  pred loss: 21.326625061035156, pred acc: 0.6684969395399094
+  stop loss: 4.573611831665039, stop acc: 0.9474013864994049
+  template loss: 2.1561912536621093, template acc: 0.5599485874176026
+  molecule label loss: 2.8342988967895506, molecule acc: 0.49281673431396483
+  kl loss: 0.9874417304992675
+  reconstruction loss: 30.890722942352294
+
+Epoch 25, Counter 520, Beta 1.0
+Validation Loss: 40.38165283203125
+Train Losses:
+  pred loss: 21.08173065185547, pred acc: 0.6717385739088059
+  stop loss: 4.488215637207031, stop acc: 0.9485779076814651
+  template loss: 2.0668100357055663, template acc: 0.5787611484527588
+  molecule label loss: 2.765496826171875, molecule acc: 0.503708791732788
+  kl loss: 0.9780064582824707
+  reconstruction loss: 30.402251720428467
+
+Epoch 26, Counter 540, Beta 1.0
+Validation Loss: 40.35298156738281
+Train Losses:
+  pred loss: 20.798634338378907, pred acc: 0.6755012601613999
+  stop loss: 4.448171615600586, stop acc: 0.9488648444414138
+  template loss: 2.005249786376953, template acc: 0.5884340286254883
+  molecule label loss: 2.6964847564697267, molecule acc: 0.5116665840148926
+  kl loss: 0.9737482070922852
+  reconstruction loss: 29.948541831970214
+
+Epoch 27, Counter 560, Beta 1.0
+Validation Loss: 40.22990036010742
+Train Losses:
+  pred loss: 20.540242004394532, pred acc: 0.6792494297027588
+  stop loss: 4.387601089477539, stop acc: 0.949378252029419
+  template loss: 1.9451360702514648, template acc: 0.5991018295288086
+  molecule label loss: 2.6480123519897463, molecule acc: 0.5180387496948242
+  kl loss: 0.9701912879943848
+  reconstruction loss: 29.5209921836853
+
+Epoch 28, Counter 580, Beta 1.0
+Validation Loss: 39.854061126708984
+Train Losses:
+  pred loss: 20.33255615234375, pred acc: 0.6821088522672654
+  stop loss: 4.3315574645996096, stop acc: 0.9500566393136978
+  template loss: 1.9086620330810546, template acc: 0.603663158416748
+  molecule label loss: 2.578212547302246, molecule acc: 0.5267591953277588
+  kl loss: 0.9664340019226074
+  reconstruction loss: 29.150988483428954
+
+Epoch 29, Counter 600, Beta 1.0
+Validation Loss: 39.74648666381836
+Train Losses:
+  pred loss: 20.16112518310547, pred acc: 0.6841423809528351
+  stop loss: 4.289879226684571, stop acc: 0.9508831322193145
+  template loss: 1.8645606994628907, template acc: 0.6123810768127441
+  molecule label loss: 2.5224380493164062, molecule acc: 0.5336670398712158
+  kl loss: 0.9637365341186523
+  reconstruction loss: 28.838002967834473
+
+Epoch 30, Counter 620, Beta 1.0
+Validation Loss: 39.40372085571289
+Train Losses:
+  pred loss: 19.964633178710937, pred acc: 0.6881608247756958
+  stop loss: 4.234770584106445, stop acc: 0.9514916509389877
+  template loss: 1.826321792602539, template acc: 0.6171504974365234
+  molecule label loss: 2.481714630126953, molecule acc: 0.539750337600708
+  kl loss: 0.9615350723266601
+  reconstruction loss: 28.507440757751464
+
+Epoch 31, Counter 640, Beta 1.0
+Validation Loss: 39.393455505371094
+Train Losses:
+  pred loss: 19.66725311279297, pred acc: 0.6906128048896789
+  stop loss: 4.194377517700195, stop acc: 0.9516596019268035
+  template loss: 1.8092222213745117, template acc: 0.6185637474060058
+  molecule label loss: 2.4417800903320312, molecule acc: 0.5449646949768067
+  kl loss: 0.9577239036560059
+  reconstruction loss: 28.11263132095337
+
+Epoch 32, Counter 660, Beta 1.0
+Validation Loss: 39.2193489074707
+Train Losses:
+  pred loss: 19.49931945800781, pred acc: 0.6954718232154846
+  stop loss: 4.1656349182128904, stop acc: 0.9523981660604477
+  template loss: 1.7527835845947266, template acc: 0.6290573120117188
+  molecule label loss: 2.381893348693848, molecule acc: 0.5524128913879395
+  kl loss: 0.9569995880126954
+  reconstruction loss: 27.79963493347168
+
+Epoch 33, Counter 680, Beta 1.0
+Validation Loss: 39.13865280151367
+Train Losses:
+  pred loss: 19.29404296875, pred acc: 0.6968959748744965
+  stop loss: 4.175333786010742, stop acc: 0.9524642705917359
+  template loss: 1.6995370864868165, template acc: 0.640247917175293
+  molecule label loss: 2.3362836837768555, molecule acc: 0.5593923568725586
+  kl loss: 0.953189468383789
+  reconstruction loss: 27.50519676208496
+
+Epoch 34, Counter 700, Beta 1.0
+Validation Loss: 38.78001403808594
+Train Losses:
+  pred loss: 19.062338256835936, pred acc: 0.7010057508945465
+  stop loss: 4.073912811279297, stop acc: 0.9535779118537903
+  template loss: 1.6640419006347655, template acc: 0.6470607280731201
+  molecule label loss: 2.2872066497802734, molecule acc: 0.568366289138794
+  kl loss: 0.9533907890319824
+  reconstruction loss: 27.087499713897706
+
+Epoch 35, Counter 720, Beta 1.0
+Validation Loss: 39.401729583740234
+Train Losses:
+  pred loss: 19.003640747070314, pred acc: 0.7021906226873398
+  stop loss: 4.06048812866211, stop acc: 0.9537471473217011
+  template loss: 1.6195886611938477, template acc: 0.6557415008544922
+  molecule label loss: 2.2426918029785154, molecule acc: 0.5738372802734375
+  kl loss: 0.9500163078308106
+  reconstruction loss: 26.926405811309813
+
+Epoch 36, Counter 740, Beta 1.0
+Validation Loss: 38.60478210449219
+Train Losses:
+  pred loss: 18.695556640625, pred acc: 0.7045063823461533
+  stop loss: 4.169905471801758, stop acc: 0.9516212612390518
+  template loss: 1.5769892692565919, template acc: 0.665103816986084
+  molecule label loss: 2.1906333923339845, molecule acc: 0.5829555034637451
+  kl loss: 0.9518823623657227
+  reconstruction loss: 26.633087730407716
+
+Epoch 37, Counter 760, Beta 1.0
+Validation Loss: 38.8738899230957
+Train Losses:
+  pred loss: 18.592366027832032, pred acc: 0.7085136622190475
+  stop loss: 4.021294403076172, stop acc: 0.9542891085147858
+  template loss: 1.5450002670288085, template acc: 0.6676725387573242
+  molecule label loss: 2.1622312545776365, molecule acc: 0.5863868713378906
+  kl loss: 0.950959300994873
+  reconstruction loss: 26.320891284942626
+
+Epoch 38, Counter 780, Beta 1.0
+Validation Loss: 38.556663513183594
+Train Losses:
+  pred loss: 18.42189178466797, pred acc: 0.7091750353574753
+  stop loss: 4.062616348266602, stop acc: 0.9534139662981034
+  template loss: 1.5320557594299316, template acc: 0.6684626579284668
+  molecule label loss: 2.1260135650634764, molecule acc: 0.5904797077178955
+  kl loss: 0.9473918914794922
+  reconstruction loss: 26.142580032348633
+
+Epoch 39, Counter 800, Beta 1.0
+Validation Loss: 38.35932922363281
+Train Losses:
+  pred loss: 18.184634399414062, pred acc: 0.7121194779872895
+  stop loss: 3.8985713958740233, stop acc: 0.9555842041969299
+  template loss: 1.4833748817443848, template acc: 0.6810513496398926
+  molecule label loss: 2.088506507873535, molecule acc: 0.5969263553619385
+  kl loss: 0.9478919982910157
+  reconstruction loss: 25.655083465576173
+
+Epoch 40, Counter 820, Beta 1.0
+Validation Loss: 38.24876022338867
+Train Losses:
+  pred loss: 18.08704833984375, pred acc: 0.714775025844574
+  stop loss: 3.860062026977539, stop acc: 0.9558473259210587
+  template loss: 1.47662353515625, template acc: 0.679876708984375
+  molecule label loss: 2.074417304992676, molecule acc: 0.5986212730407715
+  kl loss: 0.9466361999511719
+  reconstruction loss: 25.49815139770508
+
+Epoch 41, Counter 840, Beta 1.0
+Validation Loss: 38.23939895629883
+Train Losses:
+  pred loss: 17.87090301513672, pred acc: 0.7170407146215438
+  stop loss: 3.858066177368164, stop acc: 0.9559493452310562
+  template loss: 1.4541882514953612, template acc: 0.6874375820159913
+  molecule label loss: 2.0605085372924803, molecule acc: 0.5997735977172851
+  kl loss: 0.9434956550598145
+  reconstruction loss: 25.24366254806519
+
+Epoch 42, Counter 860, Beta 1.0
+Validation Loss: 38.05021286010742
+Train Losses:
+  pred loss: 17.74370574951172, pred acc: 0.7191305339336396
+  stop loss: 3.825461196899414, stop acc: 0.956594243645668
+  template loss: 1.4165478706359864, template acc: 0.6892753601074219
+  molecule label loss: 1.9985553741455078, molecule acc: 0.6116109848022461
+  kl loss: 0.9461251258850097
+  reconstruction loss: 24.984273433685303
+
+Epoch 43, Counter 880, Beta 1.0
+Validation Loss: 37.962982177734375
+Train Losses:
+  pred loss: 17.621401977539062, pred acc: 0.7198218911886215
+  stop loss: 3.803003692626953, stop acc: 0.9568904906511306
+  template loss: 1.3906050682067872, template acc: 0.6972581386566162
+  molecule label loss: 1.957556915283203, molecule acc: 0.6187937259674072
+  kl loss: 0.9472393035888672
+  reconstruction loss: 24.77256660461426
+
+Epoch 44, Counter 900, Beta 1.0
+Validation Loss: 37.836997985839844
+Train Losses:
+  pred loss: 17.46990509033203, pred acc: 0.7216185033321381
+  stop loss: 3.763416290283203, stop acc: 0.9572437107563019
+  template loss: 1.357966709136963, template acc: 0.7021576404571533
+  molecule label loss: 1.941341018676758, molecule acc: 0.6224233150482178
+  kl loss: 0.9436270713806152
+  reconstruction loss: 24.532628726959228
+
+Epoch 45, Counter 920, Beta 1.0
+Validation Loss: 37.65092086791992
+Train Losses:
+  pred loss: 17.37840576171875, pred acc: 0.7228733748197556
+  stop loss: 3.728667449951172, stop acc: 0.9577511548995972
+  template loss: 1.343465518951416, template acc: 0.7037917613983155
+  molecule label loss: 1.908498764038086, molecule acc: 0.6262964248657227
+  kl loss: 0.9467985153198242
+  reconstruction loss: 24.359041023254395
+
+Epoch 46, Counter 940, Beta 1.0
+Validation Loss: 37.48178482055664
+Train Losses:
+  pred loss: 17.18096923828125, pred acc: 0.7277044415473938
+  stop loss: 3.7035907745361327, stop acc: 0.9579594939947128
+  template loss: 1.3124213218688965, template acc: 0.7135384559631348
+  molecule label loss: 1.8804752349853515, molecule acc: 0.6304404258728027
+  kl loss: 0.9448105812072753
+  reconstruction loss: 24.077455043792725
+
+Epoch 47, Counter 960, Beta 1.0
+Validation Loss: 37.771297454833984
+Train Losses:
+  pred loss: 17.065463256835937, pred acc: 0.7276942372322083
+  stop loss: 3.6553012847900392, stop acc: 0.958706071972847
+  template loss: 1.2642106056213378, template acc: 0.7218148708343506
+  molecule label loss: 1.8402292251586914, molecule acc: 0.6385837078094483
+  kl loss: 0.9444427490234375
+  reconstruction loss: 23.82520294189453
+
+Epoch 48, Counter 980, Beta 1.0
+Validation Loss: 37.71330261230469
+Train Losses:
+  pred loss: 17.05811767578125, pred acc: 0.7292056620121002
+  stop loss: 3.7029888153076174, stop acc: 0.9582505136728287
+  template loss: 1.2588850021362306, template acc: 0.7229428291320801
+  molecule label loss: 1.8217155456542968, molecule acc: 0.6396276473999023
+  kl loss: 0.9461052894592286
+  reconstruction loss: 23.841705989837646
+
+Epoch 49, Counter 1000, Beta 1.0
+Validation Loss: 37.50835418701172
+Train Losses:
+  pred loss: 16.811497497558594, pred acc: 0.7319961696863174
+  stop loss: 3.6405677795410156, stop acc: 0.9588020831346512
+  template loss: 1.2240306854248046, template acc: 0.7304966926574707
+  molecule label loss: 1.7909740447998046, molecule acc: 0.6443429946899414
+  kl loss: 0.9430184364318848
+  reconstruction loss: 23.46707067489624
+
+Epoch 50, Counter 1020, Beta 1.0
+Validation Loss: 37.455352783203125
+Train Losses:
+  pred loss: 16.77466583251953, pred acc: 0.7330511778593063
+  stop loss: 3.6116546630859374, stop acc: 0.9593417137861252
+  template loss: 1.2201557159423828, template acc: 0.7313454151153564
+  molecule label loss: 1.7756017684936523, molecule acc: 0.6467316627502442
+  kl loss: 0.9425774574279785
+  reconstruction loss: 23.38207769393921
+
+Epoch 51, Counter 1040, Beta 1.0
+Validation Loss: 37.44122314453125
+Train Losses:
+  pred loss: 16.632138061523438, pred acc: 0.7345597475767136
+  stop loss: 3.5832054138183596, stop acc: 0.9596116721630097
+  template loss: 1.200961971282959, template acc: 0.7337547302246094
+  molecule label loss: 1.7421875, molecule acc: 0.6508657455444335
+  kl loss: 0.9427433013916016
+  reconstruction loss: 23.158494186401366
+
+Epoch 52, Counter 1060, Beta 1.0
+Validation Loss: 37.40361404418945
+Train Losses:
+  pred loss: 16.48418731689453, pred acc: 0.7354771554470062
+  stop loss: 3.5303783416748047, stop acc: 0.9602217465639115
+  template loss: 1.166957473754883, template acc: 0.7409183502197265
+  molecule label loss: 1.7158449172973633, molecule acc: 0.6557192802429199
+  kl loss: 0.9434289932250977
+  reconstruction loss: 22.89736843109131
+
+Epoch 53, Counter 1080, Beta 1.0
+Validation Loss: 37.29743194580078
+Train Losses:
+  pred loss: 16.422604370117188, pred acc: 0.7369403630495072
+  stop loss: 3.5183246612548826, stop acc: 0.9603787213563919
+  template loss: 1.1570576667785644, template acc: 0.7435739517211915
+  molecule label loss: 1.6920228958129884, molecule acc: 0.6613630771636962
+  kl loss: 0.9435016632080078
+  reconstruction loss: 22.79001121520996
+
+Epoch 54, Counter 1100, Beta 1.0
+Validation Loss: 37.26140213012695
+Train Losses:
+  pred loss: 16.298426818847656, pred acc: 0.739003700017929
+  stop loss: 3.5208553314208983, stop acc: 0.9603625476360321
+  template loss: 1.1423212051391602, template acc: 0.7466377258300781
+  molecule label loss: 1.6765792846679688, molecule acc: 0.6612603664398193
+  kl loss: 0.943448257446289
+  reconstruction loss: 22.638183212280275
+
+Epoch 55, Counter 1120, Beta 1.0
+Validation Loss: 37.435787200927734
+Train Losses:
+  pred loss: 16.20153045654297, pred acc: 0.7395085245370865
+  stop loss: 3.5087360382080077, stop acc: 0.9603270858526229
+  template loss: 1.131759262084961, template acc: 0.7461310863494873
+  molecule label loss: 1.6452060699462892, molecule acc: 0.6675977230072021
+  kl loss: 0.9427448272705078
+  reconstruction loss: 22.48723106384277
+
+Epoch 56, Counter 1140, Beta 1.0
+Validation Loss: 37.320640563964844
+Train Losses:
+  pred loss: 16.156236267089845, pred acc: 0.7406495779752731
+  stop loss: 3.510356903076172, stop acc: 0.9601879596710206
+  template loss: 1.1781195640563964, template acc: 0.7350136756896972
+  molecule label loss: 1.646712303161621, molecule acc: 0.667839765548706
+  kl loss: 0.9463627815246582
+  reconstruction loss: 22.49142713546753
+
+Epoch 57, Counter 1160, Beta 1.0
+Validation Loss: 37.100032806396484
+Train Losses:
+  pred loss: 16.052030944824217, pred acc: 0.7423057794570923
+  stop loss: 3.438813400268555, stop acc: 0.9613202899694443
+  template loss: 1.1090008735656738, template acc: 0.7530656814575195
+  molecule label loss: 1.6250648498535156, molecule acc: 0.6707015991210937
+  kl loss: 0.9438068389892578
+  reconstruction loss: 22.224911117553713
+
+Epoch 58, Counter 1180, Beta 1.0
+Validation Loss: 37.11029052734375
+Train Losses:
+  pred loss: 15.906037902832031, pred acc: 0.7435781538486481
+  stop loss: 3.420235443115234, stop acc: 0.9616209208965302
+  template loss: 1.0765252113342285, template acc: 0.7616708278656006
+  molecule label loss: 1.5883285522460937, molecule acc: 0.6764637947082519
+  kl loss: 0.9439681053161622
+  reconstruction loss: 21.991127109527586
+
+Epoch 59, Counter 1200, Beta 1.0
+Validation Loss: 37.03089904785156
+Train Losses:
+  pred loss: 15.804182434082032, pred acc: 0.7460849642753601
+  stop loss: 3.4001285552978517, stop acc: 0.9622038751840591
+  template loss: 1.0422141075134277, template acc: 0.7670537948608398
+  molecule label loss: 1.5556923866271972, molecule acc: 0.6828179836273194
+  kl loss: 0.9429708480834961
+  reconstruction loss: 21.802213478088376
+
+Epoch 60, Counter 1220, Beta 1.0
+Validation Loss: 37.005897521972656
+Train Losses:
+  pred loss: 15.689088439941406, pred acc: 0.7467687994241714
+  stop loss: 3.355237579345703, stop acc: 0.9623490035533905
+  template loss: 1.0256877899169923, template acc: 0.7736936092376709
+  molecule label loss: 1.5309569358825683, molecule acc: 0.6876861572265625
+  kl loss: 0.9406957626342773
+  reconstruction loss: 21.6009729385376
+
+Epoch 61, Counter 1240, Beta 1.0
+Validation Loss: 36.748905181884766
+Train Losses:
+  pred loss: 15.661495971679688, pred acc: 0.7476416885852813
+  stop loss: 3.367470932006836, stop acc: 0.9623915195465088
+  template loss: 1.0046780586242676, template acc: 0.7754669666290284
+  molecule label loss: 1.5273566246032715, molecule acc: 0.6872314453125
+  kl loss: 0.9407075881958008
+  reconstruction loss: 21.56100292205811
+
+Epoch 62, Counter 1260, Beta 1.0
+Validation Loss: 36.82014846801758
+Train Losses:
+  pred loss: 15.509806823730468, pred acc: 0.7503709405660629
+  stop loss: 3.330034637451172, stop acc: 0.9628418982028961
+  template loss: 0.9891227722167969, template acc: 0.7796886920928955
+  molecule label loss: 1.4916744232177734, molecule acc: 0.6929562568664551
+  kl loss: 0.9410809516906739
+  reconstruction loss: 21.320639324188235
+
+Epoch 63, Counter 1280, Beta 1.0
+Validation Loss: 37.01749038696289
+Train Losses:
+  pred loss: 15.402059936523438, pred acc: 0.7507759928703308
+  stop loss: 3.3341514587402346, stop acc: 0.9627933323383331
+  template loss: 0.9726622581481934, template acc: 0.7816817283630371
+  molecule label loss: 1.4635924339294433, molecule acc: 0.6994385242462158
+  kl loss: 0.9408222198486328
+  reconstruction loss: 21.172468185424805
+
+Epoch 64, Counter 1300, Beta 1.0
+Validation Loss: 36.74977493286133
+Train Losses:
+  pred loss: 15.383134460449218, pred acc: 0.7511244714260101
+  stop loss: 3.44150390625, stop acc: 0.9610220789909363
+  template loss: 0.9628056526184082, template acc: 0.7838990211486816
+  molecule label loss: 1.4513540267944336, molecule acc: 0.6998465061187744
+  kl loss: 0.9411338806152344
+  reconstruction loss: 21.23880081176758
+
+Epoch 65, Counter 1320, Beta 1.0
+Validation Loss: 36.812496185302734
+Train Losses:
+  pred loss: 15.292878723144531, pred acc: 0.7523785144090652
+  stop loss: 3.3405685424804688, stop acc: 0.9626026630401612
+  template loss: 0.9412137985229492, template acc: 0.7894446849822998
+  molecule label loss: 1.4428577423095703, molecule acc: 0.6990670680999755
+  kl loss: 0.9410284042358399
+  reconstruction loss: 21.01752414703369
+
+Epoch 66, Counter 1340, Beta 1.0
+Validation Loss: 36.67172622680664
+Train Losses:
+  pred loss: 15.216842651367188, pred acc: 0.753649577498436
+  stop loss: 3.300299072265625, stop acc: 0.9632385700941086
+  template loss: 0.9500414848327636, template acc: 0.7873120307922363
+  molecule label loss: 1.429597759246826, molecule acc: 0.7016790390014649
+  kl loss: 0.9420799255371094
+  reconstruction loss: 20.89678115844727
+
+Epoch 67, Counter 1360, Beta 1.0
+Validation Loss: 36.588008880615234
+Train Losses:
+  pred loss: 15.082780456542968, pred acc: 0.7561454385519027
+  stop loss: 3.2585304260253904, stop acc: 0.9638331472873688
+  template loss: 0.9256136894226075, template acc: 0.7907687187194824
+  molecule label loss: 1.396293830871582, molecule acc: 0.7089493751525879
+  kl loss: 0.9441337585449219
+  reconstruction loss: 20.66321792602539
+
+Epoch 68, Counter 1380, Beta 1.0
+Validation Loss: 36.628807067871094
+Train Losses:
+  pred loss: 15.026322937011718, pred acc: 0.7566052973270416
+  stop loss: 3.2425090789794924, stop acc: 0.9636691212654114
+  template loss: 0.8984294891357422, template acc: 0.798250675201416
+  molecule label loss: 1.3721678733825684, molecule acc: 0.7129998683929444
+  kl loss: 0.942720890045166
+  reconstruction loss: 20.539427852630617
+
+Epoch 69, Counter 1400, Beta 1.0
+Validation Loss: 36.34555435180664
+Train Losses:
+  pred loss: 14.969569396972656, pred acc: 0.7567736357450485
+  stop loss: 3.232757568359375, stop acc: 0.96416175365448
+  template loss: 0.8926399230957032, template acc: 0.7992581367492676
+  molecule label loss: 1.3864763259887696, molecule acc: 0.7075270652770996
+  kl loss: 0.9400351524353028
+  reconstruction loss: 20.48144006729126
+
+Epoch 70, Counter 1420, Beta 1.0
+Validation Loss: 36.457027435302734
+Train Losses:
+  pred loss: 14.896409606933593, pred acc: 0.7569733947515488
+  stop loss: 3.22633056640625, stop acc: 0.9638744235038758
+  template loss: 0.8710373878479004, template acc: 0.8032231330871582
+  molecule label loss: 1.3311418533325194, molecule acc: 0.7201271057128906
+  kl loss: 0.9401071548461915
+  reconstruction loss: 20.32491817474365
+
+Epoch 71, Counter 1440, Beta 1.0
+Validation Loss: 36.54084777832031
+Train Losses:
+  pred loss: 14.794223022460937, pred acc: 0.7597523033618927
+  stop loss: 3.199593925476074, stop acc: 0.9640262126922607
+  template loss: 0.8530806541442871, template acc: 0.8103368759155274
+  molecule label loss: 1.3200096130371093, molecule acc: 0.7219456672668457
+  kl loss: 0.9391477584838868
+  reconstruction loss: 20.166905403137207
+
+Epoch 72, Counter 1460, Beta 1.0
+Validation Loss: 36.21291732788086
+Train Losses:
+  pred loss: 14.719412231445313, pred acc: 0.7610705643892288
+  stop loss: 3.181156539916992, stop acc: 0.9645278811454773
+  template loss: 0.8469239234924316, template acc: 0.8088129043579102
+  molecule label loss: 1.2997029304504395, molecule acc: 0.7246906757354736
+  kl loss: 0.9422333717346192
+  reconstruction loss: 20.04719839096069
+
+Epoch 73, Counter 1480, Beta 1.0
+Validation Loss: 36.226600646972656
+Train Losses:
+  pred loss: 14.580145263671875, pred acc: 0.7620629966259003
+  stop loss: 3.1719070434570313, stop acc: 0.9642161428928375
+  template loss: 0.830560302734375, template acc: 0.8128445625305176
+  molecule label loss: 1.2833014488220216, molecule acc: 0.7283130645751953
+  kl loss: 0.9408082962036133
+  reconstruction loss: 19.86591320037842
+
+Epoch 74, Counter 1500, Beta 1.0
+Validation Loss: 36.320011138916016
+Train Losses:
+  pred loss: 14.564952087402343, pred acc: 0.7624939024448395
+  stop loss: 3.126322364807129, stop acc: 0.9649831593036652
+  template loss: 0.8289814949035644, template acc: 0.8123136520385742
+  molecule label loss: 1.2726462364196778, molecule acc: 0.730532455444336
+  kl loss: 0.9417008399963379
+  reconstruction loss: 19.7929030418396
+
+Epoch 75, Counter 1520, Beta 1.0
+Validation Loss: 36.2486572265625
+Train Losses:
+  pred loss: 14.462351989746093, pred acc: 0.7639085948467255
+  stop loss: 3.1296939849853516, stop acc: 0.9651262938976288
+  template loss: 0.812401008605957, template acc: 0.8178736686706543
+  molecule label loss: 1.2557838439941407, molecule acc: 0.7297304153442383
+  kl loss: 0.9414633750915528
+  reconstruction loss: 19.66023187637329
+
+Epoch 76, Counter 1540, Beta 1.0
+Validation Loss: 36.13431930541992
+Train Losses:
+  pred loss: 14.427328491210938, pred acc: 0.7648354411125183
+  stop loss: 3.096803092956543, stop acc: 0.965821135044098
+  template loss: 0.7980547904968261, template acc: 0.8197848320007324
+  molecule label loss: 1.2235122680664063, molecule acc: 0.7379730701446533
+  kl loss: 0.9402228355407715
+  reconstruction loss: 19.545699405670163
+
+Epoch 77, Counter 1560, Beta 1.0
+Validation Loss: 36.219764709472656
+Train Losses:
+  pred loss: 14.400048828125, pred acc: 0.7649304419755936
+  stop loss: 3.109700012207031, stop acc: 0.9652459174394608
+  template loss: 0.790533447265625, template acc: 0.8237217903137207
+  molecule label loss: 1.2082900047302245, molecule acc: 0.7410345077514648
+  kl loss: 0.9417215347290039
+  reconstruction loss: 19.5085729598999
+
+Epoch 78, Counter 1580, Beta 1.0
+Validation Loss: 36.10927200317383
+Train Losses:
+  pred loss: 14.280838012695312, pred acc: 0.7665056765079499
+  stop loss: 3.0780193328857424, stop acc: 0.9655319422483444
+  template loss: 0.8058511734008789, template acc: 0.8155463218688965
+  molecule label loss: 1.2135595321655273, molecule acc: 0.7397127628326416
+  kl loss: 0.9421367645263672
+  reconstruction loss: 19.378268814086915
+
+Epoch 79, Counter 1600, Beta 1.0
+Validation Loss: 36.18685531616211
+Train Losses:
+  pred loss: 14.222303771972657, pred acc: 0.7681199550628662
+  stop loss: 3.096017074584961, stop acc: 0.9654869496822357
+  template loss: 0.7762711048126221, template acc: 0.8254718780517578
+  molecule label loss: 1.183496856689453, molecule acc: 0.7451296806335449
+  kl loss: 0.9412057876586915
+  reconstruction loss: 19.27808895111084
+
+Epoch 80, Counter 1620, Beta 1.0
+Validation Loss: 36.00617218017578
+Train Losses:
+  pred loss: 14.138333129882813, pred acc: 0.7691714465618134
+  stop loss: 3.050105094909668, stop acc: 0.9661433190107346
+  template loss: 0.7509974002838135, template acc: 0.8311638832092285
+  molecule label loss: 1.1642292022705079, molecule acc: 0.7478840827941895
+  kl loss: 0.9399415969848632
+  reconstruction loss: 19.103663444519043
+
+Epoch 81, Counter 1640, Beta 1.0
+Validation Loss: 36.0858039855957
+Train Losses:
+  pred loss: 14.129759216308594, pred acc: 0.7692427337169647
+  stop loss: 3.0148235321044923, stop acc: 0.9665731549263
+  template loss: 0.7381135940551757, template acc: 0.8339876174926758
+  molecule label loss: 1.1464603424072266, molecule acc: 0.7511365413665771
+  kl loss: 0.9417044639587402
+  reconstruction loss: 19.029158878326417
+
+Epoch 82, Counter 1660, Beta 1.0
+Validation Loss: 36.06252670288086
+Train Losses:
+  pred loss: 14.007148742675781, pred acc: 0.7687603652477264
+  stop loss: 3.0193620681762696, stop acc: 0.9665244787931442
+  template loss: 0.7425925254821777, template acc: 0.8332984924316407
+  molecule label loss: 1.146898078918457, molecule acc: 0.7508502006530762
+  kl loss: 0.9411858558654785
+  reconstruction loss: 18.916001033782962
+
+Epoch 83, Counter 1680, Beta 1.0
+Validation Loss: 35.93928909301758
+Train Losses:
+  pred loss: 13.879324340820313, pred acc: 0.7718950659036636
+  stop loss: 3.006173515319824, stop acc: 0.9667116016149521
+  template loss: 0.7301085472106934, template acc: 0.8355334281921387
+  molecule label loss: 1.1239832878112792, molecule acc: 0.7545715808868408
+  kl loss: 0.9388302803039551
+  reconstruction loss: 18.739587688446047
+
+Epoch 84, Counter 1700, Beta 1.0
+Validation Loss: 35.927791595458984
+Train Losses:
+  pred loss: 13.882658386230469, pred acc: 0.7721099644899369
+  stop loss: 2.9947954177856446, stop acc: 0.966800582408905
+  template loss: 0.708352518081665, template acc: 0.8401899337768555
+  molecule label loss: 1.1123950004577636, molecule acc: 0.7554197788238526
+  kl loss: 0.9407542228698731
+  reconstruction loss: 18.69820146560669
+
+Epoch 85, Counter 1720, Beta 1.0
+Validation Loss: 35.88472366333008
+Train Losses:
+  pred loss: 13.756001281738282, pred acc: 0.7745522648096085
+  stop loss: 2.9841373443603514, stop acc: 0.9669131249189377
+  template loss: 0.6954275131225586, template acc: 0.8420955657958984
+  molecule label loss: 1.0837135314941406, molecule acc: 0.7611222267150879
+  kl loss: 0.9378008842468262
+  reconstruction loss: 18.519279193878173
+
+Epoch 86, Counter 1740, Beta 1.0
+Validation Loss: 35.83790588378906
+Train Losses:
+  pred loss: 13.768258666992187, pred acc: 0.7739599585533142
+  stop loss: 2.951773834228516, stop acc: 0.9673280358314514
+  template loss: 0.6961870670318604, template acc: 0.8437904357910156
+  molecule label loss: 1.0673108100891113, molecule acc: 0.7651656627655029
+  kl loss: 0.9401331901550293
+  reconstruction loss: 18.483530139923094
+
+Epoch 87, Counter 1760, Beta 1.0
+Validation Loss: 35.98876953125
+Train Losses:
+  pred loss: 13.70103759765625, pred acc: 0.7747092217206955
+  stop loss: 2.937681198120117, stop acc: 0.9670875847339631
+  template loss: 0.680665922164917, template acc: 0.8473566055297852
+  molecule label loss: 1.0581589698791505, molecule acc: 0.7684877395629883
+  kl loss: 0.9378690719604492
+  reconstruction loss: 18.37754383087158
+
+Epoch 88, Counter 1780, Beta 1.0
+Validation Loss: 35.787410736083984
+Train Losses:
+  pred loss: 13.603622436523438, pred acc: 0.7753590494394302
+  stop loss: 2.937294578552246, stop acc: 0.9671469509601593
+  template loss: 0.6757286071777344, template acc: 0.8478425025939942
+  molecule label loss: 1.0441594123840332, molecule acc: 0.7711461544036865
+  kl loss: 0.9394366264343261
+  reconstruction loss: 18.260804462432862
+
+Epoch 89, Counter 1800, Beta 1.0
+Validation Loss: 35.88727569580078
+Train Losses:
+  pred loss: 13.599833679199218, pred acc: 0.7771095335483551
+  stop loss: 2.9516897201538086, stop acc: 0.967253839969635
+  template loss: 0.6635642051696777, template acc: 0.8529758453369141
+  molecule label loss: 1.032982063293457, molecule acc: 0.7705822467803956
+  kl loss: 0.9386760711669921
+  reconstruction loss: 18.248068618774415
+
+Epoch 90, Counter 1820, Beta 1.0
+Validation Loss: 35.846370697021484
+Train Losses:
+  pred loss: 13.42548065185547, pred acc: 0.778363686800003
+  stop loss: 2.8996564865112306, stop acc: 0.9676903903484344
+  template loss: 0.6733728885650635, template acc: 0.8493095397949219
+  molecule label loss: 1.036545753479004, molecule acc: 0.7693344116210937
+  kl loss: 0.9389376640319824
+  reconstruction loss: 18.035056781768798
+
+Epoch 91, Counter 1840, Beta 1.0
+Validation Loss: 36.06032943725586
+Train Losses:
+  pred loss: 13.410443115234376, pred acc: 0.7787884145975112
+  stop loss: 2.8983856201171876, stop acc: 0.9681174576282501
+  template loss: 0.6508665084838867, template acc: 0.8544867515563965
+  molecule label loss: 1.00147705078125, molecule acc: 0.7765825271606446
+  kl loss: 0.9379415512084961
+  reconstruction loss: 17.961173439025877
+
+Epoch 92, Counter 1860, Beta 1.0
+Validation Loss: 35.906097412109375
+Train Losses:
+  pred loss: 13.347807312011719, pred acc: 0.7810319900512696
+  stop loss: 2.9126354217529298, stop acc: 0.9674740105867385
+  template loss: 0.6449635982513428, template acc: 0.8555739402770997
+  molecule label loss: 0.9803735733032226, molecule acc: 0.7813782691955566
+  kl loss: 0.9357139587402343
+  reconstruction loss: 17.8857780456543
+
+Epoch 93, Counter 1880, Beta 1.0
+Validation Loss: 35.73545837402344
+Train Losses:
+  pred loss: 13.289187622070312, pred acc: 0.7813227504491806
+  stop loss: 2.8942358016967775, stop acc: 0.9679027169942855
+  template loss: 0.6432181358337402, template acc: 0.8531548500061035
+  molecule label loss: 0.9776804924011231, molecule acc: 0.7789944648742676
+  kl loss: 0.9365396499633789
+  reconstruction loss: 17.804323387145995
+
+Epoch 94, Counter 1900, Beta 1.0
+Validation Loss: 35.713104248046875
+Train Losses:
+  pred loss: 13.217356872558593, pred acc: 0.781606525182724
+  stop loss: 2.89648380279541, stop acc: 0.9676140487194062
+  template loss: 0.6440500259399414, template acc: 0.8531252861022949
+  molecule label loss: 0.9775501251220703, molecule acc: 0.7788091659545898
+  kl loss: 0.936250877380371
+  reconstruction loss: 17.735442543029787
+
+Epoch 95, Counter 1920, Beta 1.0
+Validation Loss: 35.79523849487305
+Train Losses:
+  pred loss: 13.204420471191407, pred acc: 0.7821468114852905
+  stop loss: 2.8870948791503905, stop acc: 0.9680510967969894
+  template loss: 0.6249906063079834, template acc: 0.860369873046875
+  molecule label loss: 0.9778308868408203, molecule acc: 0.7790059566497802
+  kl loss: 0.9364069938659668
+  reconstruction loss: 17.694337940216066
+
+Epoch 96, Counter 1940, Beta 1.0
+Validation Loss: 35.869075775146484
+Train Losses:
+  pred loss: 13.096113586425782, pred acc: 0.7834883064031601
+  stop loss: 2.8783884048461914, stop acc: 0.9679970800876617
+  template loss: 0.6207158088684082, template acc: 0.8602710723876953
+  molecule label loss: 0.9512101173400879, molecule acc: 0.784943962097168
+  kl loss: 0.9360862731933594
+  reconstruction loss: 17.546428680419922
+
+Epoch 97, Counter 1960, Beta 1.0
+Validation Loss: 35.73212814331055
+Train Losses:
+  pred loss: 13.094654846191407, pred acc: 0.7826898038387299
+  stop loss: 2.9003837585449217, stop acc: 0.9676115483045578
+  template loss: 0.6064453125, template acc: 0.8636730194091797
+  molecule label loss: 0.919489574432373, molecule acc: 0.7929169654846191
+  kl loss: 0.9346007347106934
+  reconstruction loss: 17.52097177505493
+
+Epoch 98, Counter 1980, Beta 1.0
+Validation Loss: 35.84870147705078
+Train Losses:
+  pred loss: 13.107987976074218, pred acc: 0.782842880487442
+  stop loss: 2.9383384704589846, stop acc: 0.967284032702446
+  template loss: 0.6110523700714111, template acc: 0.8618022918701171
+  molecule label loss: 0.9118462562561035, molecule acc: 0.7929925918579102
+  kl loss: 0.9371063232421875
+  reconstruction loss: 17.569224548339843
+
+Epoch 99, Counter 2000, Beta 1.0
+Validation Loss: 35.67415237426758
+Train Losses:
+  pred loss: 13.04825439453125, pred acc: 0.7822501957416534
+  stop loss: 2.898833656311035, stop acc: 0.9676366776227951
+  template loss: 0.5872983455657959, template acc: 0.8693291664123535
+  molecule label loss: 0.9001577377319336, molecule acc: 0.7951866149902344
+  kl loss: 0.9339426040649415
+  reconstruction loss: 17.434543418884278
 

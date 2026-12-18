@@ -11,7 +11,7 @@ from torch.autograd import Variable
 # [GPU] Mixed precision training
 from torch.cuda.amp import autocast, GradScaler
 
-import math, random, sys, argparse
+import math, random, sys, argparse, copy
 from collections import deque
 # [tqdm] Import for progress bars
 from tqdm import tqdm
@@ -36,7 +36,17 @@ parser.add_argument("--ecc-R", type=int, default=3, help="Repetition factor for 
 parser.add_argument("--subset", type=int, default=None, help="Limit dataset size for testing")
 parser.add_argument("--patience", type=int, default=10, help="Early stopping patience")
 parser.add_argument("--min-delta", type=float, default=0.0, help="Minimum improvement threshold")
+parser.add_argument("--resume", action="store_true", help="Resume from train_state.pt in the save directory if present")
+parser.add_argument("--epochs", type=int, default=None, help="Maximum training epochs (default: 100; 5 when --subset is used without --epochs)")
 args = parser.parse_args()
+
+# Deterministic training: seed python, numpy and torch RNGs.
+from brxngenerator.utils.core import RANDOM_SEED as _SEED
+random.seed(_SEED)
+np.random.seed(_SEED)
+torch.manual_seed(_SEED)
+if torch.cuda.is_available():
+	torch.cuda.manual_seed_all(_SEED)
 
 def schedule(counter, M):
 	x = counter/(2*M)
@@ -91,9 +101,33 @@ def train(data_pairs, model, config_args, train_args):
 	patience_counter = 0
 	patience = train_args.patience
 	min_delta = train_args.min_delta
+	start_epoch = 0
+
+	# Resumable training state (saved every epoch)
+	state_path = os.path.join(save_path, "train_state.pt")
+	best_model_path = "{}/bvae_best_model_with{}.pt".format(save_path, TaskID)
+	if getattr(train_args, "resume", False) and os.path.exists(state_path):
+		state = torch.load(state_path, map_location=device, weights_only=False)
+		model.load_state_dict(state["model_state"])
+		optimizer.load_state_dict(state["optimizer_state"])
+		scheduler.load_state_dict(state["scheduler_state"])
+		best_val_loss = state["best_val_loss"]
+		best_model_state = state.get("best_model_state")
+		patience_counter = state["patience_counter"]
+		counter = state["counter"]
+		total_step = state["total_step"]
+		temp = state["temp"]
+		start_epoch = state["epoch"] + 1
+		if "random_state" in state:
+			random.setstate(state["random_state"])
+			np.random.set_state(state["numpy_random_state"])
+			torch.set_rng_state(state["torch_rng_state"])
+		print(f"Resumed training from {state_path} at epoch {start_epoch}")
+	elif getattr(train_args, "resume", False):
+		print(f"--resume requested but {state_path} not found; starting fresh")
 
 	# [tqdm] Epoch progress bar
-	epoch_pbar = tqdm(range(config_args['epochs']), desc="Training Epochs", unit="epoch")
+	epoch_pbar = tqdm(range(start_epoch, config_args['epochs']), desc="Training Epochs", unit="epoch", initial=start_epoch, total=config_args['epochs'])
 	for epoch in epoch_pbar:
 		random.shuffle(train_pairs)
 		# [GPU] Optimize DataLoader with pin_memory and num_workers
@@ -206,21 +240,39 @@ def train(data_pairs, model, config_args, train_args):
 		if val_loss < best_val_loss - min_delta:
 			print(f"Best model updated at epoch {epoch}, val_loss = {val_loss:.6f}")
 			best_val_loss = val_loss
-			best_model_state = model.state_dict().copy()  # Deep copy current state
+			best_model_state = copy.deepcopy(model.state_dict())  # deep copy: tensors must not alias the live model
 			patience_counter = 0
+			# Persist the best checkpoint immediately so an interrupted run never loses it.
+			torch.save(best_model_state, best_model_path)
 		else:
 			patience_counter += 1
 			print(f"No improvement for {patience_counter}/{patience} epochs")
-			
+
+		# Save resumable state every epoch.
+		torch.save({
+			"epoch": epoch,
+			"model_state": model.state_dict(),
+			"optimizer_state": optimizer.state_dict(),
+			"scheduler_state": scheduler.state_dict(),
+			"best_val_loss": best_val_loss,
+			"best_model_state": best_model_state,
+			"patience_counter": patience_counter,
+			"counter": counter,
+			"total_step": total_step,
+			"temp": temp,
+			"random_state": random.getstate(),
+			"numpy_random_state": np.random.get_state(),
+			"torch_rng_state": torch.get_rng_state(),
+		}, state_path)
+		
 		# Check for early stopping
 		if patience_counter >= patience:
 			print(f"Early stopping triggered at epoch {epoch}")
 			epoch_pbar.close()  # [tqdm] Close progress bar on early stop
 			break
 	
-	# Save only the best model at the end
+	# Ensure the best model is on disk at the end
 	if best_model_state is not None:
-		best_model_path = "{}/bvae_best_model_with{}.pt".format(save_path, TaskID)  # [Fix] Changed .npy to .pt for PyTorch compatibility
 		torch.save(best_model_state, best_model_path)
 		print(f"Best model saved: {best_model_path}")
 	else:
@@ -230,7 +282,7 @@ def validate(data_pairs, model, args):
 	model.eval()  # Set model to evaluation mode
 	beta = args['beta']
 	batch_size = args['batch_size']
-	dataloader = DataLoader(data_pairs, batch_size = batch_size, shuffle = True, collate_fn = lambda x:x)
+	dataloader = DataLoader(data_pairs, batch_size = batch_size, shuffle = False, collate_fn = lambda x:x)
 
 	total_pred_acc =0
 	total_stop_acc = 0
@@ -277,9 +329,9 @@ batch_size = 1000
 
 vocab_path = "./weights/data.txt_fragmentvocab.txt"
 data_filename = "./data/data.txt"
-epochs = 100
+epochs = args.epochs if args.epochs is not None else 100
 # [DEV] Override epochs for subset testing
-if args.subset is not None:
+if args.subset is not None and args.epochs is None:
     epochs = min(5, epochs)  # Limit epochs for dev testing
     print(f"[DEV] Subset mode: limiting epochs to {epochs}")
 
@@ -390,6 +442,8 @@ model = bFTRXNVAE(fragmentDic, reactantDic, templateDic, hidden_size, latent_siz
                   fragment_embedding=None, reactant_embedding=None, template_embedding=None,
                   ecc_type=args.ecc_type, ecc_R=args.ecc_R).to(device)
 print("size of data pairs:", len(data_pairs))
+os.makedirs(save_path, exist_ok=True)
+fragmentDic.save(os.path.join(save_path, "fragment_vocab.txt"))
 train(data_pairs, model, config_args, args)
 
 

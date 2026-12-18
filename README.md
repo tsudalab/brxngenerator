@@ -131,10 +131,18 @@ progress bar. The best model is written to
 weights/hidden_size_<H>_latent_size_<L>_depth_<D>_beta_<B>_lr_<LR>/bvae_best_model_with.pt
 ```
 
-and losses are appended to `loss_record_with.txt` in the same directory.
+The ordered fragment vocabulary used by the run is written next to the checkpoint as
+`fragment_vocab.txt`, and per-epoch losses are appended to `loss_record_with.txt` in the
+same directory. `train_state.pt` (resumable state, git-ignored) is refreshed after every
+epoch and the best checkpoint is written immediately on each validation improvement, so an
+interrupted run can be continued with `trainvae.py -n <same set> --resume`. Training is
+seeded from `config.RANDOM_SEED` (Python/NumPy/PyTorch), and validation order is
+deterministic.
 
-> Training overwrites files under `weights/`. Copy the directory first if you want to keep
-> the shipped checkpoint (parameter set 0).
+> Training overwrites `bvae_best_model_with.pt` / `fragment_vocab.txt` and appends to
+> `loss_record_with.txt` under `weights/`. Copy the directory first if you want to keep the
+> shipped checkpoint (parameter set 0). The original pre-retraining checkpoint is preserved
+> as `bvae_best_model_with_legacy_vocab.pt` (see [Data and checkpoints](#data-and-checkpoints)).
 
 ### 2. Sample molecules
 
@@ -145,7 +153,10 @@ uv run python sample.py -n 1 \
 ```
 
 `sample.py` decodes 10 (subset mode) or 100 (full mode) samples from the prior, writes
-valid reactions to `generated_reactions.txt` and prints the validity ratio.
+valid reactions to `generated_reactions.txt` and prints the validity ratio. The fragment
+vocabulary is derived from the dataset actually loaded, so use the full dataset (no
+`--subset`) with a checkpoint trained on the full dataset, and `--subset N` only with a
+checkpoint trained on the same subset.
 
 ### 3. Optimize molecular properties (no Gurobi needed)
 
@@ -265,6 +276,8 @@ All defaults live in `brxngenerator/utils/core.py` (there is no YAML config; the
 | `--subset` | all | limit dataset to first N routes (fast testing) |
 | `--patience` | `10` | early-stopping patience (epochs) |
 | `--min-delta` | `0.0` | minimum validation improvement |
+| `--epochs` | `100` (`5` with `--subset`) | maximum training epochs |
+| `--resume` | off | resume from `train_state.pt` in the save directory (saved every epoch; includes model, optimizer, scheduler, epoch/patience counters and RNG state). Pair with a larger `--epochs` to extend a completed run. |
 
 ### `sample.py`
 
@@ -370,14 +383,39 @@ brxngenerator/
   molecule into fragments.
 - `data/logP_values.txt`, `data/SA_scores.txt`, `data/cycle_scores.txt`: means and standard
   deviations used by the logP score.
-- `weights/`: shipped checkpoints (parameter set 0 at hidden 100/latent 100 and comparison
-  checkpoints). Loadable with `strict=True`.
+- `weights/hidden_size_100_latent_size_100_depth_2_beta_1.0_lr_0.001/`:
+  - `bvae_best_model_with.pt` — **canonical checkpoint** (parameter set 0, hidden 100 /
+    latent 100 / depth 2), retrained with the modernized code and the sorted deterministic
+    fragment vocabulary on the full 21,217-route dataset: `trainvae.py -n 0 --epochs 100`
+    on Apple Silicon CPU, best validation loss **35.674** at epoch 99 (~64 s/epoch,
+    ~1 h 46 min training wall time; early-stopping patience 10). Default for
+    `mainstream.py`. Loadable with `strict=True`. Full-dataset `sample.py` check:
+    **validity 0.11** (11/100 sampled routes valid, 3 min 1 s including data loading on
+    CPU).
+  - `fragment_vocab.txt` — exact ordered fragment vocabulary (embedding row order, 271
+    fragments) of the canonical checkpoint.
+  - `loss_record_with.txt` — per-epoch training/validation losses of the canonical run
+    (epochs 0–99).
+  - `bvae_best_model_with_legacy_vocab.pt` and `loss_record_with_legacy_vocab.txt` — the
+    original pre-modernization checkpoint and loss record, **kept unchanged** for
+    reference. It was trained with the old `list(set(...))` vocabulary order; its exact
+    vocabulary ordering was never saved, so it is not usable with the current sorted
+    vocabulary. Use it only for weight/architecture comparison.
+- `weights/hidden_size_200_latent_size_300_depth_2_beta_1.0_lr_0.001/`,
+  `weights/compare_ecc/`, `weights/compare_baseline/`: older auxiliary checkpoints kept as
+  shipped; no vocab files were saved with them.
 
 **Fragment vocabulary determinism:** the fragment vocabulary is built from
 `sorted(fragment_smiles)` in every script (`trainvae.py`, `sample.py`, `mainstream.py`), so
 train/sample/optimize processes always map SMILES to the same embedding rows. Earlier
 versions used `list(set(...))`, whose order changed between processes; checkpoints trained
-that way are not compatible with the sorted ordering and should be retrained.
+that way cannot be mapped back to the sorted order and are not usable for generation.
+`trainvae.py` now also writes the ordered vocabulary to `fragment_vocab.txt` alongside
+each checkpoint.
+
+**Old code is kept:** the pre-modernization code, docs, notebooks and config are preserved
+on the `legacy` branch of this repository (its tip has `gurobi.lic` removed and credential
+strings in the prototype notebooks redacted). `master` holds the modernized code.
 
 ---
 
@@ -412,9 +450,10 @@ loading of the shipped checkpoint.
 
 ## Security and reproducibility notes
 
-- **No credentials are tracked.** `gurobi.lic` and the obsolete prototype notebooks
-  (`mainstream.ipynb`, `notebooks/mainstream.ipynb`) that contained Gurobi WLS credentials
-  were removed, and `*.lic`, `.env` are git-ignored.
+- **No credentials are tracked on `master`.** `gurobi.lic` and the obsolete prototype
+  notebooks (`mainstream.ipynb`, `notebooks/mainstream.ipynb`) that contained Gurobi WLS
+  credentials were removed, and `*.lic`, `.env` are git-ignored. The `legacy` branch keeps
+  the old code with a sanitized tip (licence file removed, credential strings redacted).
 - **Action required by maintainers:** the old Gurobi WLS credentials are still present in
   the git history of earlier commits. Revoke/rotate them in the Gurobi license manager if
   that has not been done already (history rewrite is a separate decision).

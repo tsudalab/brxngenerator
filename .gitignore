@@ -27,3 +27,6 @@ generated_reactions.txt
 gurobi.lic
 *.lic
 .env
+
+# resumable training state
+weights/**/train_state*.pt
