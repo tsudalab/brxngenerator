@@ -8,14 +8,15 @@ import torch
 import torch.nn.functional as F
 import rdkit
 from rdkit.Chem import QED, MolFromSmiles
-import gurobipy as gp
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
 import numpy as np
 from sklearn.metrics import r2_score
 
 
-from ..chemistry.chemistry_core import get_qed_score, get_clogp_score
+from ..chemistry.reactions.reaction_utils import get_qed_score, get_clogp_score
+# [ECC] Import ECC utilities for latent processing
+from .ecc import create_ecc_codec, extract_info_bits
 
 class TorchFM(nn.Module):
     def __init__(self, n=None, k=None):
@@ -48,16 +49,99 @@ class BaseQuboSolver(ABC):
         pass
 
 
-class GurobiQuboSolver(BaseQuboSolver):
-    def __init__(self, options=None):
-        env_params = options or {}
-        # Prefer local license via gurobi.lic or GRB_LICENSE_FILE; fall back to provided params
-        # Auto-wire gurobi.lic in project root if present and no GRB_LICENSE_FILE set
-        project_root = os.path.dirname(os.path.abspath(__file__))
-        license_path = os.path.join(project_root, "gurobi.lic")
-        if not os.environ.get("GRB_LICENSE_FILE") and os.path.exists(license_path):
-            os.environ["GRB_LICENSE_FILE"] = license_path
+def _build_qubo_matrix(model: TorchFM):
+    """QUBO matrix Q such that the surrogate objective is x^T Q x.
 
+    Shared by every solver so they all optimise the exact same objective.
+    """
+    V = model.factor_matrix.detach().cpu().numpy()
+    W = model.lin.weight.detach().cpu().numpy().flatten()
+    Q = V @ V.T
+    np.fill_diagonal(Q, W)
+    return Q
+
+
+def _build_qubo_tensor(model: TorchFM, device=None, dtype=torch.float32):
+    """Same QUBO matrix as :func:`_build_qubo_matrix`, built on a device."""
+    param = next(model.parameters())
+    device = device or param.device
+    V = model.factor_matrix.detach().to(device=device, dtype=dtype)
+    W = model.lin.weight.detach().to(device=device, dtype=dtype).flatten()
+    Q = V @ V.T
+    idx = torch.arange(Q.shape[0], device=device)
+    Q = Q.clone()
+    Q[idx, idx] = W
+    return Q
+
+
+class IsingMachineSolver(BaseQuboSolver):
+    """Local Ising-machine style QUBO solver on the model's device (MPS / CUDA / CPU).
+
+    Maximises x^T Q x over x in {0,1}^n with vectorised multi-start simulated
+    annealing: all restarts are kept in a single (n_restarts, n) tensor so the
+    whole annealing loop runs on the device with no host round-trips.
+    No external solver or licence is required.
+    """
+
+    def __init__(self, n_restarts=64, n_steps=2000, t_init=1.0, t_final=1e-3, seed=0, device=None):
+        self.n_restarts = n_restarts
+        self.n_steps = n_steps
+        self.t_init = t_init
+        self.t_final = t_final
+        self.seed = seed
+        self.device = torch.device(device) if device is not None else None
+
+    def solve(self, model: TorchFM):
+        device = self.device or next(model.parameters()).device
+        Q = _build_qubo_tensor(model, device=device)
+        n = Q.shape[0]
+        R = self.n_restarts
+        # CPU generator keeps the random stream identical across devices (MPS has no Generator)
+        rng = torch.Generator(device="cpu").manual_seed(int(self.seed))
+
+        x = torch.randint(0, 2, (R, n), generator=rng).to(device=device, dtype=torch.float32)
+        qx = x @ Q
+        energy = (x * qx).sum(dim=1)
+        best_x = x.clone()
+        best_e = energy.clone()
+        diag = Q.diagonal().contiguous()
+
+        for step in range(self.n_steps):
+            T = self.t_init * (self.t_final / self.t_init) ** (step / max(1, self.n_steps - 1))
+            k = torch.randint(0, n, (R,), generator=rng).to(device)
+            kcol = k.unsqueeze(1)
+            xk = x.gather(1, kcol).squeeze(1)
+            qxk = qx.gather(1, kcol).squeeze(1)
+            qkk = diag.index_select(0, k)
+            # E(x) = sum_ij Q_ij x_i x_j; flipping bit k changes
+            # E by (1 - 2 x_k) * (2 (Q x)_k + Q_kk (1 - 2 x_k)).
+            delta = (1.0 - 2.0 * xk) * (2.0 * qxk + qkk * (1.0 - 2.0 * xk))
+            noise = torch.rand(R, generator=rng).to(device)
+            accept = (delta >= 0.0) | (noise < torch.exp(torch.clamp(delta / max(T, 1e-12), max=0.0)))
+
+            new_xk = torch.where(accept, 1.0 - xk, xk)
+            dx = new_xk - xk
+            qx = qx + dx.unsqueeze(1) * Q.index_select(1, k).transpose(0, 1)
+            x = x.scatter(1, kcol, new_xk.unsqueeze(1))
+            energy = (x * qx).sum(dim=1)
+
+            better = energy > best_e
+            best_x = torch.where(better.unsqueeze(1), x, best_x)
+            best_e = torch.where(better, energy, best_e)
+
+        e_max, idx = best_e.max(dim=0)
+        solutions = best_x[idx].cpu().numpy().reshape(1, -1)
+        energies = np.array([float(e_max.cpu())])
+        return solutions, energies
+
+
+class GurobiQuboSolver(BaseQuboSolver):
+    """Optional Gurobi solver. Requires gurobipy and a valid licence."""
+
+    def __init__(self, options=None):
+        import gurobipy as gp
+        self.gp = gp
+        env_params = options or {}
         cloud_params = {k: v for k, v in env_params.items() if k in ["WLSACCESSID", "WLSSECRET", "LICENSEID"]}
         if cloud_params:
             print("Using Gurobi with provided parameters (Cloud/Env).")
@@ -67,16 +151,14 @@ class GurobiQuboSolver(BaseQuboSolver):
             self.gurobi_env = gp.Env()
 
     def solve(self, model: TorchFM):
-        V = model.factor_matrix.detach().cpu().numpy()
-        W = model.lin.weight.detach().cpu().numpy().flatten()
-        Q_dense = V @ V.T
-        np.fill_diagonal(Q_dense, W)
-        
+        gp = self.gp
+        Q_dense = _build_qubo_matrix(model)
+
         m = gp.Model("qubo_fm", env=self.gurobi_env)
         m.setParam('OutputFlag', 0)
         n_vars = Q_dense.shape[0]
         x = m.addMVar(shape=n_vars, vtype=gp.GRB.BINARY, name="x")
-        
+
         m.setObjective(x @ Q_dense @ x, gp.GRB.MAXIMIZE)
         m.optimize()
 
@@ -245,23 +327,32 @@ class MoleculeOptimizer:
         prob_decode = True
         binary_size = self.bvae_model.binary_size
         product_list = []
-        
-        latent_half = latent_half.long()
-        
-        for _ in tqdm(range(5000), desc="Decoding Attempts"):
-            if len(product_list) > 5: break
-            
-            random_half = torch.randint(0, 2, (1, binary_size), device=self.device).long()
-            latent_full = torch.cat([latent_half.unsqueeze(0), random_half], dim=1)
 
-            binary = F.one_hot(latent_full, num_classes=2).float().view(1, -1)
-            ft_mean, rxn_mean = binary[:, :binary_size*2], binary[:, binary_size*2:]
-            
-            generated_tree = self.bvae_model.fragment_decoder.decode(ft_mean, prob_decode)
-            g_encoder_output, _ = self.bvae_model.fragment_encoder([generated_tree])
-            product, reactions = self.bvae_model.rxn_decoder.decode(rxn_mean, g_encoder_output, prob_decode)
+        # latent_half holds the known fragment-tree bits (feature vector of the
+        # surrogate). If ECC is enabled it holds information bits -> expand to code bits.
+        latent_feat = latent_half.reshape(-1).long()
+        ecc_codec = getattr(self.bvae_model, "ecc_codec", None)
+        if ecc_codec is not None and latent_feat.numel() != binary_size:
+            latent_feat = ecc_codec.encode(latent_feat.unsqueeze(0)).reshape(-1).long()
 
-            if product: product_list.append((product, reactions))
+        total_bits = 2 * binary_size  # fragment-tree bits + reaction-tree bits
+        n_pad = total_bits - latent_feat.numel()
+
+        with torch.no_grad():
+            for _ in tqdm(range(5000), desc="Decoding Attempts"):
+                if len(product_list) > 5: break
+
+                pad = torch.randint(0, 2, (1, n_pad), device=self.device).long()
+                latent_full = torch.cat([latent_feat.unsqueeze(0), pad], dim=1)  # (1, 2*binary_size)
+
+                binary = F.one_hot(latent_full, num_classes=2).float().view(1, -1)
+                ft_mean, rxn_mean = binary[:, :binary_size*2], binary[:, binary_size*2:]
+
+                generated_tree = self.bvae_model.fragment_decoder.decode(ft_mean, prob_decode)
+                g_encoder_output, _ = self.bvae_model.fragment_encoder([generated_tree])
+                product, reactions = self.bvae_model.rxn_decoder.decode(rxn_mean, g_encoder_output, prob_decode)
+
+                if product: product_list.append((product, reactions))
 
         return product_list if product_list else None
 
@@ -273,11 +364,33 @@ class MolData(Dataset):
     def __getitem__(self, index): return self.binary[index], self.targets[index]
 
 
+# [ECC] Helper function for ECC-aware latent processing
+def extract_latent_info_bits(latent_tensor, ecc_codec=None):
+    """
+    Extract information bits from latent tensor with optional ECC decoding.
+    
+    Args:
+        latent_tensor: Tensor of shape (batch_size, latent_size) 
+        ecc_codec: ECC codec instance (None for no ECC)
+        
+    Returns:
+        Information bits tensor
+    """
+    if ecc_codec is None:
+        return latent_tensor
+    else:
+        # Decode each sample in the batch
+        return extract_info_bits(latent_tensor, ecc_codec)
 
 
-def prepare_dataset(model, data_pairs, latent_size, metric, logp_paths):
+def prepare_dataset(model, data_pairs, latent_size, metric, logp_paths, ecc_type='none', ecc_R=3):
     print("Preparing dataset. Number of samples:", len(data_pairs))
     latent_list, score_list = [], []
+    
+    # [ECC] Initialize ECC codec for latent processing
+    ecc_codec = create_ecc_codec(ecc_type, R=ecc_R)
+    if ecc_codec is not None:
+        print(f"[ECC] Using {ecc_type} with R={ecc_R} for latent processing")
 
     if metric == "logp":
         logP_values, SA_scores, cycle_scores = [np.loadtxt(p) for p in logp_paths.values()]
@@ -300,6 +413,11 @@ def prepare_dataset(model, data_pairs, latent_size, metric, logp_paths):
     # Use only the first half of the latent vector as per original logic
     half_latents = latents[:, : latent_size // 2]
     
+    # [ECC] Apply ECC decoding if enabled to extract information bits
+    if ecc_codec is not None:
+        # Extract information bits from the first half
+        half_latents = extract_latent_info_bits(half_latents, ecc_codec)
+        print(f"[ECC] Extracted {half_latents.shape[1]} info bits from {latent_size // 2} code bits")
     
     latents = half_latents.detach().cpu().numpy()
     n = latents.shape[0]

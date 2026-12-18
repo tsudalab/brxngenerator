@@ -2,7 +2,14 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from ..models.models import create_var, attention, FTEncoder, FTDecoder, RXNDecoder, RXNEncoder, MPN, PP, Discriminator
+from ..models.networks.nnutils import create_var, attention
+from ..models.encoders.ftencoder import FTEncoder
+from ..models.decoders.ftdecoder import FTDecoder
+from ..models.decoders.rxndecoder import RXNDecoder, RXNDecoder1
+from ..models.encoders.rxnencoder import RXNEncoder
+from ..models.networks.mpn import MPN,PP,Discriminator
+# [ECC] Import ECC utilities for training-time integration
+from .ecc import create_ecc_codec
 
 
 def set_batch_nodeID(ft_trees, ft_vocab):
@@ -108,15 +115,32 @@ class FTRXNVAE(nn.Module):
 
 
 class bFTRXNVAE(nn.Module):
-	def __init__(self, fragment_vocab, reactant_vocab, template_vocab, hidden_size, latent_size, depth, device, fragment_embedding=None, reactant_embedding=None, template_embedding=None):
+	def __init__(self, fragment_vocab, reactant_vocab, template_vocab, hidden_size, latent_size, depth, device, fragment_embedding=None, reactant_embedding=None, template_embedding=None, ecc_type='none', ecc_R=3):
 		super(bFTRXNVAE, self).__init__()
 		self.fragment_vocab = fragment_vocab
 		self.reactant_vocab = reactant_vocab
 		self.template_vocab = template_vocab
 		self.depth = depth
 		self.n_class = 2
-		self.binary_size = latent_size
+		# Each part (fragment tree / reaction tree) has latent_size // 2 binary bits.
+		# FT_mean / RXN_mean output 2 logits per bit (= latent_size numbers).
+		self.binary_size = latent_size // 2
 		self.device = device
+		
+		# [ECC] Initialize error correcting code
+		self.ecc_type = ecc_type
+		self.ecc_R = ecc_R
+		self.ecc_codec = create_ecc_codec(ecc_type, R=ecc_R)
+		
+		# [ECC] Determine effective binary size based on ECC configuration
+		if self.ecc_codec is not None:
+			if not self.ecc_codec.group_shape_ok(self.binary_size):
+				raise ValueError(f"Binary size {self.binary_size} must be divisible by ECC repetition factor {ecc_R}")
+			self.info_size = self.ecc_codec.get_info_size(self.binary_size)
+			print(f"[ECC] VAE using {ecc_type} with R={ecc_R}: binary_size={self.binary_size}, info_size={self.info_size}")
+		else:
+			self.info_size = self.binary_size
+			print(f"[ECC] VAE without ECC: binary_size={self.binary_size}")
 
 
 		self.hidden_size = hidden_size
@@ -148,33 +172,35 @@ class bFTRXNVAE(nn.Module):
 
 		self.combine_layer = nn.Linear(2 *hidden_size, hidden_size)
 
-		# [FIX] Keep linear layers at binary_size for decoder compatibility
-		self.FT_mean = nn.Linear(hidden_size, int(self.binary_size))
-		self.FT_var = nn.Linear(hidden_size, int(self.binary_size))
+		# 2 logits per latent bit (class 0 / class 1), matching the decoders' input size
+		self.FT_mean = nn.Linear(hidden_size, int(self.latent_size))
+		self.FT_var = nn.Linear(hidden_size, int(self.latent_size))
 
-		self.RXN_mean = nn.Linear(hidden_size, int(self.binary_size))
-		self.RXN_var = nn.Linear(hidden_size, int(self.binary_size))
+		self.RXN_mean = nn.Linear(hidden_size, int(self.latent_size))
+		self.RXN_var = nn.Linear(hidden_size, int(self.latent_size))
 
 	def encode(self, ftrxn_tree_batch):
-		batch_size = len(ftrxn_tree_batch)
+		"""Deterministic MAP encoding: returns (batch, latent_size) binary bits.
+
+		First binary_size bits are the fragment-tree part, the remaining
+		binary_size bits are the reaction-tree part.
+		"""
 		ft_trees = [ftrxn_tree[0] for ftrxn_tree in ftrxn_tree_batch]
 		rxn_trees = [ftrxn_tree[1] for ftrxn_tree in ftrxn_tree_batch]
 		set_batch_nodeID(ft_trees, self.fragment_vocab)
 		encoder_outputs, root_vecs = self.fragment_encoder(ft_trees)
 		root_vecs_rxn = self.rxn_encoder(rxn_trees)
-		ft_mean = self.FT_mean(root_vecs)
-		rxn_mean = self.RXN_mean(root_vecs_rxn)
-		log_ft = ft_mean.view(-1, self.n_class)# .to(self.device)
-		q_ft = F.softmax(log_ft, dim=-1).view(-1, self.binary_size*self.n_class)
-		log_rxn = rxn_mean.view(-1, self.n_class)# .to(self.device)
-		q_rxn = F.softmax(log_rxn, dim=-1).view(-1, self.binary_size*self.n_class)
-  
-		g_ft_vecs, _ = self.gumbel_softmax(q_ft, log_ft, 0.4)
-		g_rxn_vecs, _ = self.gumbel_softmax(q_rxn, log_rxn, 0.4)
-		g_ft_vecs = g_ft_vecs.view(-1, self.binary_size, self.n_class)
-		g_rxn_vecs = g_rxn_vecs.view(-1, self.binary_size, self.n_class)
-		z_binary = torch.cat([torch.argmax(g_ft_vecs, dim=-1), torch.argmax(g_rxn_vecs, dim=-1)], dim=-1)
-		return z_binary
+
+		ft_logits = self.FT_mean(root_vecs).view(-1, self.binary_size, self.n_class)
+		rxn_logits = self.RXN_mean(root_vecs_rxn).view(-1, self.binary_size, self.n_class)
+		ft_bits = torch.argmax(ft_logits, dim=-1).float()
+		rxn_bits = torch.argmax(rxn_logits, dim=-1).float()
+
+		if self.ecc_codec is not None:
+			ft_bits = self.ecc_codec.encode(self.ecc_codec.decode(ft_bits))
+			rxn_bits = self.ecc_codec.encode(self.ecc_codec.decode(rxn_bits))
+
+		return torch.cat([ft_bits, rxn_bits], dim=-1)
 
 	# def gumbel_softmax(self, q, logits, temp):
 	# 	G_sample = self.gumbel_sample(logits.shape)# .to(self.device)
@@ -219,42 +245,42 @@ class bFTRXNVAE(nn.Module):
 		root_vecs_rxn = self.rxn_encoder(rxn_trees)
 		ft_mean = self.FT_mean(root_vecs)
 		rxn_mean = self.RXN_mean(root_vecs_rxn)
-		# [FIX] For binary VAE, treat each output as a separate binary choice
-		# Convert single logits to binary choice logits [value, 0] → [0, value] for Gumbel softmax
-		ft_binary_logits = torch.stack([torch.zeros_like(ft_mean), ft_mean], dim=-1)  # [batch, binary_size, 2]
-		rxn_binary_logits = torch.stack([torch.zeros_like(rxn_mean), rxn_mean], dim=-1)  # [batch, binary_size, 2]
-		
-		# Reshape for Gumbel softmax: [batch_size, binary_size*2]
-		log_ft = ft_binary_logits.view(-1, self.n_class)  # [batch*binary_size, 2]
-		q_ft = F.softmax(log_ft, dim=-1).view(batch_size, -1)  # [batch_size, binary_size*2]
-		log_rxn = rxn_binary_logits.view(-1, self.n_class)  # [batch*binary_size, 2] 
-		q_rxn = F.softmax(log_rxn, dim=-1).view(batch_size, -1)  # [batch_size, binary_size*2]
-  
-		# Reshape log tensors to match q shape for gumbel_softmax
-		log_ft_reshaped = log_ft.view(batch_size, -1)  # [batch_size, binary_size*2]
-		log_rxn_reshaped = log_rxn.view(batch_size, -1)  # [batch_size, binary_size*2]
-		
-		g_ft_vecs, ft_kl = self.gumbel_softmax(q_ft, log_ft_reshaped, temp)
-		g_rxn_vecs, rxn_kl = self.gumbel_softmax(q_rxn, log_rxn_reshaped, temp)
-  
-  
+		# One Gumbel-softmax over the 2 classes of each latent bit:
+		# logits (batch, latent_size) -> (batch * binary_size, 2)
+		log_ft = ft_mean.view(-1, self.n_class)
+		q_ft = F.softmax(log_ft, dim=-1).view(batch_size, self.binary_size * self.n_class)
+		log_rxn = rxn_mean.view(-1, self.n_class)
+		q_rxn = F.softmax(log_rxn, dim=-1).view(batch_size, self.binary_size * self.n_class)
+
+		g_ft_vecs, ft_kl = self.gumbel_softmax(q_ft, log_ft, temp)
+		g_rxn_vecs, rxn_kl = self.gumbel_softmax(q_rxn, log_rxn, temp)
+
+		# [ECC] Code consistency regularisation on the sampled bits
+		ecc_consistency_loss = 0.0
+		if self.ecc_codec is not None:
+			g_ft_binary = torch.argmax(g_ft_vecs.view(batch_size, self.binary_size, self.n_class), dim=-1).float()
+			ft_encoded = self.ecc_codec.encode(self.ecc_codec.decode(g_ft_binary))
+			ecc_consistency_loss += F.mse_loss(g_ft_binary, ft_encoded)
+
+			g_rxn_binary = torch.argmax(g_rxn_vecs.view(batch_size, self.binary_size, self.n_class), dim=-1).float()
+			rxn_encoded = self.ecc_codec.encode(self.ecc_codec.decode(g_rxn_binary))
+			ecc_consistency_loss += F.mse_loss(g_rxn_binary, rxn_encoded)
+
+			g_ft_vecs = F.one_hot(ft_encoded.long(), num_classes=self.n_class).float().view(batch_size, self.binary_size * self.n_class)
+			g_rxn_vecs = F.one_hot(rxn_encoded.long(), num_classes=self.n_class).float().view(batch_size, self.binary_size * self.n_class)
+
 		kl_loss = ft_kl + rxn_kl
 
-		# Extract binary representations for decoder input
-		# Convert Gumbel vectors back to binary latent representations
-		g_ft_binary = torch.argmax(g_ft_vecs.view(batch_size, self.binary_size, self.n_class), dim=-1).float()
-		g_rxn_binary = torch.argmax(g_rxn_vecs.view(batch_size, self.binary_size, self.n_class), dim=-1).float()
-
-		ft_decoder_vec = g_ft_binary
-		rxn_decoder_vec = g_rxn_binary
-		
-		pred_loss, stop_loss, pred_acc, stop_acc = self.fragment_decoder(ft_trees, ft_decoder_vec)
-		molecule_distance_loss, template_loss, molecule_label_loss, template_acc, label_acc = self.rxn_decoder(rxn_trees, rxn_decoder_vec, encoder_outputs)
+		# g_ft_vecs / g_rxn_vecs have shape (batch, latent_size): the decoder input size
+		pred_loss, stop_loss, pred_acc, stop_acc = self.fragment_decoder(ft_trees, g_ft_vecs)
+		molecule_distance_loss, template_loss, molecule_label_loss, template_acc, label_acc = self.rxn_decoder(rxn_trees, g_rxn_vecs, encoder_outputs)
 		
 		rxn_decoding_loss = template_loss  + molecule_label_loss# + molecule_distance_loss
 		fragment_decoding_loss = pred_loss + stop_loss
 		
-		total_loss = fragment_decoding_loss + rxn_decoding_loss + beta * (kl_loss)
+		# [ECC] Add ECC consistency loss with small weight to avoid overwhelming main objectives
+		ecc_weight = 0.01 if self.ecc_codec is not None else 0.0
+		total_loss = fragment_decoding_loss + rxn_decoding_loss + beta * (kl_loss) + ecc_weight * ecc_consistency_loss
 
 		return total_loss, pred_loss, stop_loss, template_loss, molecule_label_loss, pred_acc, stop_acc, template_acc, label_acc, kl_loss, molecule_distance_loss
 	
@@ -279,14 +305,9 @@ class bFTRXNVAE(nn.Module):
 			encoder_outputs, root_vecs = self.fragment_encoder(ft_trees)
 			root_vecs_rxn = self.rxn_encoder(rxn_trees)
 			
-			ft_mean = self.FT_mean(root_vecs)  # [batch, binary_size]
-			rxn_mean = self.RXN_mean(root_vecs_rxn)  # [batch, binary_size]
-			
-			# Convert single logits to probabilities for binary choices
-			ft_probs = torch.sigmoid(ft_mean)  # [batch, binary_size]
-			rxn_probs = torch.sigmoid(rxn_mean)  # [batch, binary_size]
-			
-			# Concatenate both parts to get full posterior
-			posterior_probs = torch.cat([ft_probs, rxn_probs], dim=1)  # shape: [batch, 2*binary_size]
+			ft_probs = torch.softmax(self.FT_mean(root_vecs).view(-1, self.binary_size, self.n_class), dim=-1)[..., 1]
+			rxn_probs = torch.softmax(self.RXN_mean(root_vecs_rxn).view(-1, self.binary_size, self.n_class), dim=-1)[..., 1]
+
+			posterior_probs = torch.cat([ft_probs, rxn_probs], dim=1)  # shape: [batch, latent_size]
 			
 			return posterior_probs
