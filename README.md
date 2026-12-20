@@ -14,6 +14,17 @@ properties (QED, logP) with a Factorization Machine surrogate and a QUBO solver.
 
 ---
 
+## Latest results
+
+[Template-constrained QED search](QED_SEARCH_REPORT.md) achieved a mean QED of
+**0.9242** across 10 seeds and a best score of **0.9484**. This experiment
+selects one-step, two-reactant routes using predicted descriptors before
+decoding. The descriptor-only control achieved a similar mean. See the
+[free-generation baseline](FAST_EXPERIMENT_REPORT.md) for the original task.
+
+[CUDA training](VAE_SPEED_REPORT.md) completed 100 epochs in 77.88 seconds
+on one RTX 4090, with 149.67 seconds elapsed including startup and preprocessing.
+
 ## Table of contents
 
 1. [Features](#features)
@@ -160,6 +171,15 @@ checkpoint trained on the same subset.
 
 ### 3. Optimize molecular properties (no Gurobi needed)
 
+For repeated decoding on CPU, run
+`BRXN_DEVICE=cpu OMP_NUM_THREADS=1 BRXN_DECODE_THREADS=4 uv run python mainstream.py --seed 1`.
+The optional thread override applies during decoding and is process-wide, so use it in a standalone CLI process.
+The CPU optimizer shares fragment-tree prefixes within a single proposal and batches
+reaction decoding. It keeps at most six successful draws from 5,000 attempts per proposal,
+then removes duplicates. Batching changes the order of random draws and can change sampled
+products even with a fixed seed. Set `BRXN_SERIAL_DECODE=1` to use the scalar path.
+CUDA and MPS retain scalar decoding.
+
 ```bash
 # default configuration: QED, Ising-machine solver, 100 iterations
 uv run python mainstream.py --seed 1
@@ -174,10 +194,27 @@ For each iteration the optimizer trains the FM surrogate, converts it to a QUBO,
 with `IsingMachineSolver` (or Gurobi if `CLIENT = "gurobi"` in
 `brxngenerator/utils/core.py` and the `gurobi` extra is installed), decodes candidate
 latent vectors into molecules, scores them and appends new data points. Results are written
-to `Results/<seed>_<metric>.txt`, and the trained FM cache to
+to `Results/<seed>_<metric>.txt` with the unnegated property score in the final column.
+Keep older negative-score files separate when rerunning a seed. The trained FM cache goes to
 `cache/fm_model-<PROP>-<client>-dim<N>-seed<seed>`.
 
 ---
+
+### 4. Template-constrained QED search
+
+For the parameter-set 0 CPU experiment, see [search results and controls](QED_SEARCH_REPORT.md).
+This optional mode uses the fitted FM once, then selects batches of one-step
+routes with descriptor predictions, the VAE prior and a local Ising solver.
+Use the matching sorted fragment vocabulary alongside the weights. The output
+directory must be fresh for each mode and seed.
+
+```bash
+BRXN_DEVICE=cpu uv run python guided_qed.py \
+  --weights benchmarks/vae-speed/full/bvae_best_model_with.pt \
+  --fm benchmarks/search/initial.pt \
+  --train-reference benchmarks/review-1220/train_reference.txt \
+  --seeds 1 2 3 --modes guided proxy random --out Results/qed-repeat
+```
 
 ## Device selection and performance
 
@@ -268,6 +305,11 @@ All defaults live in `brxngenerator/utils/core.py` (there is no YAML config; the
 
 ### `trainvae.py`
 
+For CUDA training with Triton, run `uv run python trainvae.py -n 0 --fast --epochs 100`.
+This uses the same checkpoint directory as the default path. Use a separate
+working copy to preserve an existing run. See [VAE benchmarks](VAE_SPEED_REPORT.md)
+for timings, validation results and numerical differences.
+
 | Flag | Default | Description |
 |---|---|---|
 | `-n` | `0` | parameter set index 0–7 |
@@ -277,6 +319,7 @@ All defaults live in `brxngenerator/utils/core.py` (there is no YAML config; the
 | `--patience` | `10` | early-stopping patience (epochs) |
 | `--min-delta` | `0.0` | minimum validation improvement |
 | `--epochs` | `100` (`5` with `--subset`) | maximum training epochs |
+| `--fast` | off | Pack route graphs, replay CUDA graphs and overlap checkpoint writes. Use the same flag when resuming. |
 | `--resume` | off | resume from `train_state.pt` in the save directory (saved every epoch; includes model, optimizer, scheduler, epoch/patience counters and RNG state). Pair with a larger `--epochs` to extend a completed run. |
 
 ### `sample.py`

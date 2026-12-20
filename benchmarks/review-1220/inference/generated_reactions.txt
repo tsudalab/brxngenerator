@@ -1,0 +1,9 @@
+COCCCN1C(=O)COc2ccc(COCC3CCCN(C)C3)cc21 COCCCN1C(=O)COc2ccc(COCC3CCCN(C)C3)cc21*COCCCN1C(=O)COc2ccc(CCl)cc21.CN1CCCC(CO)C1*([C:3]-[O;H0;D2;+0:4]-[CH2;D2;+0:1]-[c:2])>>Cl-[CH2;D2;+0:1]-[c:2].[C:3]-[OH;D1;+0:4]
+Fc1ccccc1Cl Fc1ccccc1Cl*Cl.Nc1ccccc1F*([Cl;H0;D1;+0:4]-[c;H0;D3;+0:1](:[c:2]):[c:3])>>N-[c;H0;D3;+0:1](:[c:2]):[c:3].[ClH;D0;+0:4]
+CC CC*CCOC(=O)C(N)(CC)CC*([C:2]-[CH3;D1;+0:1])>>O-[CH2;D2;+0:1]-[C:2]
+CCCc1c(OCCCO)ccc(C(C)=O)c1O CCCc1c(OCCCO)ccc(C(C)=O)c1O*CCCc1c(O)ccc(C(C)=O)c1O.OCCCBr*([C:2]-[CH2;D2;+0:1]-[O;H0;D2;+0:3]-[c:4])>>Br-[CH2;D2;+0:1]-[C:2].[OH;D1;+0:3]-[c:4]
+N#Cc1ccc(-c2ccc(OCCCc3ccccc3)cc2)cc1 N#Cc1ccc(-c2ccc(OCCCc3ccccc3)cc2)cc1*N#Cc1ccc(-c2ccc(O)cc2)cc1.BrCCCc1ccccc1*([C:2]-[CH2;D2;+0:1]-[O;H0;D2;+0:3]-[c:4])>>Br-[CH2;D2;+0:1]-[C:2].[OH;D1;+0:3]-[c:4]
+CC(C)(C)OC(=O)N1CCC(c2ccc(OCCCOCc3ccccc3)cc2)C(OCc2ccccc2)C1 CC(C)(C)OC(=O)N1CCC(c2ccc(OCCCOCc3ccccc3)cc2)C(OCc2ccccc2)C1*CC(C)(C)OC(=O)N1CCC(c2ccc(OCCCOCc3ccccc3)cc2)C(O)C1.ClCc1ccccc1*([C:3]-[O;H0;D2;+0:4]-[CH2;D2;+0:1]-[c:2])>>Cl-[CH2;D2;+0:1]-[c:2].[C:3]-[OH;D1;+0:4] CC(C)(C)OC(=O)N1CCC(c2ccc(OCCCOCc3ccccc3)cc2)C(O)C1*CC(C)(C)OC(=O)N1CCC(c2ccc(O)cc2)C(O)C1.BrCCCOCc1ccccc1*([C:2]-[CH2;D2;+0:1]-[O;H0;D2;+0:3]-[c:4])>>Br-[CH2;D2;+0:1]-[C:2].[OH;D1;+0:3]-[c:4]
+Oc1ccc(OCc2ccc(C(F)(F)F)cc2)cc1 Oc1ccc(OCc2ccc(C(F)(F)F)cc2)cc1*Oc1ccc(F)cc1.OCc1ccc(C(F)(F)F)cc1*([C:4]-[O;H0;D2;+0:5]-[c;H0;D3;+0:1](:[c:2]):[c:3])>>F-[c;H0;D3;+0:1](:[c:2]):[c:3].[C:4]-[OH;D1;+0:5]
+CCN CCN*c1ccc2c(c1)CCNC2*([C:1]-[NH2;D1;+0:2])>>[C:1]-[NH;D2;+0:2]-C-c1:c:c:c:c:c:1
+CC(C)(CCO)CC(=O)c1cc(O)ccc1C(C)(C)C CC(C)(CCO)CC(=O)c1cc(O)ccc1C(C)(C)C*CC(C)(CC(=O)O)CC(=O)c1cc(O)ccc1C(C)(C)C*([C:2]-[CH2;D2;+0:1]-[OH;D1;+0:3])>>O-[C;H0;D3;+0:1](-[C:2])=[O;H0;D1;+0:3] CC(C)(CC(=O)O)CC(=O)c1cc(O)ccc1C(C)(C)C*COC(=O)CC(C)(C)CC(=O)O.CC(C)(C)c1ccc(O)cc1*([C:2]-[C;H0;D3;+0:1](=[O;D1;H0:3])-[c;H0;D3;+0:5](:[c:4]):[c:6])>>O-[C;H0;D3;+0:1](-[C:2])=[O;D1;H0:3].[c:4]:[cH;D2;+0:5]:[c:6]

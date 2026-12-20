@@ -1,16 +1,19 @@
 import sys
-sys.path.append('../rxnft_vae')
+from pathlib import Path
+
+if __name__ == "__main__":
+	sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import rdkit
 from rdkit.Chem import Descriptors
 from rdkit.Chem import MolFromSmiles, MolToSmiles
 from rdkit.Chem import rdmolops
 from rdkit.Chem import QED
 import networkx as nx
-from reaction_utils import get_mol_from_smiles, get_smiles_from_mol,read_multistep_rxns, get_template_order, check
-from reaction import ReactionTree, extract_starting_reactants, StartingReactants, Templates, extract_templates,stats
+from brxngenerator.chemistry.reactions.reaction_utils import get_clogp_score, get_mol_from_smiles, get_smiles_from_mol,read_multistep_rxns, get_template_order, check
+from brxngenerator.chemistry.reactions.reaction import ReactionTree, extract_starting_reactants, StartingReactants, Templates, extract_templates,stats
 import numpy as np
 from collections import deque
-from fragment import FragmentVocab, FragmentTree, FragmentNode, can_be_decomposed
+from brxngenerator.chemistry.fragments.fragment import FragmentVocab, FragmentTree, FragmentNode, can_be_decomposed
 
 
 def print_reaction(rxn):
@@ -215,11 +218,6 @@ def filter_dataset(input_files, output_file, metric="qed", reactant_count = 5, t
 	print("Number of original chemical reactions:", len(rxn_trees))
 	print("Number of valid chemical reactions:", count)
 
-filter_dataset(["synthetic_routes.txt"], "data.txt", metric ="qed")
-
-
-
-
-
-
-
+if __name__ == "__main__":
+	base = Path(__file__).resolve().parent
+	filter_dataset([base / "synthetic_routes.txt"], base / "data.txt", metric="qed")

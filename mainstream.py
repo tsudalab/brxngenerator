@@ -31,18 +31,8 @@ def seed_all(seed):
         torch.cuda.manual_seed(seed)
         torch.cuda.manual_seed_all(seed)
 
-def main(seed_to_run, subset=None, iterations=None, weights=None, fm_epochs=None, fm_patience=None):
-    """Main execution function."""
-    # --- 0. Setup ---
-    config.RANDOM_SEED = seed_to_run
-    seed_all(config.RANDOM_SEED)
-    os.makedirs(config.CACHE_DIR, exist_ok=True)
-    os.makedirs(config.RESULTS_DIR, exist_ok=True)
-    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-
-    # --- 1. Load Data and Pre-trained B-VAE Model ---
-    logging.info("Loading data and pre-trained models...")
-    routes, _ = read_multistep_rxns(config.DATA_FILENAME)
+def load_routes(filename, subset=None):
+    routes, _ = read_multistep_rxns(filename)
     rxn_trees = [ReactionTree(route) for route in routes]
     if subset is not None and len(rxn_trees) > subset:
         rxn_trees = rxn_trees[:subset]
@@ -66,11 +56,26 @@ def main(seed_to_run, subset=None, iterations=None, weights=None, fm_epochs=None
     fragmentDic = FragmentVocab(sorted(cset))
     logging.info(f"Dictionaries created. Reactants: {reactantDic.size()}, Templates: {templateDic.size()}, Fragments: {fragmentDic.size()}")
 
+    return fragmentDic, reactantDic, templateDic, data_pairs
+
+
+def main(seed_to_run, subset=None, iterations=None, weights=None, fm_epochs=None, fm_patience=None):
+    """Main execution function."""
+    # --- 0. Setup ---
+    config.RANDOM_SEED = seed_to_run
+    seed_all(config.RANDOM_SEED)
+    os.makedirs(config.CACHE_DIR, exist_ok=True)
+    os.makedirs(config.RESULTS_DIR, exist_ok=True)
+    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+
+    # --- 1. Load Data and Pre-trained B-VAE Model ---
+    logging.info("Loading data and pre-trained models...")
+    fragmentDic, reactantDic, templateDic, data_pairs = load_routes(config.DATA_FILENAME, subset)
     model = bFTRXNVAE(fragmentDic, reactantDic, templateDic, config.HIDDEN_SIZE, config.LATENT_SIZE, config.DEPTH, config.DEVICE).to(config.DEVICE)
     weights_path = weights or config.WEIGHTS_SAVE_PATH
     if not os.path.exists(weights_path):
         raise FileNotFoundError(f"Weight file not found at {weights_path}")
-    checkpoint = torch.load(weights_path, map_location=config.DEVICE)
+    checkpoint = torch.load(weights_path, map_location=config.DEVICE, weights_only=True)
     model.load_state_dict(checkpoint)
     model.eval()
     logging.info("Finished loading B-VAE model.")

@@ -64,19 +64,10 @@ def test_ising_solver_matches_bruteforce():
     torch.manual_seed(0)
     n = 8
 
-    class DummyFM(nn.Module):
-        def __init__(self):
-            super().__init__()
-            self.lin = nn.Linear(n, 1, bias=False)
-            self.factor_matrix = nn.Parameter(torch.randn(n, 3))
-
-    fm = DummyFM()
-    Q = (fm.factor_matrix.detach() @ fm.factor_matrix.detach().T).clone()
-    Q.fill_diagonal_(0)
-    Q += torch.diag(fm.lin.weight.detach().view(-1))
-
+    from brxngenerator.core.binary_vae_utils import TorchFM
+    fm = TorchFM(n, 3)
     bits = torch.tensor([[int(b) for b in format(s, f"0{n}b")] for s in range(1 << n)], dtype=torch.float32)
-    brute = ((bits @ Q) * bits).sum(dim=1).max().item()
+    brute = (fm(bits) - fm.lin.bias).max().item()
 
     solver = IsingMachineSolver(seed=0, device=torch.device("cpu"))
     sol, energies = solver.solve(fm)
@@ -137,3 +128,131 @@ def test_tracked_checkpoint_loads_strict():
         100, 100, 2, torch.device("cpu"),
     )
     model.load_state_dict(sd, strict=True)
+
+
+def test_all_qubo_forms_match_fm():
+    from brxngenerator.core.binary_vae_utils import TorchFM, _build_qubo_matrix, _build_qubo_tensor
+    torch.manual_seed(0)
+    fm = TorchFM(3, 2)
+    x = torch.cartesian_prod(*([torch.arange(2.)] * 3))
+    padded, offset = fm.to_qubo()
+    for q in (_build_qubo_tensor(fm), torch.tensor(_build_qubo_matrix(fm)),
+              torch.tensor(padded[:-1, :-1])):
+        torch.testing.assert_close((x @ q * x).sum(1) + offset.item(), fm(x).flatten())
+
+
+@pytest.mark.parametrize("ecc", ["none", "repetition"])
+def test_latent_pairs_and_reconstruction_gradients(ecc):
+    from brxngenerator.core.vae import bFTRXNVAE
+    from brxngenerator.chemistry.utils.evaluate import Evaluator
+    from brxngenerator.utils.core import get_device
+    torch.manual_seed(0)
+    f, r, t, pairs = _tiny_dataset()
+    device = get_device()
+    model = bFTRXNVAE(f, r, t, 16, 12, 2, device, ecc_type=ecc).to(device)
+    out = model(pairs[:4], 0.)
+    sum(out[1:5]).backward()
+    for head in (model.FT_mean, model.RXN_mean):
+        assert head.weight.grad.abs().sum().item() > 0
+    evaluator = Evaluator(12, model, ecc)
+    for method in ("gumbel", "bernoulli"):
+        sample = evaluator.generate_discrete_latent(12, method)
+        assert sample.shape == (1, 12)
+        bits = sample.reshape(6, 2)
+        assert (bits.sum(1) == 1).all()
+        if ecc == "repetition":
+            groups = bits[:, 1].reshape(2, 3)
+            assert (groups == groups[:, :1]).all()
+
+
+def test_novelty_and_duplicates():
+    from brxngenerator.chemistry.utils.evaluate import Evaluator
+    evaluator = Evaluator(4, nn.Linear(1, 1))
+    products = iter(["CCO", "OCC", "CC"])
+    evaluator.decode_from_prior = lambda *a, **kw: (next(products), "")
+    metrics = evaluator._compute_molecule_metrics(3, ["C(C)O"])
+    assert metrics["uniqueness"] == pytest.approx(2/3)
+    assert metrics["novelty"] == 0.5
+
+
+def test_real_calibration_labels():
+    from brxngenerator.metrics.latent.latent_metrics import LatentMetrics
+    model = nn.Identity()
+    model.encode_posteriors = lambda batch: torch.tensor([[.9, .1]])
+    compute = LatentMetrics().compute_calibration_metrics
+    assert compute(model, [])["ece"] is None
+    assert compute(model, [], ground_truth=torch.tensor([0, 1]))["ece"] == pytest.approx(.9)
+
+
+def test_elements_and_legacy_projection():
+    from brxngenerator.models.networks.mpn import MPN, atom_features, ELEM_LIST
+    from rdkit import Chem
+    layer = MPN(8, 2)
+    sd = layer.state_dict()
+    for key in ("W_i.weight", "W_o.weight"):
+        sd[key] = sd[key][:, :-1].clone()
+    layer.load_state_dict(sd)
+    for symbol in ("S", "F"):
+        feat = atom_features(Chem.MolFromSmiles(symbol).GetAtomWithIdx(0))
+        idx = ELEM_LIST.index(symbol)
+        assert feat[idx] == 1 and feat[ELEM_LIST.index("unknown")] == 0
+        for key in ("W_i.weight", "W_o.weight"):
+            torch.testing.assert_close(layer.state_dict()[key][:, idx], sd[key][:, ELEM_LIST.index("unknown") - 1])
+
+
+def test_fm_score_direction(tmp_path):
+    from brxngenerator.core.binary_vae_utils import prepare_dataset, MoleculeOptimizer
+    _, _, _, pairs = _tiny_dataset()
+    model = nn.Identity()
+    model.encode = lambda batch: torch.ones(1, 4)
+    x, y, xt, yt = prepare_dataset(model, pairs, 4, "qed", {})
+    assert (y > 0).all() and (yt > 0).all()
+    opt = MoleculeOptimizer(model, None, None, *map(torch.Tensor, (x, y, xt, yt)),
+                            1, "qed", 1, tmp_path, {}, "cpu")
+    opt.decode_many_times = lambda bits: [("CCO", "route")]
+    opt._update(x[:1])
+    assert opt.y_train[-1].item() > 0
+    assert float((tmp_path / "1_qed.txt").read_text().split()[-1]) == pytest.approx(opt.y_train[-1].item())
+
+
+def test_fm_training_cache(tmp_path):
+    from brxngenerator.core.binary_vae_utils import FactorizationMachineSurrogate
+    torch.manual_seed(1)
+    fm = FactorizationMachineSurrogate(3, 2, .01, 0, 3, 5, 2, .1,
+                                       tmp_path, "QED", "ising", 1, "cpu")
+    x = torch.cartesian_prod(*([torch.arange(2.)] * 3))
+    y = x.mean(1, keepdim=True)
+    fm.train(x[:5], y[:5], x[5:], y[5:])
+    saved = torch.load(next(tmp_path.iterdir()), map_location="cpu", weights_only=True)
+    for key, value in fm.model.state_dict().items():
+        torch.testing.assert_close(value, saved[key])
+
+
+def test_shuffled_graph_batches_are_not_retained():
+    from brxngenerator.models.networks.mpn import MPN
+    model = MPN(8, 2)
+    model._cached_graph(["C", "CC"])
+    assert not model._graph_cache
+    first = model._cached_graph(["CC"])
+    assert model._cached_graph(["CC"]) is first
+
+
+def test_packed_fm_matches_autograd_and_adam():
+    from brxngenerator.core.binary_vae_utils import TorchFM
+    from brxngenerator.core.binary_fm import BinaryAdam, binary_gradient
+    torch.manual_seed(42)
+    model = TorchFM(5, 3)
+    packed = BinaryAdam(model, .001, .01)
+    adam = torch.optim.Adam(model.parameters(), lr=.001, weight_decay=.01)
+    for size in (12, 7, 1, 9):
+        x = torch.randint(0, 2, (size, 5)).float()
+        y = torch.rand(size, 1)
+        adam.zero_grad()
+        torch.testing.assert_close(packed.predict(x), model(x))
+        (model(x)-y).square().mean().backward()
+        expected = torch.cat([p.grad.flatten() for p in model.parameters()])
+        torch.testing.assert_close(binary_gradient(x, y, *packed.views), expected, atol=2e-5, rtol=1e-5)
+        adam.step()
+        packed.update(x, y)
+        for key, val in model.state_dict().items():
+            torch.testing.assert_close(packed.state_dict()[key], val)

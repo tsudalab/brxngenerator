@@ -273,7 +273,8 @@ class LatentMetrics:
     def compute_calibration_metrics(self,
                                    model,
                                    data_batch: List,
-                                   n_bins: int = 10) -> Dict[str, float]:
+                                   n_bins: int = 10,
+                                   ground_truth: Optional[torch.Tensor] = None) -> Dict[str, Optional[float]]:
         """
         Compute ECE (Expected Calibration Error) and entropy.
         
@@ -281,6 +282,7 @@ class LatentMetrics:
             model: Trained VAE model
             data_batch: Batch of data samples
             n_bins: Number of bins for ECE computation
+            ground_truth: Observed binary labels in posterior order. Without labels, ece is None.
             
         Returns:
             Dict with ECE, entropy, and diagnostic info
@@ -308,12 +310,16 @@ class LatentMetrics:
         confidences = torch.maximum(probs_flat, 1 - probs_flat)
         predictions = (probs_flat > 0.5).float()
         
-        # For ECE, we need ground truth - use MAP as proxy
-        ground_truth = predictions  # Simplified - in practice would use true labels
-        
-        # Compute ECE
-        ece = self._compute_ece(confidences, predictions, ground_truth, n_bins)
-        
+        # Latent labels are usually unobserved. Entropy remains available.
+        ece = None
+        if ground_truth is not None:
+            labels = ground_truth.to(predictions.device).flatten()
+            if labels.shape != predictions.shape or not ((labels == 0) | (labels == 1)).all():
+                raise ValueError("Expected one binary label per posterior probability")
+            if n_bins < 1 or labels.numel() == 0:
+                raise ValueError("ECE requires positive n_bins and nonempty labels")
+            ece = self._compute_ece(confidences, predictions, labels, n_bins)
+
         # Compute average bitwise entropy
         entropy = self._compute_bitwise_entropy(probs_flat)
         
@@ -342,7 +348,7 @@ class LatentMetrics:
             ECE score (lower is better)
         """
         # Create bins
-        bin_boundaries = torch.linspace(0, 1, n_bins + 1, device=self.device)
+        bin_boundaries = torch.linspace(0, 1, n_bins + 1, device=confidences.device)
         bin_lowers = bin_boundaries[:-1]
         bin_uppers = bin_boundaries[1:]
         
@@ -461,7 +467,8 @@ class LatentMetrics:
                                    ecc_R: int = 1,
                                    noise_epsilon: float = 0.0,
                                    iwae_samples: int = 0,
-                                   n_bins: int = 10) -> Dict[str, Union[float, int, str]]:
+                                   n_bins: int = 10,
+                                   ground_truth: Optional[torch.Tensor] = None) -> Dict[str, Union[float, int, str, None]]:
         """
         Compute all latent-space metrics in one call.
         
@@ -488,7 +495,7 @@ class LatentMetrics:
         results.update(likelihood_results)
         
         # Calibration metrics
-        calibration_results = self.compute_calibration_metrics(model, data_batch, n_bins)
+        calibration_results = self.compute_calibration_metrics(model, data_batch, n_bins, ground_truth)
         results.update(calibration_results)
         
         return results

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<workspace>/legacy/trainvae.py", line 19, in <module>
+    from brxngenerator.chemistry.chemistry_core import get_mol_from_smiles, get_smiles_from_mol, read_multistep_rxns, get_template_order, get_qed_score, get_clogp_score, calculateScore as sascorer_calculateScore
+  File "<workspace>/legacy/brxngenerator/__init__.py", line 10, in <module>
+    from .core.vae import bFTRXNVAE
+  File "<workspace>/legacy/brxngenerator/core/vae.py", line 5, in <module>
+    from ..models.models import create_var, attention, FTEncoder, FTDecoder, RXNDecoder, RXNEncoder, MPN, PP, Discriminator
+  File "<workspace>/legacy/brxngenerator/models/models.py", line 10, in <module>
+    from ..chemistry.reactions.reaction_utils import get_mol_from_smiles, get_smiles_from_mol, read_multistep_rxns, get_template_order
+  File "<workspace>/legacy/brxngenerator/chemistry/reactions/reaction_utils.py", line 12, in <module>
+    from ..utils import sascorer
+ModuleNotFoundError: No module named 'brxngenerator.chemistry.utils'

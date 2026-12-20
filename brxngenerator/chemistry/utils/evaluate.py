@@ -49,16 +49,14 @@ class Evaluator(nn.Module):
         self.ecc_R = ecc_R
         self.ecc_codec = create_ecc_codec(ecc_type, R=ecc_R)
         
-        # [ECC] Determine effective latent dimensions
+        if latent_size <= 0 or latent_size % 2:
+            raise ValueError("latent_size must be positive and even")
+        self.binary_size = latent_size // 2
+        self.info_size = self.binary_size
         if self.ecc_codec is not None:
-            # When using ECC, latent_size is the code size N, info size is K
-            if not self.ecc_codec.group_shape_ok(latent_size):
-                raise ValueError(f"Latent size {latent_size} must be divisible by ECC repetition factor {ecc_R}")
-            self.info_size = self.ecc_codec.get_info_size(latent_size)
-            print(f"[ECC] Using {ecc_type} with R={ecc_R}: latent_size={latent_size}, info_size={self.info_size}")
-        else:
-            self.info_size = latent_size
-            print(f"[ECC] No ECC: latent_size={latent_size}")
+            if not self.ecc_codec.group_shape_ok(self.binary_size):
+                raise ValueError("Each branch's bit count must be divisible by ecc_R")
+            self.info_size = self.ecc_codec.get_info_size(self.binary_size)
 
     def decode_from_prior(self, ft_latent, rxn_latent, n, prob_decode=True):
         with torch.no_grad():
@@ -201,17 +199,11 @@ class Evaluator(nn.Module):
         Generate latent variables conforming to discrete distribution, supporting Gumbel-Softmax and Bernoulli sampling
         [ECC] Now supports error-correcting codes for improved generation
         """
-        from ...utils.core import get_device
-        device = get_device()
+        if latent_size != self.latent_size:
+            raise ValueError("Decoder width must match latent_size")
+        device = next(self.model.parameters()).device
+        effective_size = self.info_size
 
-        # [ECC] Determine sampling size based on ECC configuration
-        if self.ecc_codec is not None:
-            # Sample from information space and encode
-            effective_size = self.info_size
-        else:
-            # No ECC, sample directly
-            effective_size = latent_size
-        
         if method == "gumbel":
             logits = torch.zeros(1, effective_size, 2, device=device)  # logits size for binary case
             gumbel_noise = -torch.log(-torch.log(torch.rand(logits.shape, device=device) + 1e-20) + 1e-20)
@@ -226,9 +218,8 @@ class Evaluator(nn.Module):
         
         # [ECC] Apply encoding if ECC is enabled
         if self.ecc_codec is not None:
-            return self.ecc_codec.encode(info_bits)
-        else:
-            return info_bits
+            info_bits = self.ecc_codec.encode(info_bits)
+        return F.one_hot(info_bits.long(), 2).float().reshape(1, latent_size)
         
     def validate_and_save(self, train_rxn_trees, n=10000, output_file="generated_reactions.txt"):
         training_smiles = []
@@ -258,7 +249,7 @@ class Evaluator(nn.Module):
         print("validity: ", validity/n)
 
     # [Metrics] ECC evaluation and comparison methods
-    def evaluate_ecc_metrics(self, data_pairs, n_samples=1000, output_prefix="metrics"):
+    def evaluate_ecc_metrics(self, data_pairs, n_samples=1000, output_prefix="metrics", training_smiles=None):
         """
         Evaluate ECC vs baseline metrics for BER, WER, reconstruction loss, 
         confidence calibration, and molecule quality metrics.
@@ -296,7 +287,7 @@ class Evaluator(nn.Module):
         results['confidence_accuracy'] = confidence_acc
         
         # 4. Molecule quality metrics
-        mol_metrics = self._compute_molecule_metrics(n_samples//4)  # Smaller sample for generation
+        mol_metrics = self._compute_molecule_metrics(n_samples//4, training_smiles)  # Smaller sample for generation
         results.update(mol_metrics)
         
         # Print compact results table
@@ -376,10 +367,7 @@ class Evaluator(nn.Module):
             for i, data_pair in enumerate(data_pairs[:50]):  # Sample for speed
                 try:
                     # Get encoder posterior probabilities
-                    latent = self.model.encode([data_pair])[0]
-                    
-                    # Compute bitwise entropy (assuming sigmoid outputs)
-                    probs = torch.sigmoid(latent)
+                    probs = self.model.encode_posteriors([data_pair])[0]
                     entropy = -(probs * torch.log(probs + 1e-8) + (1-probs) * torch.log(1-probs + 1e-8))
                     entropies.append(entropy.mean().item())
                     
@@ -396,7 +384,7 @@ class Evaluator(nn.Module):
         print(f"[Metrics] Average entropy: {avg_entropy:.4f}, confidence: {avg_confidence:.4f}")
         return avg_entropy, avg_confidence
     
-    def _compute_molecule_metrics(self, n_samples=250):
+    def _compute_molecule_metrics(self, n_samples=250, training_smiles=None):
         """Compute molecule validity, uniqueness, and novelty."""
         print(f"[Metrics] Generating {n_samples} molecules for quality assessment...")
         
@@ -411,31 +399,25 @@ class Evaluator(nn.Module):
                 rxn_latent = self.generate_discrete_latent(self.latent_size, method="bernoulli", temp=0.4) 
                 product, _ = self.decode_from_prior(ft_latent, rxn_latent, n=5)
                 
-                if product and product not in generated_smiles:
+                if product:
                     generated_smiles.append(product)
                     
             except Exception:
                 continue
                 
-        if len(generated_smiles) == 0:
-            return {'validity': 0.0, 'uniqueness': 0.0, 'novelty': 0.0}
-            
-        # Validity: RDKit can parse the SMILES
-        valid_count = 0
-        for smiles in generated_smiles:
-            try:
-                mol = get_mol_from_smiles(smiles)
-                if mol is not None:
-                    valid_count += 1
-            except:
-                pass
-                
-        validity = valid_count / len(generated_smiles)
-        uniqueness = len(set(generated_smiles)) / len(generated_smiles)
-        
-        # Novelty: not in training set (simplified - assume novelty = uniqueness for now)
-        novelty = uniqueness  # Simplified metric
-        
+        def canonical(smiles):
+            mol = Chem.MolFromSmiles(smiles)
+            return Chem.MolToSmiles(mol) if mol is not None else None
+
+        valid = [value for smi in generated_smiles if (value := canonical(smi))]
+        unique = set(valid)
+        validity = len(valid) / max(len(generated_smiles), 1)
+        uniqueness = len(unique) / max(len(valid), 1)
+        novelty = float("nan")
+        if training_smiles is not None and unique:
+            reference = {canonical(smi) for smi in training_smiles}
+            novelty = len(unique - reference) / len(unique)
+
         print(f"[Metrics] Molecules - Validity: {validity:.3f}, Uniqueness: {uniqueness:.3f}, Novelty: {novelty:.3f}")
         
         return {
@@ -477,12 +459,9 @@ def run_metrics_cli():
     args = parser.parse_args()
     
     # Load data and model (same pattern as sample.py)
-    from reaction_utils import read_multistep_rxns
-    from reaction import ReactionTree, extract_starting_reactants, StartingReactants, Templates, extract_templates
-    from fragment import FragmentVocab, FragmentTree
-    from vae import bFTRXNVAE
-    from mpn import MPN
-    
+    from ...core.vae import bFTRXNVAE
+    from ...utils.core import get_device
+
     # Parameter sets
     params = [
         (100, 100, 2), (200, 100, 2), (200, 100, 3), (200, 100, 5),
@@ -503,10 +482,6 @@ def run_metrics_cli():
     routes, _ = read_multistep_rxns("./data/data.txt")
     rxn_trees = [ReactionTree(route) for route in routes]
     
-    if args.subset and len(rxn_trees) > args.subset:
-        rxn_trees = rxn_trees[:args.subset]
-        print(f"Using subset of {args.subset} reactions")
-        
     # Build vocabularies
     reactants = extract_starting_reactants(rxn_trees)
     templates, n_reacts = extract_templates(rxn_trees)
@@ -526,14 +501,16 @@ def run_metrics_cli():
     fragmentDic = FragmentVocab(sorted(cset))
     
     # Load model
-    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-    model = bFTRXNVAE(fragmentDic, reactantDic, templateDic, hidden_size, latent_size, depth, device=device).to(device)
-    checkpoint = torch.load(args.w_save_path, map_location=device)
+    device = get_device()
+    model = bFTRXNVAE(fragmentDic, reactantDic, templateDic, hidden_size, latent_size, depth, device=device, ecc_type=args.ecc_type, ecc_R=args.ecc_R).to(device)
+    checkpoint = torch.load(args.w_save_path, map_location=device, weights_only=True)
     model.load_state_dict(checkpoint)
     
     # Create evaluator and run metrics
     evaluator = Evaluator(latent_size, model, ecc_type=args.ecc_type, ecc_R=args.ecc_R)
-    results = evaluator.evaluate_ecc_metrics(data_pairs, n_samples=args.subset)
+    val_size = min(1000, max(1, len(data_pairs) // 10))
+    training = [tree.molecule_nodes[0].smiles for _, tree in data_pairs[val_size:]]
+    results = evaluator.evaluate_ecc_metrics(data_pairs, n_samples=args.subset, training_smiles=training)
     
     print(f"\n[Metrics] Evaluation completed for ECC={args.ecc_type}")
 

@@ -1,4 +1,5 @@
 import os
+import time
 import sys
 
 import torch
@@ -38,7 +39,11 @@ parser.add_argument("--patience", type=int, default=10, help="Early stopping pat
 parser.add_argument("--min-delta", type=float, default=0.0, help="Minimum improvement threshold")
 parser.add_argument("--resume", action="store_true", help="Resume from train_state.pt in the save directory if present")
 parser.add_argument("--epochs", type=int, default=None, help="Maximum training epochs (default: 100; 5 when --subset is used without --epochs)")
+parser.add_argument("--fast", action="store_true", help="Use packed route batches and CUDA graphs (requires CUDA and Triton)")
 args = parser.parse_args()
+started = time.perf_counter()
+if args.fast and not torch.cuda.is_available():
+    parser.error("--fast requires CUDA")
 
 # Deterministic training: seed python, numpy and torch RNGs.
 from brxngenerator.utils.core import RANDOM_SEED as _SEED
@@ -66,7 +71,9 @@ def train(data_pairs, model, config_args, train_args):
 	device = config_args['device']  # [GPU] Get device from config
 	
 	# Proper train/val split that works with small datasets
-	val_size = min(1000, len(data_pairs) // 10)  # Use 10% for validation, capped at 1000
+	if n_pairs < 2:
+		raise ValueError("At least two valid routes are required for training and validation")
+	val_size = min(1000, max(1, n_pairs // 10))  # Use 10% for validation, capped at 1000
 	val_pairs = data_pairs[:val_size]
 	train_pairs = data_pairs[val_size:]
 	print("training size:", len(train_pairs))
@@ -77,7 +84,14 @@ def train(data_pairs, model, config_args, train_args):
 		torch.backends.cudnn.benchmark = True
 		print(f"[GPU] Training on {device} with CUDNN benchmark enabled")
 	
-	optimizer = optim.Adam(model.parameters(), lr = lr, weight_decay = 0.0001)
+	fast = train_args.fast
+	if fast:
+		from brxngenerator.core.packed_vae import RouteDataset, packed_forward
+		from brxngenerator.core.graph_training import PackedTrainer, CheckpointWriter
+		dataset = RouteDataset(data_pairs, model)
+		validation = dataset.batch(range(val_size))
+		train_pairs = list(range(val_size, n_pairs))
+	optimizer = optim.Adam(model.parameters(), lr=lr, weight_decay=0.0001, fused=True if fast else None)
 	scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size = 30, gamma = 0.5)
 	
 	# [GPU] Initialize mixed precision scaler
@@ -121,20 +135,38 @@ def train(data_pairs, model, config_args, train_args):
 		if "random_state" in state:
 			random.setstate(state["random_state"])
 			np.random.set_state(state["numpy_random_state"])
-			torch.set_rng_state(state["torch_rng_state"])
+			torch.set_rng_state(state["torch_rng_state"].cpu())
+		if scaler is not None and state.get("scaler"):
+			scaler.load_state_dict(state["scaler"])
+			torch.cuda.set_rng_state(state["cuda_rng"].cpu())
+		if fast and "train_order" in state:
+			train_pairs = state["train_order"]
 		print(f"Resumed training from {state_path} at epoch {start_epoch}")
 	elif getattr(train_args, "resume", False):
 		print(f"--resume requested but {state_path} not found; starting fresh")
 
-	# [tqdm] Epoch progress bar
+	if fast:
+		runner = PackedTrainer(model, dataset, optimizer, scaler)
+		writer = CheckpointWriter()
+		save_state = writer.save
+	else:
+		save_state = torch.save
+	loop_start = time.perf_counter()
+	print(f"Preparation seconds {loop_start-started:.3f}")
 	epoch_pbar = tqdm(range(start_epoch, config_args['epochs']), desc="Training Epochs", unit="epoch", initial=start_epoch, total=config_args['epochs'])
 	for epoch in epoch_pbar:
+		tick = time.perf_counter()
 		random.shuffle(train_pairs)
-		# [GPU] Optimize DataLoader with pin_memory and num_workers
-		num_workers = min(4, os.cpu_count() // 2) if device.type == 'cuda' else 0
-		dataloader = DataLoader(train_pairs, batch_size = batch_size, shuffle = True, 
-		                       collate_fn = lambda x:x, pin_memory=(device.type == 'cuda'),
-		                       num_workers=num_workers)
+		if fast:
+			order = np.asarray(train_pairs)[torch.randperm(len(train_pairs)).numpy()]
+			dataloader = [order[i:i+batch_size] for i in range(0, len(order), batch_size)]
+			totals = torch.zeros(11, device=device)
+		else:
+			# [GPU] Optimize DataLoader with pin_memory and num_workers
+			num_workers = min(4, os.cpu_count() // 2) if device.type == 'cuda' else 0
+			dataloader = DataLoader(train_pairs, batch_size = batch_size, shuffle = True,
+			                       collate_fn = lambda x:x, pin_memory=(device.type == 'cuda'),
+			                       num_workers=num_workers)
 		total_loss = 0
 		total_pred_loss=0
 		total_stop_loss =0
@@ -148,7 +180,7 @@ def train(data_pairs, model, config_args, train_args):
 		total_label_acc =0
 		
 		# [tqdm] Batch progress bar  
-		batch_pbar = tqdm(dataloader, desc=f"Epoch {epoch}", leave=False, unit="batch")
+		batch_pbar = dataloader if fast else tqdm(dataloader, desc=f"Epoch {epoch}", leave=False, unit="batch")
 		for it, batch in enumerate(batch_pbar):
 			if epoch < 20:
 				beta = schedule(counter, M)
@@ -158,6 +190,9 @@ def train(data_pairs, model, config_args, train_args):
 			total_step += 1
 			temp = max(min_temp, temp*np.exp(-temp_anneal_rate*total_step))
 			
+			if fast:
+				totals.add_(runner.step(batch, beta, temp))
+				continue
 			optimizer.zero_grad()
 			
 			# [GPU] Mixed precision forward pass
@@ -192,7 +227,18 @@ def train(data_pairs, model, config_args, train_args):
 
 				
 		# [tqdm] Update epoch progress bar with validation loss
-		val_loss = validate(val_pairs, model, config_args)
+		if fast:
+			model.eval()
+			with torch.no_grad():
+				out = packed_forward(model, dataset, validation, config_args["beta"])
+				val_loss = sum(out[1:5]).item()
+			model.train()
+			(total_loss, total_pred_loss, total_stop_loss, total_template_loss,
+			 total_molecule_label_loss, total_pred_acc, total_stop_acc, total_template_acc,
+			 total_label_acc, total_kl_loss, total_molecule_distance_loss) = totals.cpu()
+		else:
+			val_loss = validate(val_pairs, model, config_args)
+		scheduler.step()
 		epoch_pbar.set_postfix({
 			'val_loss': f"{val_loss:.4f}", 
 			'patience': f"{patience_counter}/{patience}"
@@ -249,7 +295,7 @@ def train(data_pairs, model, config_args, train_args):
 			print(f"No improvement for {patience_counter}/{patience} epochs")
 
 		# Save resumable state every epoch.
-		torch.save({
+		save_state({
 			"epoch": epoch,
 			"model_state": model.state_dict(),
 			"optimizer_state": optimizer.state_dict(),
@@ -263,7 +309,11 @@ def train(data_pairs, model, config_args, train_args):
 			"random_state": random.getstate(),
 			"numpy_random_state": np.random.get_state(),
 			"torch_rng_state": torch.get_rng_state(),
+			"scaler": scaler.state_dict() if scaler is not None else None,
+			"cuda_rng": torch.cuda.get_rng_state() if scaler is not None else None,
+			**({"train_order": train_pairs} if fast else {}),
 		}, state_path)
+		print(f"Epoch {epoch} seconds {time.perf_counter()-tick:.4f} validation {val_loss:.6f}")
 		
 		# Check for early stopping
 		if patience_counter >= patience:
@@ -271,12 +321,19 @@ def train(data_pairs, model, config_args, train_args):
 			epoch_pbar.close()  # [tqdm] Close progress bar on early stop
 			break
 	
+	if fast:
+		writer.close()
 	# Ensure the best model is on disk at the end
 	if best_model_state is not None:
 		torch.save(best_model_state, best_model_path)
 		print(f"Best model saved: {best_model_path}")
 	else:
 		print("Warning: No best model state to save")
+
+	print(f"Loop seconds {time.perf_counter()-loop_start:.3f} total {time.perf_counter()-started:.3f}")
+	if fast:
+		print("Eager fallback batches", runner.fallbacks)
+
 
 def validate(data_pairs, model, args):
 	model.eval()  # Set model to evaluation mode

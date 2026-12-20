@@ -1,0 +1,2697 @@
+[Warning] Visualization dependencies not available. Some plotting functions will be disabled.
+============================================================
+--- Starting experiment with RANDOM_SEED = 1 ---
+============================================================
+2026-12-20 17:43:06,104 - INFO - Loading data and pre-trained models...
+2026-12-20 17:43:07,825 - INFO - Building fragment trees...
+
+Fragmenting molecules:   0%|          | 0/21218 [00:00<?, ?it/s]
+Fragmenting molecules:   0%|          | 60/21218 [00:00<00:35, 597.01it/s]
+Fragmenting molecules:   1%|          | 127/21218 [00:00<00:33, 637.78it/s]
+Fragmenting molecules:   1%|          | 191/21218 [00:00<00:33, 623.62it/s]
+Fragmenting molecules:   1%|          | 254/21218 [00:00<00:33, 621.65it/s]
+Fragmenting molecules:   1%|▏         | 317/21218 [00:00<00:35, 586.24it/s]
+Fragmenting molecules:   2%|▏         | 376/21218 [00:00<00:38, 540.46it/s]
+Fragmenting molecules:   2%|▏         | 436/21218 [00:00<00:37, 556.06it/s]
+Fragmenting molecules:   2%|▏         | 493/21218 [00:00<00:38, 540.21it/s]
+Fragmenting molecules:   3%|▎         | 548/21218 [00:00<00:38, 540.23it/s]
+Fragmenting molecules:   3%|▎         | 603/21218 [00:01<00:42, 486.09it/s]
+Fragmenting molecules:   3%|▎         | 657/21218 [00:01<00:41, 500.11it/s]
+Fragmenting molecules:   3%|▎         | 718/21218 [00:01<00:38, 529.37it/s]
+Fragmenting molecules:   4%|▎         | 780/21218 [00:01<00:36, 553.19it/s]
+Fragmenting molecules:   4%|▍         | 840/21218 [00:01<00:36, 565.98it/s]
+Fragmenting molecules:   4%|▍         | 908/21218 [00:01<00:33, 598.92it/s]
+Fragmenting molecules:   5%|▍         | 974/21218 [00:01<00:32, 616.38it/s]
+Fragmenting molecules:   5%|▍         | 1042/21218 [00:01<00:31, 631.15it/s]
+Fragmenting molecules:   5%|▌         | 1106/21218 [00:01<00:33, 608.02it/s]
+Fragmenting molecules:   6%|▌         | 1177/21218 [00:02<00:31, 636.59it/s]
+Fragmenting molecules:   6%|▌         | 1242/21218 [00:02<00:32, 620.27it/s]
+Fragmenting molecules:   6%|▌         | 1305/21218 [00:02<00:33, 602.61it/s]
+Fragmenting molecules:   6%|▋         | 1373/21218 [00:02<00:31, 622.30it/s]
+Fragmenting molecules:   7%|▋         | 1436/21218 [00:02<00:32, 611.75it/s]
+Fragmenting molecules:   7%|▋         | 1509/21218 [00:02<00:30, 643.19it/s]
+Fragmenting molecules:   7%|▋         | 1574/21218 [00:02<00:31, 614.48it/s]
+Fragmenting molecules:   8%|▊         | 1640/21218 [00:02<00:31, 625.61it/s]
+Fragmenting molecules:   8%|▊         | 1703/21218 [00:02<00:33, 575.21it/s]
+Fragmenting molecules:   8%|▊         | 1771/21218 [00:03<00:32, 602.90it/s]
+Fragmenting molecules:   9%|▊         | 1833/21218 [00:03<00:32, 603.62it/s]
+Fragmenting molecules:   9%|▉         | 1894/21218 [00:03<00:32, 586.10it/s]
+Fragmenting molecules:   9%|▉         | 1954/21218 [00:03<00:37, 517.70it/s]
+Fragmenting molecules:   9%|▉         | 2008/21218 [00:03<00:37, 511.74it/s]
+Fragmenting molecules:  10%|▉         | 2061/21218 [00:03<00:37, 513.92it/s]
+Fragmenting molecules:  10%|▉         | 2117/21218 [00:03<00:36, 526.08it/s]
+Fragmenting molecules:  10%|█         | 2171/21218 [00:03<00:36, 520.93it/s]
+Fragmenting molecules:  11%|█         | 2229/21218 [00:03<00:35, 535.40it/s]
+Fragmenting molecules:  11%|█         | 2291/21218 [00:03<00:33, 558.95it/s]
+Fragmenting molecules:  11%|█         | 2348/21218 [00:04<00:34, 551.18it/s]
+Fragmenting molecules:  11%|█▏        | 2408/21218 [00:04<00:33, 564.57it/s]
+Fragmenting molecules:  12%|█▏        | 2472/21218 [00:04<00:32, 583.10it/s]
+Fragmenting molecules:  12%|█▏        | 2531/21218 [00:04<00:32, 570.03it/s]
+Fragmenting molecules:  12%|█▏        | 2589/21218 [00:04<00:33, 553.02it/s]
+Fragmenting molecules:  12%|█▏        | 2645/21218 [00:04<00:33, 551.65it/s]
+Fragmenting molecules:  13%|█▎        | 2707/21218 [00:04<00:32, 570.96it/s]
+Fragmenting molecules:  13%|█▎        | 2765/21218 [00:04<00:34, 532.00it/s]
+Fragmenting molecules:  13%|█▎        | 2819/21218 [00:05<00:40, 452.16it/s]
+Fragmenting molecules:  14%|█▎        | 2875/21218 [00:05<00:38, 478.51it/s]
+Fragmenting molecules:  14%|█▍        | 2931/21218 [00:05<00:36, 499.09it/s]
+Fragmenting molecules:  14%|█▍        | 2995/21218 [00:05<00:33, 536.07it/s]
+Fragmenting molecules:  14%|█▍        | 3051/21218 [00:05<00:34, 533.65it/s]
+Fragmenting molecules:  15%|█▍        | 3112/21218 [00:05<00:32, 554.76it/s]
+Fragmenting molecules:  15%|█▍        | 3174/21218 [00:05<00:31, 571.90it/s]
+Fragmenting molecules:  15%|█▌        | 3232/21218 [00:05<00:31, 563.67it/s]
+Fragmenting molecules:  16%|█▌        | 3289/21218 [00:05<00:32, 559.45it/s]
+Fragmenting molecules:  16%|█▌        | 3346/21218 [00:05<00:33, 541.46it/s]
+Fragmenting molecules:  16%|█▌        | 3405/21218 [00:06<00:32, 553.17it/s]
+Fragmenting molecules:  16%|█▋        | 3466/21218 [00:06<00:31, 569.53it/s]
+Fragmenting molecules:  17%|█▋        | 3525/21218 [00:06<00:30, 573.59it/s]
+Fragmenting molecules:  17%|█▋        | 3583/21218 [00:06<00:31, 568.31it/s]
+Fragmenting molecules:  17%|█▋        | 3640/21218 [00:06<00:32, 538.21it/s]
+Fragmenting molecules:  17%|█▋        | 3695/21218 [00:06<00:33, 529.46it/s]
+Fragmenting molecules:  18%|█▊        | 3761/21218 [00:06<00:31, 561.94it/s]
+Fragmenting molecules:  18%|█▊        | 3818/21218 [00:06<00:31, 548.79it/s]
+Fragmenting molecules:  18%|█▊        | 3874/21218 [00:06<00:32, 537.27it/s]
+Fragmenting molecules:  19%|█▊        | 3930/21218 [00:07<00:31, 542.93it/s]
+Fragmenting molecules:  19%|█▉        | 3985/21218 [00:07<00:32, 537.15it/s]
+Fragmenting molecules:  19%|█▉        | 4041/21218 [00:07<00:31, 538.07it/s]
+Fragmenting molecules:  19%|█▉        | 4095/21218 [00:07<00:32, 522.26it/s]
+Fragmenting molecules:  20%|█▉        | 4148/21218 [00:07<00:33, 516.12it/s]
+Fragmenting molecules:  20%|█▉        | 4210/21218 [00:07<00:31, 545.55it/s]
+Fragmenting molecules:  20%|██        | 4265/21218 [00:07<00:31, 544.84it/s]
+Fragmenting molecules:  20%|██        | 4333/21218 [00:07<00:29, 581.04it/s]
+Fragmenting molecules:  21%|██        | 4392/21218 [00:07<00:29, 565.42it/s]
+Fragmenting molecules:  21%|██        | 4453/21218 [00:07<00:29, 577.51it/s]
+Fragmenting molecules:  21%|██▏       | 4513/21218 [00:08<00:28, 583.36it/s]
+Fragmenting molecules:  22%|██▏       | 4576/21218 [00:08<00:27, 597.07it/s]
+Fragmenting molecules:  22%|██▏       | 4636/21218 [00:08<00:28, 590.97it/s]
+Fragmenting molecules:  22%|██▏       | 4696/21218 [00:08<00:29, 564.04it/s]
+Fragmenting molecules:  22%|██▏       | 4753/21218 [00:08<00:29, 563.89it/s]
+Fragmenting molecules:  23%|██▎       | 4813/21218 [00:08<00:28, 572.41it/s]
+Fragmenting molecules:  23%|██▎       | 4871/21218 [00:08<00:28, 574.55it/s]
+Fragmenting molecules:  23%|██▎       | 4929/21218 [00:08<00:28, 567.66it/s]
+Fragmenting molecules:  24%|██▎       | 4991/21218 [00:08<00:27, 581.27it/s]
+Fragmenting molecules:  24%|██▍       | 5050/21218 [00:08<00:28, 567.70it/s]
+Fragmenting molecules:  24%|██▍       | 5111/21218 [00:09<00:27, 578.63it/s]
+Fragmenting molecules:  24%|██▍       | 5170/21218 [00:09<00:27, 581.72it/s]
+Fragmenting molecules:  25%|██▍       | 5229/21218 [00:09<00:27, 577.07it/s]
+Fragmenting molecules:  25%|██▍       | 5288/21218 [00:09<00:27, 580.80it/s]
+Fragmenting molecules:  25%|██▌       | 5347/21218 [00:09<00:27, 574.83it/s]
+Fragmenting molecules:  25%|██▌       | 5405/21218 [00:09<00:28, 555.99it/s]
+Fragmenting molecules:  26%|██▌       | 5461/21218 [00:09<00:29, 525.50it/s]
+Fragmenting molecules:  26%|██▌       | 5514/21218 [00:11<02:31, 103.80it/s]
+Fragmenting molecules:  26%|██▌       | 5568/21218 [00:11<01:55, 135.49it/s]
+Fragmenting molecules:  26%|██▋       | 5611/21218 [00:11<02:04, 125.59it/s]
+Fragmenting molecules:  27%|██▋       | 5668/21218 [00:11<01:33, 167.13it/s]
+Fragmenting molecules:  27%|██▋       | 5727/21218 [00:12<01:11, 216.96it/s]
+Fragmenting molecules:  27%|██▋       | 5782/21218 [00:12<00:58, 264.26it/s]
+Fragmenting molecules:  27%|██▋       | 5831/21218 [00:13<02:47, 92.12it/s]
+Fragmenting molecules:  28%|██▊       | 5866/21218 [00:13<02:20, 109.36it/s]
+Fragmenting molecules:  28%|██▊       | 5901/21218 [00:13<01:57, 130.56it/s]
+Fragmenting molecules:  28%|██▊       | 5938/21218 [00:13<01:37, 157.06it/s]
+Fragmenting molecules:  28%|██▊       | 5997/21218 [00:13<01:10, 216.72it/s]
+Fragmenting molecules:  29%|██▊       | 6052/21218 [00:14<00:55, 271.01it/s]
+Fragmenting molecules:  29%|██▊       | 6098/21218 [00:15<02:26, 103.07it/s]
+Fragmenting molecules:  29%|██▉       | 6132/21218 [00:17<05:07, 49.08it/s]
+Fragmenting molecules:  29%|██▉       | 6156/21218 [00:18<06:19, 39.69it/s]
+Fragmenting molecules:  29%|██▉       | 6206/21218 [00:18<04:12, 59.37it/s]
+Fragmenting molecules:  29%|██▉       | 6242/21218 [00:18<03:15, 76.65it/s]
+Fragmenting molecules:  30%|██▉       | 6289/21218 [00:18<02:20, 106.47it/s]
+Fragmenting molecules:  30%|██▉       | 6343/21218 [00:18<01:40, 148.68it/s]
+Fragmenting molecules:  30%|███       | 6385/21218 [00:18<01:21, 181.63it/s]
+Fragmenting molecules:  30%|███       | 6436/21218 [00:18<01:04, 230.36it/s]
+Fragmenting molecules:  31%|███       | 6484/21218 [00:18<00:53, 273.37it/s]
+Fragmenting molecules:  31%|███       | 6537/21218 [00:19<00:45, 324.20it/s]
+Fragmenting molecules:  31%|███       | 6590/21218 [00:19<00:39, 369.83it/s]
+Fragmenting molecules:  31%|███▏      | 6646/21218 [00:19<00:35, 415.35it/s]
+Fragmenting molecules:  32%|███▏      | 6697/21218 [00:20<01:32, 157.38it/s]
+Fragmenting molecules:  32%|███▏      | 6753/21218 [00:20<01:11, 203.72it/s]
+Fragmenting molecules:  32%|███▏      | 6806/21218 [00:20<00:57, 248.86it/s]
+Fragmenting molecules:  32%|███▏      | 6854/21218 [00:20<00:50, 286.75it/s]
+Fragmenting molecules:  33%|███▎      | 6911/21218 [00:20<00:41, 341.22it/s]
+Fragmenting molecules:  33%|███▎      | 6961/21218 [00:20<00:40, 349.83it/s]
+Fragmenting molecules:  33%|███▎      | 7020/21218 [00:20<00:35, 402.84it/s]
+Fragmenting molecules:  33%|███▎      | 7075/21218 [00:20<00:32, 436.03it/s]
+Fragmenting molecules:  34%|███▎      | 7126/21218 [00:20<00:31, 451.75it/s]
+Fragmenting molecules:  34%|███▍      | 7177/21218 [00:21<00:39, 359.05it/s]
+Fragmenting molecules:  34%|███▍      | 7240/21218 [00:21<00:33, 418.16it/s]
+Fragmenting molecules:  34%|███▍      | 7289/21218 [00:21<00:32, 432.21it/s]
+Fragmenting molecules:  35%|███▍      | 7338/21218 [00:21<00:35, 388.64it/s]
+Fragmenting molecules:  35%|███▍      | 7381/21218 [00:21<00:35, 394.75it/s]
+Fragmenting molecules:  35%|███▌      | 7427/21218 [00:22<01:03, 215.77it/s]
+Fragmenting molecules:  35%|███▌      | 7460/21218 [00:24<04:28, 51.32it/s]
+Fragmenting molecules:  35%|███▌      | 7501/21218 [00:24<03:20, 68.42it/s]
+Fragmenting molecules:  36%|███▌      | 7546/21218 [00:24<02:27, 92.74it/s]
+Fragmenting molecules:  36%|███▌      | 7590/21218 [00:24<01:51, 121.72it/s]
+Fragmenting molecules:  36%|███▌      | 7645/21218 [00:24<01:21, 167.23it/s]
+Fragmenting molecules:  36%|███▌      | 7689/21218 [00:24<01:06, 202.98it/s]
+Fragmenting molecules:  36%|███▋      | 7732/21218 [00:25<01:26, 156.21it/s]
+Fragmenting molecules:  37%|███▋      | 7781/21218 [00:25<01:07, 199.01it/s]
+Fragmenting molecules:  37%|███▋      | 7834/21218 [00:25<00:53, 250.11it/s]
+Fragmenting molecules:  37%|███▋      | 7879/21218 [00:25<00:46, 286.27it/s]
+Fragmenting molecules:  37%|███▋      | 7922/21218 [00:25<00:43, 303.90it/s]
+Fragmenting molecules:  38%|███▊      | 7971/21218 [00:25<00:38, 343.85it/s]
+Fragmenting molecules:  38%|███▊      | 8026/21218 [00:25<00:33, 393.12it/s]
+Fragmenting molecules:  38%|███▊      | 8079/21218 [00:25<00:30, 426.47it/s]
+Fragmenting molecules:  38%|███▊      | 8129/21218 [00:26<00:29, 444.43it/s]
+Fragmenting molecules:  39%|███▊      | 8179/21218 [00:26<00:28, 458.30it/s]
+Fragmenting molecules:  39%|███▉      | 8231/21218 [00:26<00:27, 473.87it/s]
+Fragmenting molecules:  39%|███▉      | 8281/21218 [00:26<00:27, 476.03it/s]
+Fragmenting molecules:  39%|███▉      | 8333/21218 [00:26<00:26, 488.50it/s]
+Fragmenting molecules:  40%|███▉      | 8383/21218 [00:26<00:26, 488.01it/s]
+Fragmenting molecules:  40%|███▉      | 8435/21218 [00:26<00:25, 494.96it/s]
+Fragmenting molecules:  40%|███▉      | 8486/21218 [00:26<00:26, 477.67it/s]
+Fragmenting molecules:  40%|████      | 8550/21218 [00:26<00:24, 521.46it/s]
+Fragmenting molecules:  41%|████      | 8603/21218 [00:27<00:24, 515.17it/s]
+Fragmenting molecules:  41%|████      | 8655/21218 [00:27<00:24, 516.38it/s]
+Fragmenting molecules:  41%|████      | 8707/21218 [00:27<00:24, 516.19it/s]
+Fragmenting molecules:  41%|████▏     | 8759/21218 [00:27<00:25, 481.28it/s]
+Fragmenting molecules:  42%|████▏     | 8808/21218 [00:27<00:26, 466.71it/s]
+Fragmenting molecules:  42%|████▏     | 8856/21218 [00:27<00:26, 465.50it/s]
+Fragmenting molecules:  42%|████▏     | 8904/21218 [00:27<00:26, 468.59it/s]
+Fragmenting molecules:  42%|████▏     | 8954/21218 [00:27<00:25, 475.61it/s]
+Fragmenting molecules:  42%|████▏     | 9002/21218 [00:27<00:31, 389.78it/s]
+Fragmenting molecules:  43%|████▎     | 9044/21218 [00:28<00:34, 356.77it/s]
+Fragmenting molecules:  43%|████▎     | 9087/21218 [00:28<00:32, 370.58it/s]
+Fragmenting molecules:  43%|████▎     | 9126/21218 [00:28<00:33, 365.46it/s]
+Fragmenting molecules:  43%|████▎     | 9171/21218 [00:28<00:31, 387.25it/s]
+Fragmenting molecules:  43%|████▎     | 9211/21218 [00:28<00:31, 380.90it/s]
+Fragmenting molecules:  44%|████▎     | 9259/21218 [00:28<00:29, 407.62it/s]
+Fragmenting molecules:  44%|████▍     | 9301/21218 [00:28<00:29, 409.72it/s]
+Fragmenting molecules:  44%|████▍     | 9354/21218 [00:28<00:26, 443.44it/s]
+Fragmenting molecules:  44%|████▍     | 9399/21218 [00:28<00:27, 430.81it/s]
+Fragmenting molecules:  45%|████▍     | 9450/21218 [00:29<00:25, 452.96it/s]
+Fragmenting molecules:  45%|████▍     | 9508/21218 [00:29<00:24, 487.80it/s]
+Fragmenting molecules:  45%|████▌     | 9562/21218 [00:29<00:23, 501.21it/s]
+Fragmenting molecules:  45%|████▌     | 9613/21218 [00:29<00:23, 492.77it/s]
+Fragmenting molecules:  46%|████▌     | 9663/21218 [00:29<00:23, 485.89it/s]
+Fragmenting molecules:  46%|████▌     | 9712/21218 [00:29<00:25, 458.72it/s]
+Fragmenting molecules:  46%|████▌     | 9759/21218 [00:29<00:25, 444.95it/s]
+Fragmenting molecules:  46%|████▋     | 9816/21218 [00:29<00:23, 477.84it/s]
+Fragmenting molecules:  46%|████▋     | 9865/21218 [00:29<00:24, 458.30it/s]
+Fragmenting molecules:  47%|████▋     | 9912/21218 [00:30<00:26, 420.07it/s]
+Fragmenting molecules:  47%|████▋     | 9965/21218 [00:30<00:25, 447.58it/s]
+Fragmenting molecules:  47%|████▋     | 10020/21218 [00:30<00:23, 472.42it/s]
+Fragmenting molecules:  47%|████▋     | 10069/21218 [00:30<00:23, 468.79it/s]
+Fragmenting molecules:  48%|████▊     | 10121/21218 [00:30<00:22, 482.50it/s]
+Fragmenting molecules:  48%|████▊     | 10173/21218 [00:30<00:22, 490.67it/s]
+Fragmenting molecules:  48%|████▊     | 10225/21218 [00:30<00:22, 497.28it/s]
+Fragmenting molecules:  48%|████▊     | 10275/21218 [00:30<00:23, 473.02it/s]
+Fragmenting molecules:  49%|████▊     | 10323/21218 [00:30<00:23, 471.46it/s]
+Fragmenting molecules:  49%|████▉     | 10371/21218 [00:30<00:23, 458.65it/s]
+Fragmenting molecules:  49%|████▉     | 10418/21218 [00:31<00:23, 455.52it/s]
+Fragmenting molecules:  49%|████▉     | 10464/21218 [00:31<00:23, 452.71it/s]
+Fragmenting molecules:  50%|████▉     | 10516/21218 [00:31<00:22, 471.84it/s]
+Fragmenting molecules:  50%|████▉     | 10564/21218 [00:31<00:22, 471.89it/s]
+Fragmenting molecules:  50%|█████     | 10624/21218 [00:31<00:20, 506.45it/s]
+Fragmenting molecules:  50%|█████     | 10685/21218 [00:31<00:19, 536.13it/s]
+Fragmenting molecules:  51%|█████     | 10740/21218 [00:31<00:19, 539.87it/s]
+Fragmenting molecules:  51%|█████     | 10796/21218 [00:31<00:19, 545.01it/s]
+Fragmenting molecules:  51%|█████     | 10851/21218 [00:31<00:20, 512.78it/s]
+Fragmenting molecules:  51%|█████▏    | 10903/21218 [00:32<00:25, 401.01it/s]
+Fragmenting molecules:  52%|█████▏    | 10948/21218 [00:32<00:28, 366.06it/s]
+Fragmenting molecules:  52%|█████▏    | 10993/21218 [00:32<00:26, 384.57it/s]
+Fragmenting molecules:  52%|█████▏    | 11051/21218 [00:32<00:23, 432.80it/s]
+Fragmenting molecules:  52%|█████▏    | 11098/21218 [00:32<00:23, 428.21it/s]
+Fragmenting molecules:  53%|█████▎    | 11143/21218 [00:32<00:23, 426.70it/s]
+Fragmenting molecules:  53%|█████▎    | 11188/21218 [00:32<00:23, 431.36it/s]
+Fragmenting molecules:  53%|█████▎    | 11233/21218 [00:32<00:24, 409.35it/s]
+Fragmenting molecules:  53%|█████▎    | 11286/21218 [00:33<00:22, 441.61it/s]
+Fragmenting molecules:  53%|█████▎    | 11342/21218 [00:33<00:20, 473.74it/s]
+Fragmenting molecules:  54%|█████▎    | 11399/21218 [00:33<00:19, 498.96it/s]
+Fragmenting molecules:  54%|█████▍    | 11453/21218 [00:33<00:19, 510.11it/s]
+Fragmenting molecules:  54%|█████▍    | 11506/21218 [00:33<00:18, 515.37it/s]
+Fragmenting molecules:  54%|█████▍    | 11558/21218 [00:33<00:19, 494.48it/s]
+Fragmenting molecules:  55%|█████▍    | 11611/21218 [00:33<00:19, 502.23it/s]
+Fragmenting molecules:  55%|█████▍    | 11664/21218 [00:33<00:18, 510.24it/s]
+Fragmenting molecules:  55%|█████▌    | 11724/21218 [00:33<00:17, 534.83it/s]
+Fragmenting molecules:  56%|█████▌    | 11778/21218 [00:33<00:18, 507.26it/s]
+Fragmenting molecules:  56%|█████▌    | 11832/21218 [00:34<00:18, 513.64it/s]
+Fragmenting molecules:  56%|█████▌    | 11884/21218 [00:34<00:18, 510.19it/s]
+Fragmenting molecules:  56%|█████▋    | 11936/21218 [00:34<00:18, 506.41it/s]
+Fragmenting molecules:  56%|█████▋    | 11987/21218 [00:34<00:18, 499.98it/s]
+Fragmenting molecules:  57%|█████▋    | 12039/21218 [00:34<00:18, 504.78it/s]
+Fragmenting molecules:  57%|█████▋    | 12090/21218 [00:34<00:20, 446.78it/s]
+Fragmenting molecules:  57%|█████▋    | 12136/21218 [00:34<00:20, 446.02it/s]
+Fragmenting molecules:  57%|█████▋    | 12182/21218 [00:34<00:23, 381.69it/s]
+Fragmenting molecules:  58%|█████▊    | 12229/21218 [00:34<00:22, 403.09it/s]
+Fragmenting molecules:  58%|█████▊    | 12272/21218 [00:35<00:23, 374.04it/s]
+Fragmenting molecules:  58%|█████▊    | 12312/21218 [00:35<00:23, 379.16it/s]
+Fragmenting molecules:  58%|█████▊    | 12359/21218 [00:35<00:22, 401.71it/s]
+Fragmenting molecules:  59%|█████▊    | 12413/21218 [00:35<00:20, 437.75it/s]
+Fragmenting molecules:  59%|█████▊    | 12462/21218 [00:35<00:19, 450.04it/s]
+Fragmenting molecules:  59%|█████▉    | 12515/21218 [00:35<00:18, 470.87it/s]
+Fragmenting molecules:  59%|█████▉    | 12568/21218 [00:35<00:17, 486.45it/s]
+Fragmenting molecules:  59%|█████▉    | 12619/21218 [00:35<00:17, 491.89it/s]
+Fragmenting molecules:  60%|█████▉    | 12672/21218 [00:35<00:16, 502.76it/s]
+Fragmenting molecules:  60%|█████▉    | 12727/21218 [00:36<00:16, 516.27it/s]
+Fragmenting molecules:  60%|██████    | 12779/21218 [00:36<00:22, 374.82it/s]
+Fragmenting molecules:  60%|██████    | 12836/21218 [00:36<00:20, 417.78it/s]
+Fragmenting molecules:  61%|██████    | 12883/21218 [00:36<00:19, 425.66it/s]
+Fragmenting molecules:  61%|██████    | 12932/21218 [00:36<00:18, 440.61it/s]
+Fragmenting molecules:  61%|██████    | 12982/21218 [00:36<00:18, 455.23it/s]
+Fragmenting molecules:  61%|██████▏   | 13030/21218 [00:36<00:17, 460.39it/s]
+Fragmenting molecules:  62%|██████▏   | 13078/21218 [00:36<00:17, 457.10it/s]
+Fragmenting molecules:  62%|██████▏   | 13133/21218 [00:36<00:16, 483.32it/s]
+Fragmenting molecules:  62%|██████▏   | 13188/21218 [00:37<00:16, 501.06it/s]
+Fragmenting molecules:  62%|██████▏   | 13239/21218 [00:37<00:16, 492.32it/s]
+Fragmenting molecules:  63%|██████▎   | 13291/21218 [00:37<00:15, 498.96it/s]
+Fragmenting molecules:  63%|██████▎   | 13350/21218 [00:37<00:15, 523.67it/s]
+Fragmenting molecules:  63%|██████▎   | 13403/21218 [00:37<00:15, 518.77it/s]
+Fragmenting molecules:  63%|██████▎   | 13456/21218 [00:37<00:16, 484.72it/s]
+Fragmenting molecules:  64%|██████▎   | 13509/21218 [00:37<00:15, 496.11it/s]
+Fragmenting molecules:  64%|██████▍   | 13560/21218 [00:37<00:16, 462.31it/s]
+Fragmenting molecules:  64%|██████▍   | 13617/21218 [00:37<00:15, 490.98it/s]
+Fragmenting molecules:  64%|██████▍   | 13667/21218 [00:38<00:15, 485.05it/s]
+Fragmenting molecules:  65%|██████▍   | 13717/21218 [00:38<00:15, 486.19it/s]
+Fragmenting molecules:  65%|██████▍   | 13767/21218 [00:38<00:15, 488.94it/s]
+Fragmenting molecules:  65%|██████▌   | 13828/21218 [00:38<00:14, 517.33it/s]
+Fragmenting molecules:  65%|██████▌   | 13880/21218 [00:38<00:14, 516.65it/s]
+Fragmenting molecules:  66%|██████▌   | 13932/21218 [00:38<00:14, 512.36it/s]
+Fragmenting molecules:  66%|██████▌   | 13992/21218 [00:38<00:13, 536.03it/s]
+Fragmenting molecules:  66%|██████▌   | 14047/21218 [00:38<00:13, 539.07it/s]
+Fragmenting molecules:  66%|██████▋   | 14101/21218 [00:38<00:13, 516.64it/s]
+Fragmenting molecules:  67%|██████▋   | 14153/21218 [00:39<00:14, 494.57it/s]
+Fragmenting molecules:  67%|██████▋   | 14203/21218 [00:39<00:14, 491.18it/s]
+Fragmenting molecules:  67%|██████▋   | 14255/21218 [00:39<00:13, 497.88it/s]
+Fragmenting molecules:  67%|██████▋   | 14307/21218 [00:39<00:13, 503.66it/s]
+Fragmenting molecules:  68%|██████▊   | 14364/21218 [00:39<00:13, 521.75it/s]
+Fragmenting molecules:  68%|██████▊   | 14423/21218 [00:39<00:12, 539.20it/s]
+Fragmenting molecules:  68%|██████▊   | 14478/21218 [00:39<00:12, 524.12it/s]
+Fragmenting molecules:  68%|██████▊   | 14533/21218 [00:39<00:12, 529.33it/s]
+Fragmenting molecules:  69%|██████▉   | 14589/21218 [00:39<00:12, 536.17it/s]
+Fragmenting molecules:  69%|██████▉   | 14643/21218 [00:39<00:12, 524.20it/s]
+Fragmenting molecules:  69%|██████▉   | 14696/21218 [00:40<00:12, 505.46it/s]
+Fragmenting molecules:  70%|██████▉   | 14747/21218 [00:40<00:13, 495.48it/s]
+Fragmenting molecules:  70%|██████▉   | 14800/21218 [00:40<00:12, 503.44it/s]
+Fragmenting molecules:  70%|██████▉   | 14851/21218 [00:40<00:12, 494.30it/s]
+Fragmenting molecules:  70%|███████   | 14901/21218 [00:40<00:13, 485.48it/s]
+Fragmenting molecules:  70%|███████   | 14950/21218 [00:40<00:13, 479.94it/s]
+Fragmenting molecules:  71%|███████   | 14999/21218 [00:40<00:13, 477.58it/s]
+Fragmenting molecules:  71%|███████   | 15049/21218 [00:40<00:12, 483.61it/s]
+Fragmenting molecules:  71%|███████   | 15098/21218 [00:40<00:12, 482.40it/s]
+Fragmenting molecules:  71%|███████▏  | 15155/21218 [00:40<00:11, 506.59it/s]
+Fragmenting molecules:  72%|███████▏  | 15216/21218 [00:41<00:11, 535.38it/s]
+Fragmenting molecules:  72%|███████▏  | 15277/21218 [00:41<00:10, 556.26it/s]
+Fragmenting molecules:  72%|███████▏  | 15333/21218 [00:41<00:10, 535.25it/s]
+Fragmenting molecules:  73%|███████▎  | 15387/21218 [00:41<00:11, 511.28it/s]
+Fragmenting molecules:  73%|███████▎  | 15439/21218 [00:41<00:11, 505.56it/s]
+Fragmenting molecules:  73%|███████▎  | 15490/21218 [00:41<00:11, 500.87it/s]
+Fragmenting molecules:  73%|███████▎  | 15541/21218 [00:41<00:11, 474.08it/s]
+Fragmenting molecules:  73%|███████▎  | 15589/21218 [00:41<00:12, 467.59it/s]
+Fragmenting molecules:  74%|███████▎  | 15644/21218 [00:41<00:11, 490.26it/s]
+Fragmenting molecules:  74%|███████▍  | 15694/21218 [00:42<00:12, 447.02it/s]
+Fragmenting molecules:  74%|███████▍  | 15740/21218 [00:42<00:12, 429.17it/s]
+Fragmenting molecules:  74%|███████▍  | 15784/21218 [00:42<00:13, 417.00it/s]
+Fragmenting molecules:  75%|███████▍  | 15828/21218 [00:42<00:12, 421.79it/s]
+Fragmenting molecules:  75%|███████▍  | 15875/21218 [00:42<00:12, 434.37it/s]
+Fragmenting molecules:  75%|███████▌  | 15925/21218 [00:42<00:11, 449.81it/s]
+Fragmenting molecules:  75%|███████▌  | 15971/21218 [00:42<00:11, 437.70it/s]
+Fragmenting molecules:  75%|███████▌  | 16016/21218 [00:42<00:11, 435.61it/s]
+Fragmenting molecules:  76%|███████▌  | 16060/21218 [00:42<00:11, 430.46it/s]
+Fragmenting molecules:  76%|███████▌  | 16113/21218 [00:43<00:11, 458.43it/s]
+Fragmenting molecules:  76%|███████▌  | 16160/21218 [00:43<00:11, 443.53it/s]
+Fragmenting molecules:  76%|███████▋  | 16215/21218 [00:43<00:10, 472.50it/s]
+Fragmenting molecules:  77%|███████▋  | 16263/21218 [00:43<00:10, 459.42it/s]
+Fragmenting molecules:  77%|███████▋  | 16320/21218 [00:43<00:10, 489.02it/s]
+Fragmenting molecules:  77%|███████▋  | 16370/21218 [00:43<00:10, 469.75it/s]
+Fragmenting molecules:  77%|███████▋  | 16418/21218 [00:43<00:11, 429.23it/s]
+Fragmenting molecules:  78%|███████▊  | 16462/21218 [00:43<00:11, 399.02it/s]
+Fragmenting molecules:  78%|███████▊  | 16512/21218 [00:43<00:11, 424.13it/s]
+Fragmenting molecules:  78%|███████▊  | 16556/21218 [00:44<00:11, 418.39it/s]
+Fragmenting molecules:  78%|███████▊  | 16599/21218 [00:44<00:10, 420.98it/s]
+Fragmenting molecules:  78%|███████▊  | 16642/21218 [00:44<00:11, 406.47it/s]
+Fragmenting molecules:  79%|███████▊  | 16684/21218 [00:44<00:12, 368.25it/s]
+Fragmenting molecules:  79%|███████▉  | 16722/21218 [00:44<00:12, 354.86it/s]
+Fragmenting molecules:  79%|███████▉  | 16780/21218 [00:44<00:10, 413.98it/s]
+Fragmenting molecules:  79%|███████▉  | 16831/21218 [00:44<00:10, 438.45it/s]
+Fragmenting molecules:  80%|███████▉  | 16876/21218 [00:44<00:10, 427.66it/s]
+Fragmenting molecules:  80%|███████▉  | 16920/21218 [00:45<00:11, 361.27it/s]
+Fragmenting molecules:  80%|███████▉  | 16971/21218 [00:45<00:10, 396.63it/s]
+Fragmenting molecules:  80%|████████  | 17019/21218 [00:45<00:10, 415.55it/s]
+Fragmenting molecules:  80%|████████  | 17064/21218 [00:45<00:09, 424.09it/s]
+Fragmenting molecules:  81%|████████  | 17108/21218 [00:45<00:09, 425.11it/s]
+Fragmenting molecules:  81%|████████  | 17152/21218 [00:45<00:09, 420.65it/s]
+Fragmenting molecules:  81%|████████  | 17195/21218 [00:45<00:09, 414.06it/s]
+Fragmenting molecules:  81%|████████▏ | 17242/21218 [00:45<00:09, 428.41it/s]
+Fragmenting molecules:  81%|████████▏ | 17288/21218 [00:45<00:09, 434.98it/s]
+Fragmenting molecules:  82%|████████▏ | 17340/21218 [00:45<00:08, 459.44it/s]
+Fragmenting molecules:  82%|████████▏ | 17387/21218 [00:46<00:08, 461.78it/s]
+Fragmenting molecules:  82%|████████▏ | 17434/21218 [00:46<00:09, 404.23it/s]
+Fragmenting molecules:  82%|████████▏ | 17485/21218 [00:46<00:08, 431.85it/s]
+Fragmenting molecules:  83%|████████▎ | 17542/21218 [00:46<00:07, 468.43it/s]
+Fragmenting molecules:  83%|████████▎ | 17591/21218 [00:46<00:07, 464.35it/s]
+Fragmenting molecules:  83%|████████▎ | 17639/21218 [00:46<00:07, 462.11it/s]
+Fragmenting molecules:  83%|████████▎ | 17686/21218 [00:46<00:07, 456.40it/s]
+Fragmenting molecules:  84%|████████▎ | 17733/21218 [00:46<00:07, 439.26it/s]
+Fragmenting molecules:  84%|████████▍ | 17781/21218 [00:46<00:07, 449.28it/s]
+Fragmenting molecules:  84%|████████▍ | 17827/21218 [00:47<00:07, 432.87it/s]
+Fragmenting molecules:  84%|████████▍ | 17872/21218 [00:47<00:07, 436.28it/s]
+Fragmenting molecules:  84%|████████▍ | 17916/21218 [00:47<00:08, 408.80it/s]
+Fragmenting molecules:  85%|████████▍ | 17962/21218 [00:47<00:07, 420.23it/s]
+Fragmenting molecules:  85%|████████▍ | 18013/21218 [00:47<00:07, 445.19it/s]
+Fragmenting molecules:  85%|████████▌ | 18064/21218 [00:47<00:06, 462.80it/s]
+Fragmenting molecules:  85%|████████▌ | 18118/21218 [00:47<00:06, 482.75it/s]
+Fragmenting molecules:  86%|████████▌ | 18167/21218 [00:47<00:06, 479.52it/s]
+Fragmenting molecules:  86%|████████▌ | 18216/21218 [00:47<00:06, 454.42it/s]
+Fragmenting molecules:  86%|████████▌ | 18262/21218 [00:48<00:06, 447.93it/s]
+Fragmenting molecules:  86%|████████▋ | 18308/21218 [00:48<00:06, 437.99it/s]
+Fragmenting molecules:  87%|████████▋ | 18361/21218 [00:48<00:06, 461.68it/s]
+Fragmenting molecules:  87%|████████▋ | 18408/21218 [00:48<00:06, 440.88it/s]
+Fragmenting molecules:  87%|████████▋ | 18453/21218 [00:48<00:06, 433.51it/s]
+Fragmenting molecules:  87%|████████▋ | 18497/21218 [00:48<00:06, 419.33it/s]
+Fragmenting molecules:  87%|████████▋ | 18551/21218 [00:48<00:05, 452.97it/s]
+Fragmenting molecules:  88%|████████▊ | 18597/21218 [00:48<00:05, 450.52it/s]
+Fragmenting molecules:  88%|████████▊ | 18648/21218 [00:48<00:05, 463.95it/s]
+Fragmenting molecules:  88%|████████▊ | 18707/21218 [00:48<00:05, 498.44it/s]
+Fragmenting molecules:  88%|████████▊ | 18759/21218 [00:49<00:04, 503.49it/s]
+Fragmenting molecules:  89%|████████▊ | 18815/21218 [00:49<00:04, 519.87it/s]
+Fragmenting molecules:  89%|████████▉ | 18877/21218 [00:49<00:04, 547.63it/s]
+Fragmenting molecules:  89%|████████▉ | 18935/21218 [00:49<00:04, 555.61it/s]
+Fragmenting molecules:  90%|████████▉ | 18997/21218 [00:49<00:03, 572.46it/s]
+Fragmenting molecules:  90%|████████▉ | 19055/21218 [00:49<00:04, 528.30it/s]
+Fragmenting molecules:  90%|█████████ | 19109/21218 [00:49<00:04, 501.56it/s]
+Fragmenting molecules:  90%|█████████ | 19160/21218 [00:49<00:04, 465.60it/s]
+Fragmenting molecules:  91%|█████████ | 19208/21218 [00:49<00:04, 436.86it/s]
+Fragmenting molecules:  91%|█████████ | 19253/21218 [00:50<00:04, 424.45it/s]
+Fragmenting molecules:  91%|█████████ | 19298/21218 [00:50<00:04, 429.77it/s]
+Fragmenting molecules:  91%|█████████ | 19342/21218 [00:50<00:04, 421.90it/s]
+Fragmenting molecules:  91%|█████████▏| 19385/21218 [00:50<00:04, 405.84it/s]
+Fragmenting molecules:  92%|█████████▏| 19426/21218 [00:50<00:04, 406.79it/s]
+Fragmenting molecules:  92%|█████████▏| 19467/21218 [00:50<00:04, 406.09it/s]
+Fragmenting molecules:  92%|█████████▏| 19512/21218 [00:50<00:04, 418.29it/s]
+Fragmenting molecules:  92%|█████████▏| 19559/21218 [00:50<00:03, 433.08it/s]
+Fragmenting molecules:  92%|█████████▏| 19603/21218 [00:50<00:03, 433.26it/s]
+Fragmenting molecules:  93%|█████████▎| 19647/21218 [00:51<00:03, 416.03it/s]
+Fragmenting molecules:  93%|█████████▎| 19691/21218 [00:51<00:03, 421.79it/s]
+Fragmenting molecules:  93%|█████████▎| 19734/21218 [00:51<00:03, 418.62it/s]
+Fragmenting molecules:  93%|█████████▎| 19776/21218 [00:51<00:04, 310.43it/s]
+Fragmenting molecules:  93%|█████████▎| 19819/21218 [00:51<00:04, 338.25it/s]
+Fragmenting molecules:  94%|█████████▎| 19857/21218 [00:51<00:04, 336.61it/s]
+Fragmenting molecules:  94%|█████████▍| 19894/21218 [00:51<00:04, 298.35it/s]
+Fragmenting molecules:  94%|█████████▍| 19927/21218 [00:52<00:04, 279.55it/s]
+Fragmenting molecules:  94%|█████████▍| 19957/21218 [00:52<00:04, 278.26it/s]
+Fragmenting molecules:  94%|█████████▍| 20001/21218 [00:52<00:03, 316.65it/s]
+Fragmenting molecules:  94%|█████████▍| 20048/21218 [00:52<00:03, 356.44it/s]
+Fragmenting molecules:  95%|█████████▍| 20101/21218 [00:52<00:02, 402.15it/s]
+Fragmenting molecules:  95%|█████████▍| 20152/21218 [00:52<00:02, 431.35it/s]
+Fragmenting molecules:  95%|█████████▌| 20205/21218 [00:52<00:02, 456.23it/s]
+Fragmenting molecules:  95%|█████████▌| 20252/21218 [00:52<00:02, 448.04it/s]
+Fragmenting molecules:  96%|█████████▌| 20298/21218 [00:52<00:02, 436.70it/s]
+Fragmenting molecules:  96%|█████████▌| 20343/21218 [00:52<00:02, 428.46it/s]
+Fragmenting molecules:  96%|█████████▌| 20387/21218 [00:53<00:01, 424.89it/s]
+Fragmenting molecules:  96%|█████████▋| 20430/21218 [00:53<00:01, 405.03it/s]
+Fragmenting molecules:  96%|█████████▋| 20471/21218 [00:53<00:01, 388.12it/s]
+Fragmenting molecules:  97%|█████████▋| 20514/21218 [00:53<00:01, 398.17it/s]
+Fragmenting molecules:  97%|█████████▋| 20557/21218 [00:53<00:01, 406.53it/s]
+Fragmenting molecules:  97%|█████████▋| 20603/21218 [00:53<00:01, 415.51it/s]
+Fragmenting molecules:  97%|█████████▋| 20647/21218 [00:53<00:01, 419.67it/s]
+Fragmenting molecules:  98%|█████████▊| 20695/21218 [00:53<00:01, 436.76it/s]
+Fragmenting molecules:  98%|█████████▊| 20739/21218 [00:53<00:01, 429.34it/s]
+Fragmenting molecules:  98%|█████████▊| 20784/21218 [00:54<00:00, 434.84it/s]
+Fragmenting molecules:  98%|█████████▊| 20830/21218 [00:54<00:00, 442.10it/s]
+Fragmenting molecules:  98%|█████████▊| 20875/21218 [00:54<00:00, 407.06it/s]
+Fragmenting molecules:  99%|█████████▊| 20917/21218 [00:54<00:00, 393.73it/s]
+Fragmenting molecules:  99%|█████████▉| 20968/21218 [00:54<00:00, 424.96it/s]
+Fragmenting molecules:  99%|█████████▉| 21020/21218 [00:54<00:00, 450.49it/s]
+Fragmenting molecules:  99%|█████████▉| 21069/21218 [00:54<00:00, 460.55it/s]
+Fragmenting molecules: 100%|█████████▉| 21116/21218 [00:54<00:00, 457.55it/s]
+Fragmenting molecules: 100%|█████████▉| 21163/21218 [00:54<00:00, 415.65it/s]
+Fragmenting molecules: 100%|█████████▉| 21206/21218 [00:55<00:00, 401.86it/s]
+Fragmenting molecules: 100%|██████████| 21218/21218 [00:55<00:00, 385.42it/s]
+2026-12-20 17:44:02,902 - INFO - Dictionaries created. Reactants: 9766, Templates: 5567, Fragments: 271
+[ECC] VAE without ECC: binary_size=50
+2026-12-20 17:44:02,932 - INFO - Finished loading B-VAE model.
+Preparing dataset. Number of samples: 20080
+
+Encoding data and getting scores:   0%|          | 0/20080 [00:00<?, ?it/s]
+Encoding data and getting scores:   0%|          | 39/20080 [00:00<00:51, 386.73it/s]
+Encoding data and getting scores:   0%|          | 79/20080 [00:00<00:51, 389.45it/s]
+Encoding data and getting scores:   1%|          | 125/20080 [00:00<00:47, 421.19it/s]
+Encoding data and getting scores:   1%|          | 173/20080 [00:00<00:44, 442.46it/s]
+Encoding data and getting scores:   1%|          | 218/20080 [00:00<00:44, 442.69it/s]
+Encoding data and getting scores:   1%|▏         | 267/20080 [00:00<00:43, 457.98it/s]
+Encoding data and getting scores:   2%|▏         | 313/20080 [00:00<00:43, 450.12it/s]
+Encoding data and getting scores:   2%|▏         | 359/20080 [00:00<00:44, 445.82it/s]
+Encoding data and getting scores:   2%|▏         | 408/20080 [00:00<00:42, 459.01it/s]
+Encoding data and getting scores:   2%|▏         | 454/20080 [00:01<00:44, 444.05it/s]
+Encoding data and getting scores:   3%|▎         | 503/20080 [00:01<00:42, 455.29it/s]
+Encoding data and getting scores:   3%|▎         | 550/20080 [00:01<00:42, 457.88it/s]
+Encoding data and getting scores:   3%|▎         | 596/20080 [00:01<00:44, 441.09it/s]
+Encoding data and getting scores:   3%|▎         | 641/20080 [00:01<00:45, 430.03it/s]
+Encoding data and getting scores:   3%|▎         | 688/20080 [00:01<00:44, 438.91it/s]
+Encoding data and getting scores:   4%|▎         | 739/20080 [00:01<00:42, 459.00it/s]
+Encoding data and getting scores:   4%|▍         | 786/20080 [00:01<00:42, 453.25it/s]
+Encoding data and getting scores:   4%|▍         | 841/20080 [00:01<00:40, 479.26it/s]
+Encoding data and getting scores:   4%|▍         | 893/20080 [00:01<00:39, 489.01it/s]
+Encoding data and getting scores:   5%|▍         | 945/20080 [00:02<00:38, 496.71it/s]
+Encoding data and getting scores:   5%|▍         | 995/20080 [00:02<00:39, 485.11it/s]
+Encoding data and getting scores:   5%|▌         | 1044/20080 [00:02<00:40, 473.74it/s]
+Encoding data and getting scores:   5%|▌         | 1098/20080 [00:02<00:38, 491.63it/s]
+Encoding data and getting scores:   6%|▌         | 1148/20080 [00:02<00:38, 488.04it/s]
+Encoding data and getting scores:   6%|▌         | 1197/20080 [00:02<00:40, 464.44it/s]
+Encoding data and getting scores:   6%|▌         | 1245/20080 [00:02<00:40, 465.95it/s]
+Encoding data and getting scores:   6%|▋         | 1292/20080 [00:02<00:40, 463.59it/s]
+Encoding data and getting scores:   7%|▋         | 1339/20080 [00:02<00:40, 460.14it/s]
+Encoding data and getting scores:   7%|▋         | 1395/20080 [00:03<00:38, 487.58it/s]
+Encoding data and getting scores:   7%|▋         | 1444/20080 [00:03<00:38, 482.12it/s]
+Encoding data and getting scores:   7%|▋         | 1497/20080 [00:03<00:37, 493.58it/s]
+Encoding data and getting scores:   8%|▊         | 1549/20080 [00:03<00:37, 500.26it/s]
+Encoding data and getting scores:   8%|▊         | 1600/20080 [00:03<00:41, 442.83it/s]
+Encoding data and getting scores:   8%|▊         | 1648/20080 [00:03<00:40, 451.93it/s]
+Encoding data and getting scores:   8%|▊         | 1698/20080 [00:03<00:39, 464.12it/s]
+Encoding data and getting scores:   9%|▊         | 1746/20080 [00:03<00:39, 467.64it/s]
+Encoding data and getting scores:   9%|▉         | 1794/20080 [00:03<00:40, 456.33it/s]
+Encoding data and getting scores:   9%|▉         | 1841/20080 [00:04<00:41, 436.42it/s]
+Encoding data and getting scores:   9%|▉         | 1886/20080 [00:04<00:45, 403.27it/s]
+Encoding data and getting scores:  10%|▉         | 1930/20080 [00:04<00:43, 412.56it/s]
+Encoding data and getting scores:  10%|▉         | 1979/20080 [00:04<00:41, 431.84it/s]
+Encoding data and getting scores:  10%|█         | 2023/20080 [00:04<00:41, 431.32it/s]
+Encoding data and getting scores:  10%|█         | 2067/20080 [00:04<00:42, 427.10it/s]
+Encoding data and getting scores:  11%|█         | 2112/20080 [00:04<00:41, 433.34it/s]
+Encoding data and getting scores:  11%|█         | 2157/20080 [00:04<00:40, 437.96it/s]
+Encoding data and getting scores:  11%|█         | 2202/20080 [00:04<00:40, 440.09it/s]
+Encoding data and getting scores:  11%|█         | 2247/20080 [00:04<00:40, 438.32it/s]
+Encoding data and getting scores:  11%|█▏        | 2295/20080 [00:05<00:39, 450.24it/s]
+Encoding data and getting scores:  12%|█▏        | 2341/20080 [00:05<00:39, 451.02it/s]
+Encoding data and getting scores:  12%|█▏        | 2387/20080 [00:05<00:39, 452.21it/s]
+Encoding data and getting scores:  12%|█▏        | 2434/20080 [00:05<00:38, 456.15it/s]
+Encoding data and getting scores:  12%|█▏        | 2480/20080 [00:05<00:40, 435.23it/s]
+Encoding data and getting scores:  13%|█▎        | 2529/20080 [00:05<00:38, 450.69it/s]
+Encoding data and getting scores:  13%|█▎        | 2575/20080 [00:05<00:38, 452.92it/s]
+Encoding data and getting scores:  13%|█▎        | 2621/20080 [00:05<00:42, 413.51it/s]
+Encoding data and getting scores:  13%|█▎        | 2666/20080 [00:05<00:41, 420.57it/s]
+Encoding data and getting scores:  13%|█▎        | 2709/20080 [00:06<00:42, 412.12it/s]
+Encoding data and getting scores:  14%|█▎        | 2751/20080 [00:06<00:43, 395.24it/s]
+Encoding data and getting scores:  14%|█▍        | 2792/20080 [00:06<00:43, 398.74it/s]
+Encoding data and getting scores:  14%|█▍        | 2834/20080 [00:06<00:42, 404.61it/s]
+Encoding data and getting scores:  14%|█▍        | 2876/20080 [00:06<00:42, 407.41it/s]
+Encoding data and getting scores:  15%|█▍        | 2920/20080 [00:06<00:41, 414.41it/s]
+Encoding data and getting scores:  15%|█▍        | 2968/20080 [00:06<00:39, 431.79it/s]
+Encoding data and getting scores:  15%|█▌        | 3014/20080 [00:06<00:38, 438.75it/s]
+Encoding data and getting scores:  15%|█▌        | 3059/20080 [00:06<00:38, 440.68it/s]
+Encoding data and getting scores:  15%|█▌        | 3106/20080 [00:06<00:37, 447.48it/s]
+Encoding data and getting scores:  16%|█▌        | 3154/20080 [00:07<00:37, 456.49it/s]
+Encoding data and getting scores:  16%|█▌        | 3203/20080 [00:07<00:36, 465.78it/s]
+Encoding data and getting scores:  16%|█▌        | 3254/20080 [00:07<00:35, 476.06it/s]
+Encoding data and getting scores:  16%|█▋        | 3302/20080 [00:07<00:36, 460.68it/s]
+Encoding data and getting scores:  17%|█▋        | 3351/20080 [00:07<00:35, 468.73it/s]
+Encoding data and getting scores:  17%|█▋        | 3398/20080 [00:07<00:36, 453.83it/s]
+Encoding data and getting scores:  17%|█▋        | 3444/20080 [00:07<00:37, 442.75it/s]
+Encoding data and getting scores:  17%|█▋        | 3493/20080 [00:07<00:36, 454.30it/s]
+Encoding data and getting scores:  18%|█▊        | 3544/20080 [00:07<00:35, 468.80it/s]
+Encoding data and getting scores:  18%|█▊        | 3592/20080 [00:07<00:36, 457.56it/s]
+Encoding data and getting scores:  18%|█▊        | 3638/20080 [00:08<00:38, 431.73it/s]
+Encoding data and getting scores:  18%|█▊        | 3682/20080 [00:08<00:38, 430.65it/s]
+Encoding data and getting scores:  19%|█▊        | 3727/20080 [00:08<00:37, 435.95it/s]
+Encoding data and getting scores:  19%|█▉        | 3772/20080 [00:08<00:37, 439.99it/s]
+Encoding data and getting scores:  19%|█▉        | 3817/20080 [00:08<00:37, 429.15it/s]
+Encoding data and getting scores:  19%|█▉        | 3861/20080 [00:08<00:38, 417.05it/s]
+Encoding data and getting scores:  19%|█▉        | 3903/20080 [00:08<00:39, 405.45it/s]
+Encoding data and getting scores:  20%|█▉        | 3944/20080 [00:08<00:39, 404.59it/s]
+Encoding data and getting scores:  20%|█▉        | 3990/20080 [00:08<00:38, 420.13it/s]
+Encoding data and getting scores:  20%|██        | 4035/20080 [00:09<00:37, 428.18it/s]
+Encoding data and getting scores:  20%|██        | 4079/20080 [00:09<00:37, 430.50it/s]
+Encoding data and getting scores:  21%|██        | 4123/20080 [00:09<00:37, 430.54it/s]
+Encoding data and getting scores:  21%|██        | 4167/20080 [00:09<00:37, 427.75it/s]
+Encoding data and getting scores:  21%|██        | 4214/20080 [00:09<00:36, 440.06it/s]
+Encoding data and getting scores:  21%|██        | 4264/20080 [00:09<00:34, 455.78it/s]
+Encoding data and getting scores:  21%|██▏       | 4312/20080 [00:09<00:34, 459.09it/s]
+Encoding data and getting scores:  22%|██▏       | 4358/20080 [00:09<00:34, 453.84it/s]
+Encoding data and getting scores:  22%|██▏       | 4404/20080 [00:09<00:35, 439.06it/s]
+Encoding data and getting scores:  22%|██▏       | 4449/20080 [00:09<00:36, 430.72it/s]
+Encoding data and getting scores:  22%|██▏       | 4493/20080 [00:10<00:36, 432.36it/s]
+Encoding data and getting scores:  23%|██▎       | 4539/20080 [00:10<00:35, 439.51it/s]
+Encoding data and getting scores:  23%|██▎       | 4586/20080 [00:10<00:34, 447.07it/s]
+Encoding data and getting scores:  23%|██▎       | 4631/20080 [00:10<00:35, 437.24it/s]
+Encoding data and getting scores:  23%|██▎       | 4676/20080 [00:10<00:35, 438.82it/s]
+Encoding data and getting scores:  24%|██▎       | 4721/20080 [00:10<00:34, 439.12it/s]
+Encoding data and getting scores:  24%|██▎       | 4765/20080 [00:10<00:35, 434.63it/s]
+Encoding data and getting scores:  24%|██▍       | 4810/20080 [00:10<00:34, 437.58it/s]
+Encoding data and getting scores:  24%|██▍       | 4856/20080 [00:10<00:34, 441.54it/s]
+Encoding data and getting scores:  24%|██▍       | 4903/20080 [00:11<00:33, 448.22it/s]
+Encoding data and getting scores:  25%|██▍       | 4948/20080 [00:11<00:34, 443.69it/s]
+Encoding data and getting scores:  25%|██▍       | 4993/20080 [00:11<00:33, 444.09it/s]
+Encoding data and getting scores:  25%|██▌       | 5038/20080 [00:11<00:34, 441.84it/s]
+Encoding data and getting scores:  25%|██▌       | 5083/20080 [00:11<00:34, 429.14it/s]
+Encoding data and getting scores:  26%|██▌       | 5126/20080 [00:11<00:36, 405.44it/s]
+Encoding data and getting scores:  26%|██▌       | 5167/20080 [00:11<00:36, 405.69it/s]
+Encoding data and getting scores:  26%|██▌       | 5211/20080 [00:11<00:35, 415.32it/s]
+Encoding data and getting scores:  26%|██▌       | 5253/20080 [00:11<00:35, 414.08it/s]
+Encoding data and getting scores:  26%|██▋       | 5298/20080 [00:11<00:34, 423.16it/s]
+Encoding data and getting scores:  27%|██▋       | 5344/20080 [00:12<00:34, 433.21it/s]
+Encoding data and getting scores:  27%|██▋       | 5390/20080 [00:12<00:33, 440.27it/s]
+Encoding data and getting scores:  27%|██▋       | 5435/20080 [00:12<00:33, 433.06it/s]
+Encoding data and getting scores:  27%|██▋       | 5479/20080 [00:12<00:35, 414.07it/s]
+Encoding data and getting scores:  27%|██▋       | 5521/20080 [00:12<00:38, 379.46it/s]
+Encoding data and getting scores:  28%|██▊       | 5560/20080 [00:12<00:43, 331.64it/s]
+Encoding data and getting scores:  28%|██▊       | 5595/20080 [00:12<00:44, 326.51it/s]
+Encoding data and getting scores:  28%|██▊       | 5639/20080 [00:12<00:40, 355.49it/s]
+Encoding data and getting scores:  28%|██▊       | 5683/20080 [00:12<00:38, 377.29it/s]
+Encoding data and getting scores:  29%|██▊       | 5723/20080 [00:13<00:37, 382.85it/s]
+Encoding data and getting scores:  29%|██▊       | 5765/20080 [00:13<00:36, 392.59it/s]
+Encoding data and getting scores:  29%|██▉       | 5813/20080 [00:13<00:34, 415.62it/s]
+Encoding data and getting scores:  29%|██▉       | 5859/20080 [00:13<00:33, 427.45it/s]
+Encoding data and getting scores:  29%|██▉       | 5905/20080 [00:13<00:32, 436.19it/s]
+Encoding data and getting scores:  30%|██▉       | 5949/20080 [00:13<00:33, 419.61it/s]
+Encoding data and getting scores:  30%|██▉       | 5993/20080 [00:13<00:33, 422.92it/s]
+Encoding data and getting scores:  30%|███       | 6036/20080 [00:13<00:35, 391.32it/s]
+Encoding data and getting scores:  30%|███       | 6077/20080 [00:13<00:35, 393.34it/s]
+Encoding data and getting scores:  30%|███       | 6117/20080 [00:14<00:35, 389.79it/s]
+Encoding data and getting scores:  31%|███       | 6157/20080 [00:14<00:39, 353.97it/s]
+Encoding data and getting scores:  31%|███       | 6195/20080 [00:14<00:38, 358.36it/s]
+Encoding data and getting scores:  31%|███       | 6239/20080 [00:14<00:36, 380.65it/s]
+Encoding data and getting scores:  31%|███▏      | 6278/20080 [00:14<00:36, 382.84it/s]
+Encoding data and getting scores:  31%|███▏      | 6319/20080 [00:14<00:35, 390.28it/s]
+Encoding data and getting scores:  32%|███▏      | 6359/20080 [00:14<00:35, 388.78it/s]
+Encoding data and getting scores:  32%|███▏      | 6399/20080 [00:14<00:35, 381.74it/s]
+Encoding data and getting scores:  32%|███▏      | 6440/20080 [00:14<00:35, 388.79it/s]
+Encoding data and getting scores:  32%|███▏      | 6482/20080 [00:15<00:34, 397.48it/s]
+Encoding data and getting scores:  32%|███▏      | 6523/20080 [00:15<00:33, 399.59it/s]
+Encoding data and getting scores:  33%|███▎      | 6567/20080 [00:15<00:32, 410.93it/s]
+Encoding data and getting scores:  33%|███▎      | 6609/20080 [00:15<00:37, 357.42it/s]
+Encoding data and getting scores:  33%|███▎      | 6650/20080 [00:15<00:36, 371.38it/s]
+Encoding data and getting scores:  33%|███▎      | 6693/20080 [00:15<00:34, 385.95it/s]
+Encoding data and getting scores:  34%|███▎      | 6737/20080 [00:15<00:33, 399.84it/s]
+Encoding data and getting scores:  34%|███▍      | 6779/20080 [00:15<00:33, 402.87it/s]
+Encoding data and getting scores:  34%|███▍      | 6824/20080 [00:15<00:31, 415.97it/s]
+Encoding data and getting scores:  34%|███▍      | 6876/20080 [00:15<00:29, 446.33it/s]
+Encoding data and getting scores:  34%|███▍      | 6921/20080 [00:16<00:33, 396.97it/s]
+Encoding data and getting scores:  35%|███▍      | 6962/20080 [00:16<00:36, 360.96it/s]
+Encoding data and getting scores:  35%|███▍      | 7002/20080 [00:16<00:35, 370.92it/s]
+Encoding data and getting scores:  35%|███▌      | 7045/20080 [00:16<00:33, 386.01it/s]
+Encoding data and getting scores:  35%|███▌      | 7086/20080 [00:16<00:33, 391.82it/s]
+Encoding data and getting scores:  35%|███▌      | 7126/20080 [00:16<00:33, 386.07it/s]
+Encoding data and getting scores:  36%|███▌      | 7169/20080 [00:16<00:32, 398.30it/s]
+Encoding data and getting scores:  36%|███▌      | 7214/20080 [00:16<00:31, 413.00it/s]
+Encoding data and getting scores:  36%|███▌      | 7260/20080 [00:16<00:30, 425.22it/s]
+Encoding data and getting scores:  36%|███▋      | 7303/20080 [00:17<00:30, 416.59it/s]
+Encoding data and getting scores:  37%|███▋      | 7345/20080 [00:17<00:31, 407.07it/s]
+Encoding data and getting scores:  37%|███▋      | 7394/20080 [00:17<00:29, 429.82it/s]
+Encoding data and getting scores:  37%|███▋      | 7442/20080 [00:17<00:28, 444.04it/s]
+Encoding data and getting scores:  37%|███▋      | 7487/20080 [00:17<00:29, 432.65it/s]
+Encoding data and getting scores:  38%|███▊      | 7531/20080 [00:17<00:29, 419.49it/s]
+Encoding data and getting scores:  38%|███▊      | 7578/20080 [00:17<00:28, 431.91it/s]
+Encoding data and getting scores:  38%|███▊      | 7624/20080 [00:17<00:28, 437.96it/s]
+Encoding data and getting scores:  38%|███▊      | 7668/20080 [00:17<00:29, 426.63it/s]
+Encoding data and getting scores:  38%|███▊      | 7711/20080 [00:18<00:29, 419.85it/s]
+Encoding data and getting scores:  39%|███▊      | 7759/20080 [00:18<00:28, 436.85it/s]
+Encoding data and getting scores:  39%|███▉      | 7803/20080 [00:18<00:28, 426.00it/s]
+Encoding data and getting scores:  39%|███▉      | 7848/20080 [00:18<00:28, 431.83it/s]
+Encoding data and getting scores:  39%|███▉      | 7892/20080 [00:18<00:29, 419.14it/s]
+Encoding data and getting scores:  40%|███▉      | 7943/20080 [00:18<00:27, 443.44it/s]
+Encoding data and getting scores:  40%|███▉      | 7988/20080 [00:18<00:28, 421.32it/s]
+Encoding data and getting scores:  40%|████      | 8036/20080 [00:18<00:27, 435.69it/s]
+Encoding data and getting scores:  40%|████      | 8080/20080 [00:18<00:27, 430.31it/s]
+Encoding data and getting scores:  40%|████      | 8125/20080 [00:18<00:27, 433.20it/s]
+Encoding data and getting scores:  41%|████      | 8170/20080 [00:19<00:27, 437.59it/s]
+Encoding data and getting scores:  41%|████      | 8215/20080 [00:19<00:26, 439.87it/s]
+Encoding data and getting scores:  41%|████      | 8260/20080 [00:19<00:27, 436.38it/s]
+Encoding data and getting scores:  41%|████▏     | 8304/20080 [00:19<00:29, 402.80it/s]
+Encoding data and getting scores:  42%|████▏     | 8345/20080 [00:19<00:29, 399.96it/s]
+Encoding data and getting scores:  42%|████▏     | 8391/20080 [00:19<00:28, 415.05it/s]
+Encoding data and getting scores:  42%|████▏     | 8433/20080 [00:19<00:28, 411.92it/s]
+Encoding data and getting scores:  42%|████▏     | 8475/20080 [00:19<00:28, 407.07it/s]
+Encoding data and getting scores:  42%|████▏     | 8516/20080 [00:19<00:28, 403.76it/s]
+Encoding data and getting scores:  43%|████▎     | 8562/20080 [00:20<00:27, 419.05it/s]
+Encoding data and getting scores:  43%|████▎     | 8605/20080 [00:20<00:27, 421.15it/s]
+Encoding data and getting scores:  43%|████▎     | 8648/20080 [00:20<00:28, 402.11it/s]
+Encoding data and getting scores:  43%|████▎     | 8689/20080 [00:20<00:28, 398.90it/s]
+Encoding data and getting scores:  43%|████▎     | 8730/20080 [00:20<00:28, 391.71it/s]
+Encoding data and getting scores:  44%|████▎     | 8778/20080 [00:20<00:27, 416.75it/s]
+Encoding data and getting scores:  44%|████▍     | 8821/20080 [00:20<00:26, 420.32it/s]
+Encoding data and getting scores:  44%|████▍     | 8864/20080 [00:20<00:27, 411.25it/s]
+Encoding data and getting scores:  44%|████▍     | 8910/20080 [00:20<00:26, 422.40it/s]
+Encoding data and getting scores:  45%|████▍     | 8958/20080 [00:20<00:25, 438.02it/s]
+Encoding data and getting scores:  45%|████▍     | 9002/20080 [00:21<00:25, 429.97it/s]
+Encoding data and getting scores:  45%|████▌     | 9052/20080 [00:21<00:24, 446.91it/s]
+Encoding data and getting scores:  45%|████▌     | 9097/20080 [00:21<00:25, 439.17it/s]
+Encoding data and getting scores:  46%|████▌     | 9142/20080 [00:21<00:26, 413.78it/s]
+Encoding data and getting scores:  46%|████▌     | 9184/20080 [00:21<00:27, 389.44it/s]
+Encoding data and getting scores:  46%|████▌     | 9224/20080 [00:21<00:28, 380.40it/s]
+Encoding data and getting scores:  46%|████▌     | 9270/20080 [00:21<00:26, 401.77it/s]
+Encoding data and getting scores:  46%|████▋     | 9311/20080 [00:21<00:27, 398.68it/s]
+Encoding data and getting scores:  47%|████▋     | 9352/20080 [00:21<00:27, 395.38it/s]
+Encoding data and getting scores:  47%|████▋     | 9396/20080 [00:22<00:26, 406.15it/s]
+Encoding data and getting scores:  47%|████▋     | 9445/20080 [00:22<00:24, 429.68it/s]
+Encoding data and getting scores:  47%|████▋     | 9489/20080 [00:22<00:24, 424.82it/s]
+Encoding data and getting scores:  47%|████▋     | 9532/20080 [00:22<00:25, 418.74it/s]
+Encoding data and getting scores:  48%|████▊     | 9576/20080 [00:22<00:24, 423.82it/s]
+Encoding data and getting scores:  48%|████▊     | 9619/20080 [00:22<00:24, 420.97it/s]
+Encoding data and getting scores:  48%|████▊     | 9669/20080 [00:22<00:23, 441.37it/s]
+Encoding data and getting scores:  48%|████▊     | 9715/20080 [00:22<00:23, 445.21it/s]
+Encoding data and getting scores:  49%|████▊     | 9760/20080 [00:22<00:23, 441.75it/s]
+Encoding data and getting scores:  49%|████▉     | 9805/20080 [00:23<00:24, 427.62it/s]
+Encoding data and getting scores:  49%|████▉     | 9848/20080 [00:23<00:24, 415.96it/s]
+Encoding data and getting scores:  49%|████▉     | 9890/20080 [00:23<00:25, 394.60it/s]
+Encoding data and getting scores:  49%|████▉     | 9938/20080 [00:23<00:24, 417.13it/s]
+Encoding data and getting scores:  50%|████▉     | 9981/20080 [00:23<00:24, 410.95it/s]
+Encoding data and getting scores:  50%|████▉     | 10029/20080 [00:23<00:23, 430.15it/s]
+Encoding data and getting scores:  50%|█████     | 10074/20080 [00:23<00:23, 434.16it/s]
+Encoding data and getting scores:  50%|█████     | 10121/20080 [00:23<00:22, 444.22it/s]
+Encoding data and getting scores:  51%|█████     | 10170/20080 [00:23<00:21, 455.43it/s]
+Encoding data and getting scores:  51%|█████     | 10216/20080 [00:23<00:22, 446.82it/s]
+Encoding data and getting scores:  51%|█████     | 10261/20080 [00:24<00:22, 437.14it/s]
+Encoding data and getting scores:  51%|█████▏    | 10305/20080 [00:24<00:23, 407.50it/s]
+Encoding data and getting scores:  52%|█████▏    | 10347/20080 [00:24<00:24, 393.80it/s]
+Encoding data and getting scores:  52%|█████▏    | 10387/20080 [00:24<00:25, 379.50it/s]
+Encoding data and getting scores:  52%|█████▏    | 10428/20080 [00:24<00:24, 386.57it/s]
+Encoding data and getting scores:  52%|█████▏    | 10476/20080 [00:24<00:23, 410.07it/s]
+Encoding data and getting scores:  52%|█████▏    | 10518/20080 [00:24<00:23, 407.03it/s]
+Encoding data and getting scores:  53%|█████▎    | 10559/20080 [00:24<00:23, 407.24it/s]
+Encoding data and getting scores:  53%|█████▎    | 10600/20080 [00:24<00:23, 403.18it/s]
+Encoding data and getting scores:  53%|█████▎    | 10642/20080 [00:25<00:23, 406.66it/s]
+Encoding data and getting scores:  53%|█████▎    | 10685/20080 [00:25<00:22, 412.17it/s]
+Encoding data and getting scores:  53%|█████▎    | 10727/20080 [00:25<00:23, 399.95it/s]
+Encoding data and getting scores:  54%|█████▎    | 10768/20080 [00:25<00:25, 358.20it/s]
+Encoding data and getting scores:  54%|█████▍    | 10815/20080 [00:25<00:23, 387.72it/s]
+Encoding data and getting scores:  54%|█████▍    | 10864/20080 [00:25<00:22, 414.18it/s]
+Encoding data and getting scores:  54%|█████▍    | 10912/20080 [00:25<00:21, 432.35it/s]
+Encoding data and getting scores:  55%|█████▍    | 10960/20080 [00:25<00:20, 445.84it/s]
+Encoding data and getting scores:  55%|█████▍    | 11010/20080 [00:25<00:19, 460.30it/s]
+Encoding data and getting scores:  55%|█████▌    | 11057/20080 [00:26<00:20, 437.47it/s]
+Encoding data and getting scores:  55%|█████▌    | 11104/20080 [00:26<00:20, 444.48it/s]
+Encoding data and getting scores:  56%|█████▌    | 11149/20080 [00:26<00:23, 377.52it/s]
+Encoding data and getting scores:  56%|█████▌    | 11190/20080 [00:26<00:23, 385.64it/s]
+Encoding data and getting scores:  56%|█████▌    | 11233/20080 [00:26<00:22, 394.67it/s]
+Encoding data and getting scores:  56%|█████▌    | 11277/20080 [00:26<00:21, 406.09it/s]
+Encoding data and getting scores:  56%|█████▋    | 11319/20080 [00:26<00:21, 408.77it/s]
+Encoding data and getting scores:  57%|█████▋    | 11361/20080 [00:26<00:21, 400.92it/s]
+Encoding data and getting scores:  57%|█████▋    | 11408/20080 [00:26<00:20, 420.50it/s]
+Encoding data and getting scores:  57%|█████▋    | 11451/20080 [00:27<00:22, 383.66it/s]
+Encoding data and getting scores:  57%|█████▋    | 11491/20080 [00:27<00:23, 367.72it/s]
+Encoding data and getting scores:  57%|█████▋    | 11529/20080 [00:27<00:24, 353.05it/s]
+Encoding data and getting scores:  58%|█████▊    | 11572/20080 [00:27<00:22, 372.10it/s]
+Encoding data and getting scores:  58%|█████▊    | 11610/20080 [00:27<00:23, 361.05it/s]
+Encoding data and getting scores:  58%|█████▊    | 11647/20080 [00:27<00:23, 352.35it/s]
+Encoding data and getting scores:  58%|█████▊    | 11688/20080 [00:27<00:22, 367.06it/s]
+Encoding data and getting scores:  58%|█████▊    | 11737/20080 [00:27<00:20, 400.35it/s]
+Encoding data and getting scores:  59%|█████▊    | 11779/20080 [00:27<00:20, 405.56it/s]
+Encoding data and getting scores:  59%|█████▉    | 11821/20080 [00:28<00:20, 408.70it/s]
+Encoding data and getting scores:  59%|█████▉    | 11863/20080 [00:28<00:22, 371.86it/s]
+Encoding data and getting scores:  59%|█████▉    | 11904/20080 [00:28<00:21, 381.57it/s]
+Encoding data and getting scores:  59%|█████▉    | 11943/20080 [00:28<00:21, 379.69it/s]
+Encoding data and getting scores:  60%|█████▉    | 11987/20080 [00:28<00:20, 395.05it/s]
+Encoding data and getting scores:  60%|█████▉    | 12033/20080 [00:28<00:19, 413.45it/s]
+Encoding data and getting scores:  60%|██████    | 12075/20080 [00:28<00:19, 408.28it/s]
+Encoding data and getting scores:  60%|██████    | 12118/20080 [00:28<00:19, 413.26it/s]
+Encoding data and getting scores:  61%|██████    | 12161/20080 [00:28<00:19, 415.58it/s]
+Encoding data and getting scores:  61%|██████    | 12203/20080 [00:28<00:20, 387.51it/s]
+Encoding data and getting scores:  61%|██████    | 12243/20080 [00:29<00:20, 382.31it/s]
+Encoding data and getting scores:  61%|██████    | 12289/20080 [00:29<00:19, 404.02it/s]
+Encoding data and getting scores:  61%|██████▏   | 12332/20080 [00:29<00:18, 408.46it/s]
+Encoding data and getting scores:  62%|██████▏   | 12376/20080 [00:29<00:18, 415.47it/s]
+Encoding data and getting scores:  62%|██████▏   | 12422/20080 [00:29<00:17, 428.16it/s]
+Encoding data and getting scores:  62%|██████▏   | 12473/20080 [00:29<00:16, 447.61it/s]
+Encoding data and getting scores:  62%|██████▏   | 12518/20080 [00:29<00:17, 439.31it/s]
+Encoding data and getting scores:  63%|██████▎   | 12563/20080 [00:29<00:17, 440.72it/s]
+Encoding data and getting scores:  63%|██████▎   | 12610/20080 [00:29<00:16, 449.08it/s]
+Encoding data and getting scores:  63%|██████▎   | 12657/20080 [00:30<00:16, 452.05it/s]
+Encoding data and getting scores:  63%|██████▎   | 12704/20080 [00:30<00:16, 456.99it/s]
+Encoding data and getting scores:  63%|██████▎   | 12750/20080 [00:30<00:17, 421.39it/s]
+Encoding data and getting scores:  64%|██████▎   | 12798/20080 [00:30<00:16, 437.78it/s]
+Encoding data and getting scores:  64%|██████▍   | 12843/20080 [00:30<00:16, 426.05it/s]
+Encoding data and getting scores:  64%|██████▍   | 12887/20080 [00:30<00:16, 429.17it/s]
+Encoding data and getting scores:  64%|██████▍   | 12932/20080 [00:30<00:16, 434.04it/s]
+Encoding data and getting scores:  65%|██████▍   | 12986/20080 [00:30<00:15, 463.59it/s]
+Encoding data and getting scores:  65%|██████▍   | 13033/20080 [00:30<00:15, 464.75it/s]
+Encoding data and getting scores:  65%|██████▌   | 13082/20080 [00:30<00:14, 469.80it/s]
+Encoding data and getting scores:  65%|██████▌   | 13130/20080 [00:31<00:14, 465.66it/s]
+Encoding data and getting scores:  66%|██████▌   | 13177/20080 [00:31<00:14, 460.81it/s]
+Encoding data and getting scores:  66%|██████▌   | 13224/20080 [00:31<00:14, 458.85it/s]
+Encoding data and getting scores:  66%|██████▌   | 13276/20080 [00:31<00:14, 475.33it/s]
+Encoding data and getting scores:  66%|██████▋   | 13324/20080 [00:31<00:14, 470.49it/s]
+Encoding data and getting scores:  67%|██████▋   | 13372/20080 [00:31<00:15, 444.38it/s]
+Encoding data and getting scores:  67%|██████▋   | 13417/20080 [00:31<00:16, 394.50it/s]
+Encoding data and getting scores:  67%|██████▋   | 13460/20080 [00:31<00:16, 401.36it/s]
+Encoding data and getting scores:  67%|██████▋   | 13501/20080 [00:31<00:16, 402.36it/s]
+Encoding data and getting scores:  67%|██████▋   | 13546/20080 [00:32<00:15, 415.21it/s]
+Encoding data and getting scores:  68%|██████▊   | 13589/20080 [00:32<00:15, 418.17it/s]
+Encoding data and getting scores:  68%|██████▊   | 13638/20080 [00:32<00:14, 438.38it/s]
+Encoding data and getting scores:  68%|██████▊   | 13685/20080 [00:32<00:14, 446.87it/s]
+Encoding data and getting scores:  68%|██████▊   | 13730/20080 [00:32<00:14, 434.09it/s]
+Encoding data and getting scores:  69%|██████▊   | 13774/20080 [00:32<00:14, 429.17it/s]
+Encoding data and getting scores:  69%|██████▉   | 13818/20080 [00:32<00:14, 421.28it/s]
+Encoding data and getting scores:  69%|██████▉   | 13861/20080 [00:32<00:15, 411.51it/s]
+Encoding data and getting scores:  69%|██████▉   | 13903/20080 [00:32<00:15, 394.91it/s]
+Encoding data and getting scores:  69%|██████▉   | 13943/20080 [00:33<00:15, 391.32it/s]
+Encoding data and getting scores:  70%|██████▉   | 13983/20080 [00:33<00:16, 379.30it/s]
+Encoding data and getting scores:  70%|██████▉   | 14022/20080 [00:33<00:16, 365.32it/s]
+Encoding data and getting scores:  70%|███████   | 14059/20080 [00:33<00:16, 366.02it/s]
+Encoding data and getting scores:  70%|███████   | 14096/20080 [00:33<00:17, 339.75it/s]
+Encoding data and getting scores:  70%|███████   | 14133/20080 [00:33<00:17, 346.86it/s]
+Encoding data and getting scores:  71%|███████   | 14173/20080 [00:33<00:16, 359.94it/s]
+Encoding data and getting scores:  71%|███████   | 14211/20080 [00:33<00:16, 364.12it/s]
+Encoding data and getting scores:  71%|███████   | 14256/20080 [00:33<00:15, 387.99it/s]
+Encoding data and getting scores:  71%|███████   | 14306/20080 [00:33<00:13, 420.36it/s]
+Encoding data and getting scores:  71%|███████▏  | 14350/20080 [00:34<00:13, 423.73it/s]
+Encoding data and getting scores:  72%|███████▏  | 14394/20080 [00:34<00:13, 427.98it/s]
+Encoding data and getting scores:  72%|███████▏  | 14437/20080 [00:34<00:13, 427.07it/s]
+Encoding data and getting scores:  72%|███████▏  | 14484/20080 [00:34<00:12, 438.04it/s]
+Encoding data and getting scores:  72%|███████▏  | 14535/20080 [00:34<00:12, 458.62it/s]
+Encoding data and getting scores:  73%|███████▎  | 14581/20080 [00:34<00:13, 421.45it/s]
+Encoding data and getting scores:  73%|███████▎  | 14624/20080 [00:34<00:12, 421.83it/s]
+Encoding data and getting scores:  73%|███████▎  | 14667/20080 [00:34<00:12, 424.12it/s]
+Encoding data and getting scores:  73%|███████▎  | 14712/20080 [00:34<00:12, 431.17it/s]
+Encoding data and getting scores:  73%|███████▎  | 14756/20080 [00:35<00:12, 422.81it/s]
+Encoding data and getting scores:  74%|███████▎  | 14799/20080 [00:35<00:12, 416.23it/s]
+Encoding data and getting scores:  74%|███████▍  | 14841/20080 [00:35<00:12, 417.14it/s]
+Encoding data and getting scores:  74%|███████▍  | 14890/20080 [00:35<00:11, 436.44it/s]
+Encoding data and getting scores:  74%|███████▍  | 14934/20080 [00:35<00:11, 433.11it/s]
+Encoding data and getting scores:  75%|███████▍  | 14978/20080 [00:35<00:12, 404.00it/s]
+Encoding data and getting scores:  75%|███████▍  | 15019/20080 [00:35<00:12, 402.15it/s]
+Encoding data and getting scores:  75%|███████▌  | 15060/20080 [00:35<00:12, 395.06it/s]
+Encoding data and getting scores:  75%|███████▌  | 15105/20080 [00:35<00:12, 407.99it/s]
+Encoding data and getting scores:  75%|███████▌  | 15146/20080 [00:35<00:12, 402.78it/s]
+Encoding data and getting scores:  76%|███████▌  | 15187/20080 [00:36<00:12, 399.35it/s]
+Encoding data and getting scores:  76%|███████▌  | 15228/20080 [00:36<00:12, 398.71it/s]
+Encoding data and getting scores:  76%|███████▌  | 15269/20080 [00:36<00:11, 401.82it/s]
+Encoding data and getting scores:  76%|███████▋  | 15313/20080 [00:36<00:11, 408.83it/s]
+Encoding data and getting scores:  76%|███████▋  | 15358/20080 [00:36<00:11, 418.38it/s]
+Encoding data and getting scores:  77%|███████▋  | 15406/20080 [00:36<00:10, 435.75it/s]
+Encoding data and getting scores:  77%|███████▋  | 15451/20080 [00:36<00:10, 438.70it/s]
+Encoding data and getting scores:  77%|███████▋  | 15500/20080 [00:36<00:10, 451.84it/s]
+Encoding data and getting scores:  77%|███████▋  | 15546/20080 [00:36<00:10, 435.55it/s]
+Encoding data and getting scores:  78%|███████▊  | 15590/20080 [00:37<00:11, 386.73it/s]
+Encoding data and getting scores:  78%|███████▊  | 15633/20080 [00:37<00:11, 396.30it/s]
+Encoding data and getting scores:  78%|███████▊  | 15674/20080 [00:37<00:11, 380.13it/s]
+Encoding data and getting scores:  78%|███████▊  | 15713/20080 [00:37<00:12, 359.98it/s]
+Encoding data and getting scores:  78%|███████▊  | 15751/20080 [00:37<00:11, 365.05it/s]
+Encoding data and getting scores:  79%|███████▊  | 15788/20080 [00:37<00:11, 363.71it/s]
+Encoding data and getting scores:  79%|███████▉  | 15825/20080 [00:37<00:11, 362.12it/s]
+Encoding data and getting scores:  79%|███████▉  | 15866/20080 [00:37<00:11, 374.87it/s]
+Encoding data and getting scores:  79%|███████▉  | 15912/20080 [00:37<00:10, 399.31it/s]
+Encoding data and getting scores:  79%|███████▉  | 15961/20080 [00:38<00:09, 425.23it/s]
+Encoding data and getting scores:  80%|███████▉  | 16004/20080 [00:38<00:10, 406.77it/s]
+Encoding data and getting scores:  80%|███████▉  | 16045/20080 [00:38<00:10, 381.23it/s]
+Encoding data and getting scores:  80%|████████  | 16089/20080 [00:38<00:10, 395.37it/s]
+Encoding data and getting scores:  80%|████████  | 16129/20080 [00:38<00:10, 393.30it/s]
+Encoding data and getting scores:  81%|████████  | 16169/20080 [00:38<00:09, 391.32it/s]
+Encoding data and getting scores:  81%|████████  | 16212/20080 [00:38<00:09, 400.21it/s]
+Encoding data and getting scores:  81%|████████  | 16255/20080 [00:38<00:09, 407.80it/s]
+Encoding data and getting scores:  81%|████████  | 16296/20080 [00:38<00:09, 405.53it/s]
+Encoding data and getting scores:  81%|████████▏ | 16341/20080 [00:38<00:08, 417.94it/s]
+Encoding data and getting scores:  82%|████████▏ | 16383/20080 [00:39<00:08, 414.22it/s]
+Encoding data and getting scores:  82%|████████▏ | 16425/20080 [00:39<00:08, 414.40it/s]
+Encoding data and getting scores:  82%|████████▏ | 16469/20080 [00:39<00:08, 419.78it/s]
+Encoding data and getting scores:  82%|████████▏ | 16512/20080 [00:39<00:08, 409.78it/s]
+Encoding data and getting scores:  82%|████████▏ | 16558/20080 [00:39<00:08, 422.59it/s]
+Encoding data and getting scores:  83%|████████▎ | 16603/20080 [00:39<00:08, 429.70it/s]
+Encoding data and getting scores:  83%|████████▎ | 16647/20080 [00:39<00:08, 428.83it/s]
+Encoding data and getting scores:  83%|████████▎ | 16690/20080 [00:39<00:08, 416.56it/s]
+Encoding data and getting scores:  83%|████████▎ | 16732/20080 [00:39<00:08, 407.20it/s]
+Encoding data and getting scores:  84%|████████▎ | 16773/20080 [00:40<00:08, 406.77it/s]
+Encoding data and getting scores:  84%|████████▎ | 16815/20080 [00:40<00:07, 408.67it/s]
+Encoding data and getting scores:  84%|████████▍ | 16858/20080 [00:40<00:07, 411.72it/s]
+Encoding data and getting scores:  84%|████████▍ | 16900/20080 [00:40<00:07, 410.28it/s]
+Encoding data and getting scores:  84%|████████▍ | 16942/20080 [00:40<00:07, 397.36it/s]
+Encoding data and getting scores:  85%|████████▍ | 16982/20080 [00:40<00:07, 397.87it/s]
+Encoding data and getting scores:  85%|████████▍ | 17023/20080 [00:40<00:07, 398.77it/s]
+Encoding data and getting scores:  85%|████████▌ | 17070/20080 [00:40<00:07, 418.94it/s]
+Encoding data and getting scores:  85%|████████▌ | 17115/20080 [00:40<00:06, 427.92it/s]
+Encoding data and getting scores:  85%|████████▌ | 17160/20080 [00:40<00:06, 433.35it/s]
+Encoding data and getting scores:  86%|████████▌ | 17207/20080 [00:41<00:06, 442.58it/s]
+Encoding data and getting scores:  86%|████████▌ | 17252/20080 [00:41<00:06, 427.63it/s]
+Encoding data and getting scores:  86%|████████▌ | 17295/20080 [00:41<00:06, 414.92it/s]
+Encoding data and getting scores:  86%|████████▋ | 17337/20080 [00:41<00:06, 403.52it/s]
+Encoding data and getting scores:  87%|████████▋ | 17379/20080 [00:41<00:06, 406.41it/s]
+Encoding data and getting scores:  87%|████████▋ | 17420/20080 [00:41<00:06, 397.31it/s]
+Encoding data and getting scores:  87%|████████▋ | 17460/20080 [00:41<00:06, 384.36it/s]
+Encoding data and getting scores:  87%|████████▋ | 17499/20080 [00:41<00:06, 382.36it/s]
+Encoding data and getting scores:  87%|████████▋ | 17546/20080 [00:41<00:06, 406.79it/s]
+Encoding data and getting scores:  88%|████████▊ | 17587/20080 [00:41<00:06, 402.78it/s]
+Encoding data and getting scores:  88%|████████▊ | 17628/20080 [00:42<00:06, 402.73it/s]
+Encoding data and getting scores:  88%|████████▊ | 17671/20080 [00:42<00:05, 409.91it/s]
+Encoding data and getting scores:  88%|████████▊ | 17714/20080 [00:42<00:05, 415.18it/s]
+Encoding data and getting scores:  88%|████████▊ | 17758/20080 [00:42<00:05, 420.91it/s]
+Encoding data and getting scores:  89%|████████▊ | 17806/20080 [00:42<00:05, 435.82it/s]
+Encoding data and getting scores:  89%|████████▉ | 17859/20080 [00:42<00:04, 462.33it/s]
+Encoding data and getting scores:  89%|████████▉ | 17911/20080 [00:42<00:04, 479.35it/s]
+Encoding data and getting scores:  89%|████████▉ | 17959/20080 [00:42<00:04, 469.25it/s]
+Encoding data and getting scores:  90%|████████▉ | 18006/20080 [00:42<00:04, 447.37it/s]
+Encoding data and getting scores:  90%|████████▉ | 18051/20080 [00:43<00:04, 423.15it/s]
+Encoding data and getting scores:  90%|█████████ | 18094/20080 [00:43<00:04, 401.99it/s]
+Encoding data and getting scores:  90%|█████████ | 18136/20080 [00:43<00:04, 404.18it/s]
+Encoding data and getting scores:  91%|█████████ | 18177/20080 [00:43<00:04, 388.21it/s]
+Encoding data and getting scores:  91%|█████████ | 18217/20080 [00:43<00:04, 384.27it/s]
+Encoding data and getting scores:  91%|█████████ | 18262/20080 [00:43<00:04, 400.58it/s]
+Encoding data and getting scores:  91%|█████████ | 18306/20080 [00:43<00:04, 409.19it/s]
+Encoding data and getting scores:  91%|█████████▏| 18351/20080 [00:43<00:04, 418.96it/s]
+Encoding data and getting scores:  92%|█████████▏| 18394/20080 [00:43<00:04, 418.97it/s]
+Encoding data and getting scores:  92%|█████████▏| 18438/20080 [00:44<00:03, 422.33it/s]
+Encoding data and getting scores:  92%|█████████▏| 18481/20080 [00:44<00:03, 423.09it/s]
+Encoding data and getting scores:  92%|█████████▏| 18524/20080 [00:44<00:03, 425.10it/s]
+Encoding data and getting scores:  92%|█████████▏| 18567/20080 [00:44<00:03, 413.29it/s]
+Encoding data and getting scores:  93%|█████████▎| 18609/20080 [00:44<00:03, 410.72it/s]
+Encoding data and getting scores:  93%|█████████▎| 18652/20080 [00:44<00:03, 412.64it/s]
+Encoding data and getting scores:  93%|█████████▎| 18694/20080 [00:44<00:03, 380.73it/s]
+Encoding data and getting scores:  93%|█████████▎| 18738/20080 [00:44<00:03, 394.80it/s]
+Encoding data and getting scores:  94%|█████████▎| 18778/20080 [00:44<00:03, 373.78it/s]
+Encoding data and getting scores:  94%|█████████▎| 18816/20080 [00:44<00:03, 358.12it/s]
+Encoding data and getting scores:  94%|█████████▍| 18853/20080 [00:45<00:03, 330.34it/s]
+Encoding data and getting scores:  94%|█████████▍| 18887/20080 [00:45<00:03, 326.74it/s]
+Encoding data and getting scores:  94%|█████████▍| 18925/20080 [00:45<00:03, 340.19it/s]
+Encoding data and getting scores:  94%|█████████▍| 18966/20080 [00:45<00:03, 359.11it/s]
+Encoding data and getting scores:  95%|█████████▍| 19012/20080 [00:45<00:02, 387.56it/s]
+Encoding data and getting scores:  95%|█████████▍| 19055/20080 [00:45<00:02, 397.31it/s]
+Encoding data and getting scores:  95%|█████████▌| 19099/20080 [00:45<00:02, 409.43it/s]
+Encoding data and getting scores:  95%|█████████▌| 19142/20080 [00:45<00:02, 414.84it/s]
+Encoding data and getting scores:  96%|█████████▌| 19184/20080 [00:45<00:02, 415.48it/s]
+Encoding data and getting scores:  96%|█████████▌| 19226/20080 [00:46<00:02, 411.06it/s]
+Encoding data and getting scores:  96%|█████████▌| 19268/20080 [00:46<00:01, 411.82it/s]
+Encoding data and getting scores:  96%|█████████▌| 19310/20080 [00:46<00:01, 411.56it/s]
+Encoding data and getting scores:  96%|█████████▋| 19352/20080 [00:46<00:01, 384.30it/s]
+Encoding data and getting scores:  97%|█████████▋| 19391/20080 [00:46<00:01, 381.24it/s]
+Encoding data and getting scores:  97%|█████████▋| 19435/20080 [00:46<00:01, 396.58it/s]
+Encoding data and getting scores:  97%|█████████▋| 19482/20080 [00:46<00:01, 416.16it/s]
+Encoding data and getting scores:  97%|█████████▋| 19524/20080 [00:46<00:01, 413.59it/s]
+Encoding data and getting scores:  97%|█████████▋| 19566/20080 [00:46<00:01, 412.83it/s]
+Encoding data and getting scores:  98%|█████████▊| 19608/20080 [00:46<00:01, 402.33it/s]
+Encoding data and getting scores:  98%|█████████▊| 19649/20080 [00:47<00:01, 396.57it/s]
+Encoding data and getting scores:  98%|█████████▊| 19690/20080 [00:47<00:00, 398.35it/s]
+Encoding data and getting scores:  98%|█████████▊| 19730/20080 [00:47<00:00, 391.60it/s]
+Encoding data and getting scores:  98%|█████████▊| 19770/20080 [00:47<00:00, 386.60it/s]
+Encoding data and getting scores:  99%|█████████▊| 19812/20080 [00:47<00:00, 392.93it/s]
+Encoding data and getting scores:  99%|█████████▉| 19852/20080 [00:47<00:00, 394.83it/s]
+Encoding data and getting scores:  99%|█████████▉| 19892/20080 [00:47<00:00, 393.64it/s]
+Encoding data and getting scores:  99%|█████████▉| 19936/20080 [00:47<00:00, 406.78it/s]
+Encoding data and getting scores:  99%|█████████▉| 19977/20080 [00:47<00:00, 404.01it/s]
+Encoding data and getting scores: 100%|█████████▉| 20018/20080 [00:48<00:00, 361.02it/s]
+Encoding data and getting scores: 100%|█████████▉| 20055/20080 [00:48<00:00, 355.67it/s]
+Encoding data and getting scores: 100%|██████████| 20080/20080 [00:48<00:00, 416.26it/s]
+Dataset prepared. Shapes: X_train=(18072, 50), y_train=(18072, 1), X_test=(2008, 50), y_test=(2008, 1)
+2026-12-20 17:44:51,191 - INFO - Initializing components for optimization...
+[FM Surrogate] Using n_binary=50 (adapted from X_train shape)
+2026-12-20 17:44:51,192 - INFO - Starting optimization process...
+--- Starting Optimization Iteration 1/100 ---
+Model -- Epoch 0 error on validation set: 0.0718, r2 on validation set: -0.6381
+Model -- Epoch 100 error on validation set: 0.0260, r2 on validation set: 0.4074
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4418
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4451
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4483
+Model -- Epoch 500 error on validation set: 0.0242, r2 on validation set: 0.4480
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4492
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4513
+Model -- Early stopping at epoch 745. Best epoch was 444 with error 0.0240.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18073
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 2/100 ---
+Model -- Epoch 0 error on validation set: 0.0706, r2 on validation set: -0.6106
+Model -- Epoch 100 error on validation set: 0.0263, r2 on validation set: 0.3988
+Model -- Epoch 200 error on validation set: 0.0247, r2 on validation set: 0.4362
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4445
+Model -- Epoch 400 error on validation set: 0.0244, r2 on validation set: 0.4435
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4490
+Model -- Epoch 600 error on validation set: 0.0243, r2 on validation set: 0.4460
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 800 error on validation set: 0.0243, r2 on validation set: 0.4458
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4498
+Model -- Early stopping at epoch 958. Best epoch was 657 with error 0.0240.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18074
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 3/100 ---
+Model -- Epoch 0 error on validation set: 0.0702, r2 on validation set: -0.6024
+Model -- Epoch 100 error on validation set: 0.0257, r2 on validation set: 0.4124
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4393
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4442
+Model -- Epoch 400 error on validation set: 0.0243, r2 on validation set: 0.4449
+Model -- Epoch 500 error on validation set: 0.0242, r2 on validation set: 0.4473
+Model -- Epoch 600 error on validation set: 0.0242, r2 on validation set: 0.4475
+Model -- Epoch 700 error on validation set: 0.0242, r2 on validation set: 0.4476
+Model -- Epoch 800 error on validation set: 0.0242, r2 on validation set: 0.4480
+Model -- Epoch 900 error on validation set: 0.0242, r2 on validation set: 0.4479
+Model -- Epoch 1000 error on validation set: 0.0243, r2 on validation set: 0.4443
+Model -- Early stopping at epoch 1000. Best epoch was 699 with error 0.0240.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18075
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 4/100 ---
+Model -- Epoch 0 error on validation set: 0.1370, r2 on validation set: -2.1275
+Model -- Epoch 100 error on validation set: 0.0266, r2 on validation set: 0.3932
+Model -- Epoch 200 error on validation set: 0.0249, r2 on validation set: 0.4319
+Model -- Epoch 300 error on validation set: 0.0245, r2 on validation set: 0.4396
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4470
+Model -- Epoch 500 error on validation set: 0.0244, r2 on validation set: 0.4432
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4494
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4518
+Model -- Epoch 800 error on validation set: 0.0242, r2 on validation set: 0.4480
+Model -- Early stopping at epoch 825. Best epoch was 524 with error 0.0240.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18076
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 5/100 ---
+Model -- Epoch 0 error on validation set: 0.0892, r2 on validation set: -1.0358
+Model -- Epoch 100 error on validation set: 0.0265, r2 on validation set: 0.3958
+Model -- Epoch 200 error on validation set: 0.0247, r2 on validation set: 0.4362
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4473
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4472
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4506
+Model -- Epoch 600 error on validation set: 0.0242, r2 on validation set: 0.4486
+Model -- Epoch 700 error on validation set: 0.0242, r2 on validation set: 0.4469
+Model -- Early stopping at epoch 758. Best epoch was 457 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18077
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 6/100 ---
+Model -- Epoch 0 error on validation set: 0.0647, r2 on validation set: -0.4767
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4121
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4392
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4492
+Model -- Epoch 400 error on validation set: 0.0243, r2 on validation set: 0.4453
+Model -- Epoch 500 error on validation set: 0.0243, r2 on validation set: 0.4457
+Model -- Epoch 600 error on validation set: 0.0242, r2 on validation set: 0.4470
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4497
+Model -- Epoch 900 error on validation set: 0.0242, r2 on validation set: 0.4467
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 1100 error on validation set: 0.0243, r2 on validation set: 0.4463
+Model -- Early stopping at epoch 1109. Best epoch was 808 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18078
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 7/100 ---
+Model -- Epoch 0 error on validation set: 0.0508, r2 on validation set: -0.1602
+Model -- Epoch 100 error on validation set: 0.0252, r2 on validation set: 0.4242
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4441
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4479
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4470
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4512
+Model -- Epoch 600 error on validation set: 0.0243, r2 on validation set: 0.4458
+Model -- Epoch 700 error on validation set: 0.0242, r2 on validation set: 0.4485
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4494
+Model -- Early stopping at epoch 878. Best epoch was 577 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18079
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 8/100 ---
+Model -- Epoch 0 error on validation set: 0.1027, r2 on validation set: -1.3451
+Model -- Epoch 100 error on validation set: 0.0264, r2 on validation set: 0.3978
+Model -- Epoch 200 error on validation set: 0.0248, r2 on validation set: 0.4328
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4447
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4478
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4491
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4496
+Model -- Epoch 700 error on validation set: 0.0243, r2 on validation set: 0.4450
+Model -- Epoch 800 error on validation set: 0.0242, r2 on validation set: 0.4487
+Model -- Epoch 900 error on validation set: 0.0242, r2 on validation set: 0.4474
+Model -- Early stopping at epoch 985. Best epoch was 684 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18080
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 9/100 ---
+Model -- Epoch 0 error on validation set: 0.0583, r2 on validation set: -0.3318
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4175
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4438
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4503
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4497
+Model -- Epoch 500 error on validation set: 0.0242, r2 on validation set: 0.4470
+Model -- Epoch 600 error on validation set: 0.0242, r2 on validation set: 0.4469
+Model -- Epoch 700 error on validation set: 0.0243, r2 on validation set: 0.4459
+Model -- Early stopping at epoch 731. Best epoch was 430 with error 0.0240.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18081
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 10/100 ---
+Model -- Epoch 0 error on validation set: 0.0867, r2 on validation set: -0.9801
+Model -- Epoch 100 error on validation set: 0.0253, r2 on validation set: 0.4232
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4413
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4452
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4495
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4494
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4500
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Early stopping at epoch 729. Best epoch was 428 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 5 new unique and valid molecules.
+========Training set updated. New size: 18082
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 11/100 ---
+Model -- Epoch 0 error on validation set: 0.0578, r2 on validation set: -0.3197
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4176
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4398
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4474
+Model -- Epoch 400 error on validation set: 0.0243, r2 on validation set: 0.4455
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4497
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4509
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4498
+Model -- Epoch 900 error on validation set: 0.0242, r2 on validation set: 0.4472
+Model -- Epoch 1000 error on validation set: 0.0242, r2 on validation set: 0.4486
+Model -- Epoch 1100 error on validation set: 0.0241, r2 on validation set: 0.4493
+Model -- Epoch 1200 error on validation set: 0.0242, r2 on validation set: 0.4468
+Model -- Early stopping at epoch 1227. Best epoch was 926 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18083
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 12/100 ---
+Model -- Epoch 0 error on validation set: 0.0622, r2 on validation set: -0.4209
+Model -- Epoch 100 error on validation set: 0.0260, r2 on validation set: 0.4075
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4403
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4477
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4501
+Model -- Epoch 500 error on validation set: 0.0242, r2 on validation set: 0.4486
+Model -- Epoch 600 error on validation set: 0.0246, r2 on validation set: 0.4383
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4491
+Model -- Epoch 900 error on validation set: 0.0242, r2 on validation set: 0.4479
+Model -- Early stopping at epoch 920. Best epoch was 619 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18084
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 13/100 ---
+Model -- Epoch 0 error on validation set: 0.1029, r2 on validation set: -1.3482
+Model -- Epoch 100 error on validation set: 0.0259, r2 on validation set: 0.4095
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4411
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4467
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4504
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 600 error on validation set: 0.0242, r2 on validation set: 0.4475
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4503
+Model -- Early stopping at epoch 795. Best epoch was 494 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18085
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 14/100 ---
+Model -- Epoch 0 error on validation set: 0.0684, r2 on validation set: -0.5606
+Model -- Epoch 100 error on validation set: 0.0265, r2 on validation set: 0.3959
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4403
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4488
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4485
+Model -- Epoch 500 error on validation set: 0.0245, r2 on validation set: 0.4410
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4489
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4510
+Model -- Epoch 1000 error on validation set: 0.0241, r2 on validation set: 0.4487
+Model -- Epoch 1100 error on validation set: 0.0242, r2 on validation set: 0.4474
+Model -- Early stopping at epoch 1108. Best epoch was 807 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18086
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 15/100 ---
+Model -- Epoch 0 error on validation set: 0.0582, r2 on validation set: -0.3289
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4177
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4419
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4476
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4501
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4492
+Model -- Epoch 600 error on validation set: 0.0243, r2 on validation set: 0.4461
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4499
+Model -- Epoch 800 error on validation set: 0.0242, r2 on validation set: 0.4478
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Early stopping at epoch 966. Best epoch was 665 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18087
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 16/100 ---
+Model -- Epoch 0 error on validation set: 0.0632, r2 on validation set: -0.4427
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4170
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4407
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4482
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4513
+Model -- Epoch 500 error on validation set: 0.0244, r2 on validation set: 0.4437
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4514
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4510
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4509
+Model -- Epoch 1000 error on validation set: 0.0241, r2 on validation set: 0.4494
+Model -- Epoch 1100 error on validation set: 0.0240, r2 on validation set: 0.4528
+Model -- Epoch 1200 error on validation set: 0.0242, r2 on validation set: 0.4478
+Model -- Epoch 1300 error on validation set: 0.0242, r2 on validation set: 0.4485
+Model -- Early stopping at epoch 1345. Best epoch was 1044 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18088
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 17/100 ---
+Model -- Epoch 0 error on validation set: 0.0753, r2 on validation set: -0.7183
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4177
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4418
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4477
+Model -- Epoch 400 error on validation set: 0.0244, r2 on validation set: 0.4435
+Model -- Epoch 500 error on validation set: 0.0243, r2 on validation set: 0.4458
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 700 error on validation set: 0.0242, r2 on validation set: 0.4487
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4491
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4511
+Model -- Early stopping at epoch 923. Best epoch was 622 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18089
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 18/100 ---
+Model -- Epoch 0 error on validation set: 0.0938, r2 on validation set: -1.1403
+Model -- Epoch 100 error on validation set: 0.0262, r2 on validation set: 0.4030
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4392
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4455
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4518
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4538
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4488
+Model -- Early stopping at epoch 728. Best epoch was 427 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 5 new unique and valid molecules.
+========Training set updated. New size: 18090
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 19/100 ---
+Model -- Epoch 0 error on validation set: 0.0615, r2 on validation set: -0.4050
+Model -- Epoch 100 error on validation set: 0.0256, r2 on validation set: 0.4163
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4438
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4493
+Model -- Epoch 400 error on validation set: 0.0243, r2 on validation set: 0.4445
+Model -- Epoch 500 error on validation set: 0.0243, r2 on validation set: 0.4461
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 700 error on validation set: 0.0242, r2 on validation set: 0.4483
+Model -- Epoch 800 error on validation set: 0.0242, r2 on validation set: 0.4474
+Model -- Epoch 900 error on validation set: 0.0243, r2 on validation set: 0.4457
+Model -- Epoch 1000 error on validation set: 0.0239, r2 on validation set: 0.4547
+Model -- Early stopping at epoch 1037. Best epoch was 736 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18091
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 20/100 ---
+Model -- Epoch 0 error on validation set: 0.0628, r2 on validation set: -0.4345
+Model -- Epoch 100 error on validation set: 0.0254, r2 on validation set: 0.4198
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4420
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4528
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4518
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4500
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4514
+Model -- Epoch 700 error on validation set: 0.0243, r2 on validation set: 0.4457
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4513
+Model -- Early stopping at epoch 877. Best epoch was 576 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18092
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 21/100 ---
+Model -- Epoch 0 error on validation set: 0.0624, r2 on validation set: -0.4239
+Model -- Epoch 100 error on validation set: 0.0262, r2 on validation set: 0.4012
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4373
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4468
+Model -- Epoch 400 error on validation set: 0.0243, r2 on validation set: 0.4464
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4492
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4499
+Model -- Epoch 700 error on validation set: 0.0243, r2 on validation set: 0.4448
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4506
+Model -- Early stopping at epoch 884. Best epoch was 583 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18093
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 22/100 ---
+Model -- Epoch 0 error on validation set: 0.0752, r2 on validation set: -0.7169
+Model -- Epoch 100 error on validation set: 0.0256, r2 on validation set: 0.4157
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4395
+Model -- Epoch 300 error on validation set: 0.0244, r2 on validation set: 0.4440
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 500 error on validation set: 0.0242, r2 on validation set: 0.4487
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4510
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4521
+Model -- Epoch 800 error on validation set: 0.0243, r2 on validation set: 0.4451
+Model -- Epoch 900 error on validation set: 0.0242, r2 on validation set: 0.4485
+Model -- Epoch 1000 error on validation set: 0.0243, r2 on validation set: 0.4446
+Model -- Early stopping at epoch 1017. Best epoch was 716 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18094
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 23/100 ---
+Model -- Epoch 0 error on validation set: 0.0647, r2 on validation set: -0.4772
+Model -- Epoch 100 error on validation set: 0.0252, r2 on validation set: 0.4249
+Model -- Epoch 200 error on validation set: 0.0242, r2 on validation set: 0.4472
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4447
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4491
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4520
+Model -- Early stopping at epoch 691. Best epoch was 390 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18095
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 24/100 ---
+Model -- Epoch 0 error on validation set: 0.0900, r2 on validation set: -1.0544
+Model -- Epoch 100 error on validation set: 0.0260, r2 on validation set: 0.4063
+Model -- Epoch 200 error on validation set: 0.0247, r2 on validation set: 0.4355
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4496
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4491
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4510
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4494
+Model -- Early stopping at epoch 730. Best epoch was 429 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18096
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 25/100 ---
+Model -- Epoch 0 error on validation set: 0.0531, r2 on validation set: -0.2124
+Model -- Epoch 100 error on validation set: 0.0252, r2 on validation set: 0.4240
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4447
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4498
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4495
+Model -- Epoch 500 error on validation set: 0.0244, r2 on validation set: 0.4437
+Model -- Epoch 600 error on validation set: 0.0242, r2 on validation set: 0.4476
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4506
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Early stopping at epoch 835. Best epoch was 534 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18097
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 26/100 ---
+Model -- Epoch 0 error on validation set: 0.0620, r2 on validation set: -0.4158
+Model -- Epoch 100 error on validation set: 0.0257, r2 on validation set: 0.4140
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4418
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4483
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4518
+Model -- Epoch 600 error on validation set: 0.0242, r2 on validation set: 0.4477
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4514
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4488
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 1000 error on validation set: 0.0241, r2 on validation set: 0.4508
+Model -- Early stopping at epoch 1049. Best epoch was 748 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18098
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 27/100 ---
+Model -- Epoch 0 error on validation set: 0.0696, r2 on validation set: -0.5879
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4117
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4390
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4498
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4465
+Model -- Epoch 500 error on validation set: 0.0242, r2 on validation set: 0.4475
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4520
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4510
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4520
+Model -- Early stopping at epoch 993. Best epoch was 692 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18099
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 28/100 ---
+Model -- Epoch 0 error on validation set: 0.0575, r2 on validation set: -0.3136
+Model -- Epoch 100 error on validation set: 0.0254, r2 on validation set: 0.4193
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4421
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4503
+Model -- Epoch 400 error on validation set: 0.0243, r2 on validation set: 0.4459
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4491
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4493
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4501
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4500
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4491
+Model -- Epoch 1000 error on validation set: 0.0242, r2 on validation set: 0.4484
+Model -- Epoch 1100 error on validation set: 0.0242, r2 on validation set: 0.4471
+Model -- Epoch 1200 error on validation set: 0.0241, r2 on validation set: 0.4490
+Model -- Epoch 1300 error on validation set: 0.0241, r2 on validation set: 0.4507
+Model -- Epoch 1400 error on validation set: 0.0241, r2 on validation set: 0.4509
+Model -- Epoch 1500 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 1600 error on validation set: 0.0240, r2 on validation set: 0.4525
+Model -- Epoch 1700 error on validation set: 0.0241, r2 on validation set: 0.4491
+Model -- Early stopping at epoch 1786. Best epoch was 1485 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+No new valid molecules generated.
+--- Starting Optimization Iteration 29/100 ---
+Model -- Epoch 0 error on validation set: 0.0505, r2 on validation set: -0.1537
+Model -- Epoch 100 error on validation set: 0.0254, r2 on validation set: 0.4203
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4429
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4500
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4498
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4527
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4490
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4527
+Model -- Epoch 800 error on validation set: 0.0242, r2 on validation set: 0.4483
+Model -- Epoch 900 error on validation set: 0.0242, r2 on validation set: 0.4483
+Model -- Early stopping at epoch 964. Best epoch was 663 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18100
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 30/100 ---
+Model -- Epoch 0 error on validation set: 0.0535, r2 on validation set: -0.2211
+Model -- Epoch 100 error on validation set: 0.0257, r2 on validation set: 0.4139
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4442
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4521
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 500 error on validation set: 0.0242, r2 on validation set: 0.4486
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4490
+Model -- Epoch 700 error on validation set: 0.0242, r2 on validation set: 0.4484
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4520
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4510
+Model -- Epoch 1000 error on validation set: 0.0243, r2 on validation set: 0.4446
+Model -- Early stopping at epoch 1053. Best epoch was 752 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18101
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 31/100 ---
+Model -- Epoch 0 error on validation set: 0.0642, r2 on validation set: -0.4665
+Model -- Epoch 100 error on validation set: 0.0256, r2 on validation set: 0.4167
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4408
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4518
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4541
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4509
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4548
+Model -- Epoch 900 error on validation set: 0.0245, r2 on validation set: 0.4405
+Model -- Early stopping at epoch 980. Best epoch was 679 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18102
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 32/100 ---
+Model -- Epoch 0 error on validation set: 0.0685, r2 on validation set: -0.5640
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4175
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4431
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4453
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4511
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4528
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4492
+Model -- Early stopping at epoch 657. Best epoch was 356 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18103
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 33/100 ---
+Model -- Epoch 0 error on validation set: 0.0735, r2 on validation set: -0.6770
+Model -- Epoch 100 error on validation set: 0.0256, r2 on validation set: 0.4157
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4425
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4481
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4503
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4499
+Model -- Epoch 800 error on validation set: 0.0244, r2 on validation set: 0.4421
+Model -- Early stopping at epoch 847. Best epoch was 546 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18104
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 34/100 ---
+Model -- Epoch 0 error on validation set: 0.1143, r2 on validation set: -1.6101
+Model -- Epoch 100 error on validation set: 0.0266, r2 on validation set: 0.3931
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4389
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4481
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4506
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4508
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4527
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4514
+Model -- Early stopping at epoch 912. Best epoch was 611 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18105
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 35/100 ---
+Model -- Epoch 0 error on validation set: 0.0931, r2 on validation set: -1.1244
+Model -- Epoch 100 error on validation set: 0.0260, r2 on validation set: 0.4055
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4375
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4484
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4481
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4495
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4511
+Model -- Epoch 700 error on validation set: 0.0243, r2 on validation set: 0.4456
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4512
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4499
+Model -- Early stopping at epoch 990. Best epoch was 689 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18106
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 36/100 ---
+Model -- Epoch 0 error on validation set: 0.0806, r2 on validation set: -0.8407
+Model -- Epoch 100 error on validation set: 0.0262, r2 on validation set: 0.4024
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4399
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4489
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4533
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4504
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4504
+Model -- Early stopping at epoch 788. Best epoch was 487 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18107
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 37/100 ---
+Model -- Epoch 0 error on validation set: 0.0687, r2 on validation set: -0.5687
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4106
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4418
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4483
+Model -- Epoch 400 error on validation set: 0.0244, r2 on validation set: 0.4435
+Model -- Epoch 500 error on validation set: 0.0242, r2 on validation set: 0.4478
+Model -- Epoch 600 error on validation set: 0.0242, r2 on validation set: 0.4478
+Model -- Epoch 700 error on validation set: 0.0242, r2 on validation set: 0.4487
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 900 error on validation set: 0.0243, r2 on validation set: 0.4448
+Model -- Epoch 1000 error on validation set: 0.0241, r2 on validation set: 0.4498
+Model -- Early stopping at epoch 1020. Best epoch was 719 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18108
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 38/100 ---
+Model -- Epoch 0 error on validation set: 0.1000, r2 on validation set: -1.2836
+Model -- Epoch 100 error on validation set: 0.0262, r2 on validation set: 0.4028
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4413
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4482
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4511
+Model -- Epoch 500 error on validation set: 0.0243, r2 on validation set: 0.4461
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4533
+Model -- Epoch 700 error on validation set: 0.0242, r2 on validation set: 0.4487
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 1100 error on validation set: 0.0241, r2 on validation set: 0.4503
+Model -- Early stopping at epoch 1107. Best epoch was 806 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18109
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 39/100 ---
+Model -- Epoch 0 error on validation set: 0.1511, r2 on validation set: -2.4489
+Model -- Epoch 100 error on validation set: 0.0266, r2 on validation set: 0.3935
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4377
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4460
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4480
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4492
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4495
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4506
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4546
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4494
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4510
+Model -- Epoch 1100 error on validation set: 0.0240, r2 on validation set: 0.4512
+Model -- Epoch 1200 error on validation set: 0.0242, r2 on validation set: 0.4477
+Model -- Epoch 1300 error on validation set: 0.0241, r2 on validation set: 0.4490
+Model -- Epoch 1400 error on validation set: 0.0243, r2 on validation set: 0.4458
+Model -- Early stopping at epoch 1452. Best epoch was 1151 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18110
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 40/100 ---
+Model -- Epoch 0 error on validation set: 0.0718, r2 on validation set: -0.6401
+Model -- Epoch 100 error on validation set: 0.0252, r2 on validation set: 0.4237
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4455
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4514
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 500 error on validation set: 0.0242, r2 on validation set: 0.4484
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4527
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4541
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Early stopping at epoch 917. Best epoch was 616 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18111
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 41/100 ---
+Model -- Epoch 0 error on validation set: 0.0581, r2 on validation set: -0.3257
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4186
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4461
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4496
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4519
+Model -- Epoch 700 error on validation set: 0.0243, r2 on validation set: 0.4448
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4540
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Early stopping at epoch 979. Best epoch was 678 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18112
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 42/100 ---
+Model -- Epoch 0 error on validation set: 0.0738, r2 on validation set: -0.6838
+Model -- Epoch 100 error on validation set: 0.0261, r2 on validation set: 0.4031
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4432
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4484
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4488
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4512
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4550
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Epoch 900 error on validation set: 0.0239, r2 on validation set: 0.4543
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 1100 error on validation set: 0.0239, r2 on validation set: 0.4542
+Model -- Early stopping at epoch 1163. Best epoch was 862 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18113
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 43/100 ---
+Model -- Epoch 0 error on validation set: 0.0524, r2 on validation set: -0.1953
+Model -- Epoch 100 error on validation set: 0.0257, r2 on validation set: 0.4143
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4416
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4464
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 700 error on validation set: 0.0242, r2 on validation set: 0.4482
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4518
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Early stopping at epoch 920. Best epoch was 619 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 5 new unique and valid molecules.
+========Training set updated. New size: 18114
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 44/100 ---
+Model -- Epoch 0 error on validation set: 0.0526, r2 on validation set: -0.2008
+Model -- Epoch 100 error on validation set: 0.0251, r2 on validation set: 0.4269
+Model -- Epoch 200 error on validation set: 0.0242, r2 on validation set: 0.4468
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4470
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4485
+Model -- Epoch 500 error on validation set: 0.0242, r2 on validation set: 0.4467
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4525
+Model -- Epoch 700 error on validation set: 0.0242, r2 on validation set: 0.4480
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4501
+Model -- Early stopping at epoch 844. Best epoch was 543 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18115
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 45/100 ---
+Model -- Epoch 0 error on validation set: 0.0791, r2 on validation set: -0.8060
+Model -- Epoch 100 error on validation set: 0.0254, r2 on validation set: 0.4212
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4447
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4525
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4555
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4521
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4511
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4490
+Model -- Early stopping at epoch 844. Best epoch was 543 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18116
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 46/100 ---
+Model -- Epoch 0 error on validation set: 0.0746, r2 on validation set: -0.7028
+Model -- Epoch 100 error on validation set: 0.0260, r2 on validation set: 0.4062
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4443
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4508
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4540
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4507
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4507
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Early stopping at epoch 987. Best epoch was 686 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+========Decoding failed to produce valid molecules.=========
+--- Starting Optimization Iteration 47/100 ---
+Model -- Epoch 0 error on validation set: 0.0583, r2 on validation set: -0.3299
+Model -- Epoch 100 error on validation set: 0.0261, r2 on validation set: 0.4042
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4377
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4473
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4497
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4507
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4537
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4488
+Model -- Epoch 1000 error on validation set: 0.0239, r2 on validation set: 0.4542
+Model -- Early stopping at epoch 1026. Best epoch was 725 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+No new valid molecules generated.
+--- Starting Optimization Iteration 48/100 ---
+Model -- Epoch 0 error on validation set: 0.0728, r2 on validation set: -0.6610
+Model -- Epoch 100 error on validation set: 0.0261, r2 on validation set: 0.4052
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4375
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4513
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4514
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4490
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4504
+Model -- Early stopping at epoch 815. Best epoch was 514 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18117
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 49/100 ---
+Model -- Epoch 0 error on validation set: 0.0689, r2 on validation set: -0.5729
+Model -- Epoch 100 error on validation set: 0.0254, r2 on validation set: 0.4209
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4446
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4481
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 500 error on validation set: 0.0244, r2 on validation set: 0.4439
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4500
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 800 error on validation set: 0.0245, r2 on validation set: 0.4409
+Model -- Early stopping at epoch 867. Best epoch was 566 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 5 new unique and valid molecules.
+========Training set updated. New size: 18118
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 50/100 ---
+Model -- Epoch 0 error on validation set: 0.0607, r2 on validation set: -0.3848
+Model -- Epoch 100 error on validation set: 0.0251, r2 on validation set: 0.4275
+Model -- Epoch 200 error on validation set: 0.0242, r2 on validation set: 0.4473
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4489
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4498
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4503
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4507
+Model -- Epoch 800 error on validation set: 0.0243, r2 on validation set: 0.4461
+Model -- Early stopping at epoch 863. Best epoch was 562 with error 0.0239.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 5 new unique and valid molecules.
+========Training set updated. New size: 18119
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 51/100 ---
+Model -- Epoch 0 error on validation set: 0.1106, r2 on validation set: -1.5248
+Model -- Epoch 100 error on validation set: 0.0259, r2 on validation set: 0.4080
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4452
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4510
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4510
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4490
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4520
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4504
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4528
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4514
+Model -- Epoch 1100 error on validation set: 0.0243, r2 on validation set: 0.4462
+Model -- Early stopping at epoch 1167. Best epoch was 866 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18120
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 52/100 ---
+Model -- Epoch 0 error on validation set: 0.0745, r2 on validation set: -0.7011
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4121
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4436
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4488
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4540
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 600 error on validation set: 0.0238, r2 on validation set: 0.4558
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4538
+Model -- Early stopping at epoch 878. Best epoch was 577 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18121
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 53/100 ---
+Model -- Epoch 0 error on validation set: 0.1089, r2 on validation set: -1.4856
+Model -- Epoch 100 error on validation set: 0.0261, r2 on validation set: 0.4034
+Model -- Epoch 200 error on validation set: 0.0247, r2 on validation set: 0.4371
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4494
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4498
+Model -- Epoch 800 error on validation set: 0.0243, r2 on validation set: 0.4456
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4503
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4525
+Model -- Epoch 1100 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 1200 error on validation set: 0.0239, r2 on validation set: 0.4546
+Model -- Early stopping at epoch 1269. Best epoch was 968 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 5 new unique and valid molecules.
+========Training set updated. New size: 18122
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 54/100 ---
+Model -- Epoch 0 error on validation set: 0.0538, r2 on validation set: -0.2289
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4171
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4426
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4495
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4525
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4508
+Model -- Early stopping at epoch 694. Best epoch was 393 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 5 new unique and valid molecules.
+========Training set updated. New size: 18123
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 55/100 ---
+Model -- Epoch 0 error on validation set: 0.0767, r2 on validation set: -0.7498
+Model -- Epoch 100 error on validation set: 0.0252, r2 on validation set: 0.4256
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4412
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4465
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4490
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4538
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4512
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4513
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4539
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4532
+Model -- Early stopping at epoch 948. Best epoch was 647 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18124
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 56/100 ---
+Model -- Epoch 0 error on validation set: 0.0725, r2 on validation set: -0.6557
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4110
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4406
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4481
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4528
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4497
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Early stopping at epoch 813. Best epoch was 512 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18125
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 57/100 ---
+Model -- Epoch 0 error on validation set: 0.0626, r2 on validation set: -0.4291
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4173
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4449
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4508
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4506
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4494
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4507
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 1000 error on validation set: 0.0241, r2 on validation set: 0.4501
+Model -- Epoch 1100 error on validation set: 0.0240, r2 on validation set: 0.4518
+Model -- Early stopping at epoch 1135. Best epoch was 834 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18126
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 58/100 ---
+Model -- Epoch 0 error on validation set: 0.0810, r2 on validation set: -0.8485
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4109
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4437
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4501
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4540
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4538
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4532
+Model -- Epoch 1000 error on validation set: 0.0239, r2 on validation set: 0.4543
+Model -- Epoch 1100 error on validation set: 0.0240, r2 on validation set: 0.4532
+Model -- Epoch 1200 error on validation set: 0.0239, r2 on validation set: 0.4544
+Model -- Early stopping at epoch 1285. Best epoch was 984 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18127
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 59/100 ---
+Model -- Epoch 0 error on validation set: 0.0613, r2 on validation set: -0.4004
+Model -- Epoch 100 error on validation set: 0.0253, r2 on validation set: 0.4234
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4439
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4545
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4540
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4513
+Model -- Early stopping at epoch 879. Best epoch was 578 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18128
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 60/100 ---
+Model -- Epoch 0 error on validation set: 0.0606, r2 on validation set: -0.3841
+Model -- Epoch 100 error on validation set: 0.0254, r2 on validation set: 0.4198
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4443
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4496
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4504
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4511
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4542
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4535
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4498
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4520
+Model -- Early stopping at epoch 1077. Best epoch was 776 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18129
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 61/100 ---
+Model -- Epoch 0 error on validation set: 0.1031, r2 on validation set: -1.3540
+Model -- Epoch 100 error on validation set: 0.0256, r2 on validation set: 0.4151
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4431
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4499
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4512
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4506
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4527
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4495
+Model -- Epoch 1000 error on validation set: 0.0239, r2 on validation set: 0.4537
+Model -- Epoch 1100 error on validation set: 0.0243, r2 on validation set: 0.4458
+Model -- Epoch 1200 error on validation set: 0.0241, r2 on validation set: 0.4499
+Model -- Epoch 1300 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Early stopping at epoch 1317. Best epoch was 1016 with error 0.0237.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18130
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 62/100 ---
+Model -- Epoch 0 error on validation set: 0.0753, r2 on validation set: -0.7191
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4118
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4408
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4487
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4485
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4519
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Early stopping at epoch 856. Best epoch was 555 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18131
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 63/100 ---
+Model -- Epoch 0 error on validation set: 0.1121, r2 on validation set: -1.5596
+Model -- Epoch 100 error on validation set: 0.0261, r2 on validation set: 0.4047
+Model -- Epoch 200 error on validation set: 0.0247, r2 on validation set: 0.4352
+Model -- Epoch 300 error on validation set: 0.0244, r2 on validation set: 0.4439
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4514
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4521
+Model -- Epoch 700 error on validation set: 0.0238, r2 on validation set: 0.4558
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4539
+Model -- Epoch 900 error on validation set: 0.0239, r2 on validation set: 0.4536
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4522
+Model -- Epoch 1100 error on validation set: 0.0240, r2 on validation set: 0.4528
+Model -- Epoch 1200 error on validation set: 0.0239, r2 on validation set: 0.4544
+Model -- Early stopping at epoch 1243. Best epoch was 942 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18132
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 64/100 ---
+Model -- Epoch 0 error on validation set: 0.0766, r2 on validation set: -0.7475
+Model -- Epoch 100 error on validation set: 0.0260, r2 on validation set: 0.4055
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4395
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4507
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4495
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4511
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4519
+Model -- Epoch 800 error on validation set: 0.0242, r2 on validation set: 0.4469
+Model -- Early stopping at epoch 810. Best epoch was 509 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18133
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 65/100 ---
+Model -- Epoch 0 error on validation set: 0.0866, r2 on validation set: -0.9774
+Model -- Epoch 100 error on validation set: 0.0261, r2 on validation set: 0.4031
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4428
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4482
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4531
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4510
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4535
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4518
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4521
+Model -- Epoch 1100 error on validation set: 0.0240, r2 on validation set: 0.4511
+Model -- Early stopping at epoch 1107. Best epoch was 806 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 5 new unique and valid molecules.
+========Training set updated. New size: 18134
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 66/100 ---
+Model -- Epoch 0 error on validation set: 0.1176, r2 on validation set: -1.6841
+Model -- Epoch 100 error on validation set: 0.0261, r2 on validation set: 0.4040
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4398
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4484
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4498
+Model -- Epoch 500 error on validation set: 0.0243, r2 on validation set: 0.4455
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4541
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4519
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4528
+Model -- Early stopping at epoch 1021. Best epoch was 720 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18135
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 67/100 ---
+Model -- Epoch 0 error on validation set: 0.0676, r2 on validation set: -0.5436
+Model -- Epoch 100 error on validation set: 0.0254, r2 on validation set: 0.4201
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4448
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4512
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4521
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4542
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4535
+Model -- Epoch 900 error on validation set: 0.0239, r2 on validation set: 0.4549
+Model -- Epoch 1000 error on validation set: 0.0241, r2 on validation set: 0.4508
+Model -- Early stopping at epoch 1096. Best epoch was 795 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18136
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 68/100 ---
+Model -- Epoch 0 error on validation set: 0.0975, r2 on validation set: -1.2255
+Model -- Epoch 100 error on validation set: 0.0261, r2 on validation set: 0.4050
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4391
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4493
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4536
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Epoch 600 error on validation set: 0.0242, r2 on validation set: 0.4487
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Early stopping at epoch 784. Best epoch was 483 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18137
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 69/100 ---
+Model -- Epoch 0 error on validation set: 0.0720, r2 on validation set: -0.6447
+Model -- Epoch 100 error on validation set: 0.0260, r2 on validation set: 0.4063
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4432
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4483
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 500 error on validation set: 0.0242, r2 on validation set: 0.4483
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4532
+Model -- Early stopping at epoch 758. Best epoch was 457 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18138
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 70/100 ---
+Model -- Epoch 0 error on validation set: 0.1285, r2 on validation set: -1.9345
+Model -- Epoch 100 error on validation set: 0.0263, r2 on validation set: 0.4006
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4387
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4471
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4509
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4520
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Epoch 800 error on validation set: 0.0243, r2 on validation set: 0.4447
+Model -- Early stopping at epoch 826. Best epoch was 525 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18139
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 71/100 ---
+Model -- Epoch 0 error on validation set: 0.0520, r2 on validation set: -0.1870
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4180
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4432
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4513
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4537
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4514
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4528
+Model -- Early stopping at epoch 642. Best epoch was 341 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18140
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 72/100 ---
+Model -- Epoch 0 error on validation set: 0.1200, r2 on validation set: -1.7398
+Model -- Epoch 100 error on validation set: 0.0262, r2 on validation set: 0.4020
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4402
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4494
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4548
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4495
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4501
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4519
+Model -- Early stopping at epoch 960. Best epoch was 659 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18141
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 73/100 ---
+Model -- Epoch 0 error on validation set: 0.1411, r2 on validation set: -2.2203
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4105
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4435
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4499
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4533
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4531
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4542
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4537
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Epoch 1000 error on validation set: 0.0239, r2 on validation set: 0.4542
+Model -- Epoch 1100 error on validation set: 0.0241, r2 on validation set: 0.4504
+Model -- Epoch 1200 error on validation set: 0.0239, r2 on validation set: 0.4543
+Model -- Early stopping at epoch 1259. Best epoch was 958 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18142
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 74/100 ---
+Model -- Epoch 0 error on validation set: 0.0804, r2 on validation set: -0.8348
+Model -- Epoch 100 error on validation set: 0.0260, r2 on validation set: 0.4053
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4404
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 400 error on validation set: 0.0241, r2 on validation set: 0.4507
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4535
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4537
+Model -- Early stopping at epoch 827. Best epoch was 526 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18143
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 75/100 ---
+Model -- Epoch 0 error on validation set: 0.0596, r2 on validation set: -0.3595
+Model -- Epoch 100 error on validation set: 0.0256, r2 on validation set: 0.4166
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4447
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4543
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4525
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4528
+Model -- Epoch 800 error on validation set: 0.0242, r2 on validation set: 0.4466
+Model -- Early stopping at epoch 834. Best epoch was 533 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18144
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 76/100 ---
+Model -- Epoch 0 error on validation set: 0.1092, r2 on validation set: -1.4924
+Model -- Epoch 100 error on validation set: 0.0260, r2 on validation set: 0.4059
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4400
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4527
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4544
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4488
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4539
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4521
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4531
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 1100 error on validation set: 0.0239, r2 on validation set: 0.4552
+Model -- Epoch 1200 error on validation set: 0.0241, r2 on validation set: 0.4509
+Model -- Early stopping at epoch 1234. Best epoch was 933 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18145
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 77/100 ---
+Model -- Epoch 0 error on validation set: 0.1027, r2 on validation set: -1.3453
+Model -- Epoch 100 error on validation set: 0.0256, r2 on validation set: 0.4158
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4398
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4504
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4521
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4519
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4533
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4518
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4506
+Model -- Epoch 900 error on validation set: 0.0242, r2 on validation set: 0.4486
+Model -- Epoch 1000 error on validation set: 0.0241, r2 on validation set: 0.4501
+Model -- Epoch 1100 error on validation set: 0.0240, r2 on validation set: 0.4532
+Model -- Epoch 1200 error on validation set: 0.0240, r2 on validation set: 0.4514
+Model -- Epoch 1300 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Early stopping at epoch 1350. Best epoch was 1049 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18146
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 78/100 ---
+Model -- Epoch 0 error on validation set: 0.0519, r2 on validation set: -0.1847
+Model -- Epoch 100 error on validation set: 0.0252, r2 on validation set: 0.4236
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4460
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4544
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4520
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4513
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4534
+Model -- Early stopping at epoch 877. Best epoch was 576 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18147
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 79/100 ---
+Model -- Epoch 0 error on validation set: 0.0617, r2 on validation set: -0.4076
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4105
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4396
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4500
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4551
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4549
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4520
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4534
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4538
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4532
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Early stopping at epoch 1002. Best epoch was 701 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18148
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 80/100 ---
+Model -- Epoch 0 error on validation set: 0.0902, r2 on validation set: -1.0601
+Model -- Epoch 100 error on validation set: 0.0254, r2 on validation set: 0.4192
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4447
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4509
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4527
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4495
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4519
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4525
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4519
+Model -- Epoch 1000 error on validation set: 0.0239, r2 on validation set: 0.4543
+Model -- Epoch 1100 error on validation set: 0.0241, r2 on validation set: 0.4498
+Model -- Early stopping at epoch 1159. Best epoch was 858 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 5 new unique and valid molecules.
+========Training set updated. New size: 18149
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 81/100 ---
+Model -- Epoch 0 error on validation set: 0.1071, r2 on validation set: -1.4459
+Model -- Epoch 100 error on validation set: 0.0262, r2 on validation set: 0.4018
+Model -- Epoch 200 error on validation set: 0.0247, r2 on validation set: 0.4351
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4464
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4520
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 600 error on validation set: 0.0238, r2 on validation set: 0.4558
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4537
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4511
+Model -- Early stopping at epoch 900. Best epoch was 599 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18150
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 82/100 ---
+Model -- Epoch 0 error on validation set: 0.0874, r2 on validation set: -0.9949
+Model -- Epoch 100 error on validation set: 0.0263, r2 on validation set: 0.3999
+Model -- Epoch 200 error on validation set: 0.0249, r2 on validation set: 0.4310
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4463
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4535
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4508
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Early stopping at epoch 952. Best epoch was 651 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18151
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 83/100 ---
+Model -- Epoch 0 error on validation set: 0.0868, r2 on validation set: -0.9815
+Model -- Epoch 100 error on validation set: 0.0265, r2 on validation set: 0.3950
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4388
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4466
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4533
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4534
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4547
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4547
+Model -- Early stopping at epoch 884. Best epoch was 583 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18152
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 84/100 ---
+Model -- Epoch 0 error on validation set: 0.0565, r2 on validation set: -0.2887
+Model -- Epoch 100 error on validation set: 0.0253, r2 on validation set: 0.4215
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4458
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4518
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4512
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4517
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4543
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4534
+Model -- Early stopping at epoch 861. Best epoch was 560 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+No new valid molecules generated.
+--- Starting Optimization Iteration 85/100 ---
+Model -- Epoch 0 error on validation set: 0.0908, r2 on validation set: -1.0733
+Model -- Epoch 100 error on validation set: 0.0256, r2 on validation set: 0.4157
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4452
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4491
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4532
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4535
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4537
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Early stopping at epoch 828. Best epoch was 527 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18153
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 86/100 ---
+Model -- Epoch 0 error on validation set: 0.0726, r2 on validation set: -0.6569
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4174
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4445
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4513
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4519
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4534
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4551
+Model -- Early stopping at epoch 805. Best epoch was 504 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18154
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 87/100 ---
+Model -- Epoch 0 error on validation set: 0.0817, r2 on validation set: -0.8658
+Model -- Epoch 100 error on validation set: 0.0261, r2 on validation set: 0.4043
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4390
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4491
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4537
+Model -- Epoch 600 error on validation set: 0.0242, r2 on validation set: 0.4474
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 800 error on validation set: 0.0241, r2 on validation set: 0.4489
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4494
+Model -- Epoch 1000 error on validation set: 0.0242, r2 on validation set: 0.4465
+Model -- Early stopping at epoch 1045. Best epoch was 744 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+========Decoding failed to produce valid molecules.=========
+--- Starting Optimization Iteration 88/100 ---
+Model -- Epoch 0 error on validation set: 0.1144, r2 on validation set: -1.6119
+Model -- Epoch 100 error on validation set: 0.0260, r2 on validation set: 0.4076
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4413
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4496
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4515
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4541
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4503
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4506
+Model -- Epoch 1000 error on validation set: 0.0241, r2 on validation set: 0.4507
+Model -- Epoch 1100 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 1200 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 1300 error on validation set: 0.0239, r2 on validation set: 0.4550
+Model -- Early stopping at epoch 1333. Best epoch was 1032 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18155
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 89/100 ---
+Model -- Epoch 0 error on validation set: 0.0675, r2 on validation set: -0.5414
+Model -- Epoch 100 error on validation set: 0.0257, r2 on validation set: 0.4137
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4443
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4489
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4512
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4497
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4550
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 900 error on validation set: 0.0238, r2 on validation set: 0.4562
+Model -- Epoch 1000 error on validation set: 0.0239, r2 on validation set: 0.4540
+Model -- Early stopping at epoch 1030. Best epoch was 729 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18156
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 90/100 ---
+Model -- Epoch 0 error on validation set: 0.0441, r2 on validation set: -0.0058
+Model -- Epoch 100 error on validation set: 0.0249, r2 on validation set: 0.4309
+Model -- Epoch 200 error on validation set: 0.0241, r2 on validation set: 0.4497
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4514
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4512
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4488
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4543
+Model -- Early stopping at epoch 659. Best epoch was 358 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 5 new unique and valid molecules.
+========Training set updated. New size: 18157
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 91/100 ---
+Model -- Epoch 0 error on validation set: 0.0618, r2 on validation set: -0.4116
+Model -- Epoch 100 error on validation set: 0.0259, r2 on validation set: 0.4095
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4402
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4539
+Model -- Epoch 500 error on validation set: 0.0241, r2 on validation set: 0.4508
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4542
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4536
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4532
+Model -- Epoch 900 error on validation set: 0.0239, r2 on validation set: 0.4545
+Model -- Early stopping at epoch 977. Best epoch was 676 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18158
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 92/100 ---
+Model -- Epoch 0 error on validation set: 0.1047, r2 on validation set: -1.3912
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4106
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4439
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4502
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4544
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4523
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4545
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4543
+Model -- Epoch 800 error on validation set: 0.0238, r2 on validation set: 0.4557
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4496
+Model -- Epoch 1000 error on validation set: 0.0241, r2 on validation set: 0.4507
+Model -- Epoch 1100 error on validation set: 0.0242, r2 on validation set: 0.4480
+Model -- Epoch 1200 error on validation set: 0.0239, r2 on validation set: 0.4551
+Model -- Early stopping at epoch 1214. Best epoch was 913 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18159
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 93/100 ---
+Model -- Epoch 0 error on validation set: 0.0897, r2 on validation set: -1.0481
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4122
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4412
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4485
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4521
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4547
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4532
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4533
+Model -- Early stopping at epoch 797. Best epoch was 496 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18160
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 94/100 ---
+Model -- Epoch 0 error on validation set: 0.0590, r2 on validation set: -0.3468
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4178
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4447
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4495
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4533
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4550
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4548
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4542
+Model -- Epoch 900 error on validation set: 0.0239, r2 on validation set: 0.4534
+Model -- Early stopping at epoch 977. Best epoch was 676 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+========Decoding failed to produce valid molecules.=========
+--- Starting Optimization Iteration 95/100 ---
+Model -- Epoch 0 error on validation set: 0.0573, r2 on validation set: -0.3080
+Model -- Epoch 100 error on validation set: 0.0255, r2 on validation set: 0.4179
+Model -- Epoch 200 error on validation set: 0.0243, r2 on validation set: 0.4444
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4484
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4545
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4527
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4549
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4545
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Early stopping at epoch 918. Best epoch was 617 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 6 new unique and valid molecules.
+========Training set updated. New size: 18161
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 96/100 ---
+Model -- Epoch 0 error on validation set: 0.0929, r2 on validation set: -1.1200
+Model -- Epoch 100 error on validation set: 0.0261, r2 on validation set: 0.4033
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4430
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4495
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4536
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4530
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4537
+Model -- Epoch 900 error on validation set: 0.0241, r2 on validation set: 0.4497
+Model -- Early stopping at epoch 913. Best epoch was 612 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18162
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 97/100 ---
+Model -- Epoch 0 error on validation set: 0.0991, r2 on validation set: -1.2628
+Model -- Epoch 100 error on validation set: 0.0263, r2 on validation set: 0.3988
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4391
+Model -- Epoch 300 error on validation set: 0.0241, r2 on validation set: 0.4505
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4536
+Model -- Epoch 500 error on validation set: 0.0240, r2 on validation set: 0.4520
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4529
+Model -- Epoch 700 error on validation set: 0.0241, r2 on validation set: 0.4504
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4534
+Model -- Early stopping at epoch 809. Best epoch was 508 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 1 new unique and valid molecules.
+========Training set updated. New size: 18163
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 98/100 ---
+Model -- Epoch 0 error on validation set: 0.0919, r2 on validation set: -1.0977
+Model -- Epoch 100 error on validation set: 0.0256, r2 on validation set: 0.4165
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4436
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4485
+Model -- Epoch 400 error on validation set: 0.0240, r2 on validation set: 0.4518
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4543
+Model -- Epoch 600 error on validation set: 0.0241, r2 on validation set: 0.4490
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4537
+Model -- Epoch 800 error on validation set: 0.0239, r2 on validation set: 0.4548
+Model -- Epoch 900 error on validation set: 0.0239, r2 on validation set: 0.4539
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4519
+Model -- Early stopping at epoch 1034. Best epoch was 733 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 3 new unique and valid molecules.
+========Training set updated. New size: 18164
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 99/100 ---
+Model -- Epoch 0 error on validation set: 0.0634, r2 on validation set: -0.4473
+Model -- Epoch 100 error on validation set: 0.0254, r2 on validation set: 0.4192
+Model -- Epoch 200 error on validation set: 0.0244, r2 on validation set: 0.4429
+Model -- Epoch 300 error on validation set: 0.0240, r2 on validation set: 0.4513
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4543
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4533
+Model -- Epoch 600 error on validation set: 0.0239, r2 on validation set: 0.4542
+Model -- Epoch 700 error on validation set: 0.0240, r2 on validation set: 0.4516
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4524
+Model -- Epoch 900 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 1000 error on validation set: 0.0240, r2 on validation set: 0.4532
+Model -- Epoch 1100 error on validation set: 0.0240, r2 on validation set: 0.4531
+Model -- Epoch 1200 error on validation set: 0.0238, r2 on validation set: 0.4557
+Model -- Epoch 1300 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Early stopping at epoch 1366. Best epoch was 1065 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 4 new unique and valid molecules.
+========Training set updated. New size: 18165
+Writing results to: <workspace>/Results/1_qed.txt
+--- Starting Optimization Iteration 100/100 ---
+Model -- Epoch 0 error on validation set: 0.0847, r2 on validation set: -0.9329
+Model -- Epoch 100 error on validation set: 0.0259, r2 on validation set: 0.4092
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4386
+Model -- Epoch 300 error on validation set: 0.0242, r2 on validation set: 0.4481
+Model -- Epoch 400 error on validation set: 0.0239, r2 on validation set: 0.4538
+Model -- Epoch 500 error on validation set: 0.0239, r2 on validation set: 0.4534
+Model -- Epoch 600 error on validation set: 0.0240, r2 on validation set: 0.4526
+Model -- Epoch 700 error on validation set: 0.0239, r2 on validation set: 0.4539
+Model -- Epoch 800 error on validation set: 0.0240, r2 on validation set: 0.4528
+Model -- Early stopping at epoch 827. Best epoch was 526 with error 0.0238.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18166
+Writing results to: <workspace>/Results/1_qed.txt
+2026-12-20 17:47:10,648 - INFO - Total Running Time: 139.46 seconds
+
+Optimization finished. Total time: 139.46 seconds
+
+Experiment with seed 1 finished.

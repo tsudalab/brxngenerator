@@ -9,7 +9,7 @@ import torch.nn.functional as F
 import rdkit
 from rdkit.Chem import QED, MolFromSmiles
 import torch.nn as nn
-from torch.utils.data import Dataset, DataLoader
+from torch.utils.data import Dataset
 import numpy as np
 from sklearn.metrics import r2_score
 
@@ -33,13 +33,9 @@ class TorchFM(nn.Module):
         return out
     
     def to_qubo(self):
-        n, k = self.factor_matrix.shape
-        V = self.factor_matrix.detach().numpy()
-        W = self.lin.weight.detach().numpy().flatten()
-        f_E = self.lin.bias.detach().numpy().flatten()
-        q = np.zeros((n + 1, n + 1))
-        q[:-1, :-1] = V @ V.T
-        np.fill_diagonal(q[:-1, :-1], W)
+        # Preserve the public padded matrix and separate intercept.
+        q = np.pad(_build_qubo_matrix(self), ((0, 1), (0, 1)))
+        f_E = self.lin.bias.detach().cpu().numpy().flatten()
         return (q, f_E)
 
 
@@ -56,7 +52,7 @@ def _build_qubo_matrix(model: TorchFM):
     """
     V = model.factor_matrix.detach().cpu().numpy()
     W = model.lin.weight.detach().cpu().numpy().flatten()
-    Q = V @ V.T
+    Q = 0.5 * (V @ V.T)
     np.fill_diagonal(Q, W)
     return Q
 
@@ -67,7 +63,7 @@ def _build_qubo_tensor(model: TorchFM, device=None, dtype=torch.float32):
     device = device or param.device
     V = model.factor_matrix.detach().to(device=device, dtype=dtype)
     W = model.lin.weight.detach().to(device=device, dtype=dtype).flatten()
-    Q = V @ V.T
+    Q = 0.5 * (V @ V.T)
     idx = torch.arange(Q.shape[0], device=device)
     Q = Q.clone()
     Q[idx, idx] = W
@@ -94,6 +90,15 @@ class IsingMachineSolver(BaseQuboSolver):
     def solve(self, model: TorchFM):
         device = self.device or next(model.parameters()).device
         Q = _build_qubo_tensor(model, device=device)
+        return self.solve_matrix(Q)
+
+    def solve_matrix(self, Q):
+        """Maximize a symmetric quadratic objective, including explicit penalties."""
+        device = self.device or Q.device
+        Q = Q.detach().to(device=device, dtype=torch.float32)
+        if Q.ndim != 2 or Q.shape[0] != Q.shape[1] or not Q.shape[0]:
+            raise ValueError("Q must be a nonempty square matrix")
+        Q = (Q + Q.T) * 0.5
         n = Q.shape[0]
         R = self.n_restarts
         # CPU generator keeps the random stream identical across devices (MPS has no Generator)
@@ -189,24 +194,37 @@ class FactorizationMachineSurrogate:
         self.model = TorchFM(self.n_binary, self.k_factors).to(self.device)
 
     def train(self, X_train, y_train, X_test, y_test):
+        os.makedirs(self.cache_dir, exist_ok=True)
         model = self.model
         for param in model.parameters():
             if param.dim() == 1: nn.init.constant_(param, 0)
             else: nn.init.uniform_(param, -self.param_init, self.param_init)
 
-        dataset_train = MolData(X_train, y_train)
-        dataloader_train = DataLoader(dataset=dataset_train, batch_size=self.batch_size, shuffle=True)
-        dataset_valid = MolData(X_test, y_test)
-        dataloader_valid = DataLoader(dataset=dataset_valid, batch_size=self.batch_size, shuffle=False)
+        # Keep the split resident and gather shuffled batches with one tensor index.
+        x, y = X_train.to(self.device), y_train.to(self.device)
+        xt, yt = X_test.to(self.device), y_test.to(self.device)
+        if not len(x) or not len(xt):
+            raise ValueError("Both FM splits must be nonempty")
 
-        optimizer = torch.optim.Adam(model.parameters(), lr=self.lr, weight_decay=self.decay_weight)
+        from .binary_fm import BinaryAdam
+        binary = (x.device.type == "cpu" and bool(((x == 0) | (x == 1)).all())
+                  and bool(((xt == 0) | (xt == 1)).all()))
+        if binary:
+            optimizer = BinaryAdam(model, self.lr, self.decay_weight)
+        else:
+            optimizer = torch.optim.Adam(model.parameters(), lr=self.lr, weight_decay=self.decay_weight)
         criterion = nn.MSELoss()
+        best_state = None
         lowest_error, best_epoch = float('inf'), 0
 
         for epoch in range(self.max_epoch):
             model.train()
-            for batch_x, batch_y in dataloader_train:
-                batch_x, batch_y = batch_x.to(self.device), batch_y.to(self.device)
+            order = torch.randperm(len(x)).to(self.device)
+            for idx in order.split(self.batch_size):
+                batch_x, batch_y = x.index_select(0, idx), y.index_select(0, idx)
+                if binary:
+                    optimizer.update(batch_x, batch_y)
+                    continue
                 optimizer.zero_grad()
                 out = model(batch_x)
                 loss = criterion(out, batch_y)
@@ -215,15 +233,17 @@ class FactorizationMachineSurrogate:
 
             model.eval()
             with torch.no_grad():
-                y_hat_test = torch.cat([model(batch_x.to(self.device)) for batch_x, _ in dataloader_valid])
-                epoch_error = criterion(y_test.to(self.device), y_hat_test).item()
-                r2_test = r2_score(y_test.cpu().numpy(), y_hat_test.cpu().numpy())
+                predict = optimizer.predict if binary else model
+                y_hat_test = torch.cat([predict(batch) for batch in xt.split(self.batch_size)])
+                epoch_error = criterion(yt, y_hat_test).item()
                 if epoch % 100 == 0:
+                    r2_test = r2_score(y_test.cpu().numpy(), y_hat_test.cpu().numpy()) if len(y_test) > 1 else float("nan")
                     print(f"Model -- Epoch {epoch} error on validation set: {epoch_error:.4f}, r2 on validation set: {r2_test:.4f}")
 
                 if epoch_error < lowest_error:
                     model_path = os.path.join(self.cache_dir, f"fm_model-{self.prop}-{self.client}-dim{self.n_binary}-seed{self.random_seed}")
-                    torch.save(model.state_dict(), model_path)
+                    best_state = (optimizer.state_dict() if binary else
+                                  {key: value.detach().clone() for key, value in model.state_dict().items()})
                     lowest_error = epoch_error
                     best_epoch = epoch
 
@@ -231,8 +251,10 @@ class FactorizationMachineSurrogate:
                     print(f"Model -- Early stopping at epoch {epoch}. Best epoch was {best_epoch} with error {lowest_error:.4f}.")
                     break
 
-        best_model_path = os.path.join(self.cache_dir, f"fm_model-{self.prop}-{self.client}-dim{self.n_binary}-seed{self.random_seed}")
-        self.model.load_state_dict(torch.load(best_model_path))
+        if best_state is None:
+            raise RuntimeError("No finite validation loss during FM training")
+        torch.save(best_state, model_path)
+        self.model.load_state_dict(best_state)
         print("Best torchfm model loaded.")
 
 
@@ -292,7 +314,7 @@ class MoleculeOptimizer:
         avg_score = torch.tensor([[np.mean(scores)]], dtype=torch.float32, device=self.device)
         
         self.X_train = torch.cat([self.X_train, binary_new], dim=0)
-        self.y_train = torch.cat([self.y_train, -avg_score], dim=0) # Use negative score for maximization
+        self.y_train = torch.cat([self.y_train, avg_score], dim=0)
         print('========Training set updated. New size:', self.X_train.shape[0])
 
         self.write_results(new_smiles, new_rxn_strs, scores)
@@ -320,7 +342,7 @@ class MoleculeOptimizer:
         print("Writing results to:", filename)
         with open(filename, "a") as writer:
             for i in range(len(smiles)):
-                line = f"{smiles[i]} {rxns[i]} {-scores[i]}" # Store negative score
+                line = f"{smiles[i]} {rxns[i]} {scores[i]}"
                 writer.write(line + "\n")
 
     def decode_many_times(self, latent_half):
@@ -335,6 +357,21 @@ class MoleculeOptimizer:
         if ecc_codec is not None and latent_feat.numel() != binary_size:
             latent_feat = ecc_codec.encode(latent_feat.unsqueeze(0)).reshape(-1).long()
 
+        if (latent_feat.device.type == "cpu" and latent_feat.numel() == binary_size
+                and os.getenv("BRXN_SERIAL_DECODE") != "1"):
+            from ..models.decoders.parallel_decode import decode_candidates
+            # Small FM batches favour a single CPU thread, whereas the large
+            # decoder projections benefit from several. Restore caller settings.
+            previous = torch.get_num_threads()
+            threads = int(os.getenv("BRXN_DECODE_THREADS", previous))
+            if threads == previous:
+                return decode_candidates(self.bvae_model, latent_feat)
+            try:
+                torch.set_num_threads(threads)
+                return decode_candidates(self.bvae_model, latent_feat)
+            finally:
+                torch.set_num_threads(previous)
+
         total_bits = 2 * binary_size  # fragment-tree bits + reaction-tree bits
         n_pad = total_bits - latent_feat.numel()
 
@@ -343,6 +380,8 @@ class MoleculeOptimizer:
                 if len(product_list) > 5: break
 
                 pad = torch.randint(0, 2, (1, n_pad), device=self.device).long()
+                if ecc_codec is not None:
+                    pad = ecc_codec.encode(pad[:, :ecc_codec.get_info_size(n_pad)])
                 latent_full = torch.cat([latent_feat.unsqueeze(0), pad], dim=1)  # (1, 2*binary_size)
 
                 binary = F.one_hot(latent_full, num_classes=2).float().view(1, -1)
@@ -385,6 +424,8 @@ def extract_latent_info_bits(latent_tensor, ecc_codec=None):
 
 def prepare_dataset(model, data_pairs, latent_size, metric, logp_paths, ecc_type='none', ecc_R=3):
     print("Preparing dataset. Number of samples:", len(data_pairs))
+    if len(data_pairs) < 2:
+        raise ValueError("At least two routes are required for the FM split")
     latent_list, score_list = [], []
     
     # [ECC] Initialize ECC codec for latent processing
@@ -426,7 +467,7 @@ def prepare_dataset(model, data_pairs, latent_size, metric, logp_paths, ecc_type
     train_idx, test_idx = permutation[:int(0.9 * n)], permutation[int(0.9 * n):]
     
     X_train, X_test = latents[train_idx, :], latents[test_idx, :]
-    y_train, y_test = -scores[train_idx], -scores[test_idx] # Maximize score = Minimize -score
+    y_train, y_test = scores[train_idx], scores[test_idx]
     
     print(f"Dataset prepared. Shapes: X_train={X_train.shape}, y_train={y_train.shape}, X_test={X_test.shape}, y_test={y_test.shape}")
     return X_train, y_train, X_test, y_test

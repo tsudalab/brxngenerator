@@ -10,7 +10,7 @@ from .nnutils import *
 
 
 
-ELEM_LIST = ['C', 'N', 'O', 'S' 'F', 'Si', 'P', 'Cl', 'Br', 'Mg', 'Na', 'Ca', 'Fe', 'Al', 'I', 'B', 'K', 'Se', 'Zn', 'H', 'Cu', 'Mn', 'unknown']
+ELEM_LIST = ['C', 'N', 'O', 'S', 'F', 'Si', 'P', 'Cl', 'Br', 'Mg', 'Na', 'Ca', 'Fe', 'Al', 'I', 'B', 'K', 'Se', 'Zn', 'H', 'Cu', 'Mn', 'unknown']
 BTYPE_LIST = [Chem.rdchem.BondType.SINGLE, Chem.rdchem.BondType.DOUBLE,Chem.rdchem.BondType.TRIPLE,Chem.rdchem.BondType.AROMATIC]
 ATOM_DIM = len(ELEM_LIST) + 6 + 5 + 4 + 1
 BOND_DIM = 5 + 6
@@ -130,13 +130,26 @@ class MPN(nn.Module):
 		# every CPU->device copy costs ~0.2-0.5 ms).
 		self._graph_cache = {}
 
+	def _load_from_state_dict(self, state_dict, prefix, *args, **kwargs):
+		# Legacy features had an unused "SF" column. Both atoms used unknown.
+		for name, layer in (("W_i", self.W_i), ("W_o", self.W_o)):
+			key = prefix + name + ".weight"
+			w = state_dict.get(key)
+			if w is not None and w.shape == (layer.out_features, layer.in_features - 1):
+				unknown = ELEM_LIST.index("unknown") - 1
+				sf = w[:, unknown:unknown + 1]
+				state_dict[key] = torch.cat((w[:, :3], sf, sf, w[:, 4:]), dim=1)
+		super()._load_from_state_dict(state_dict, prefix, *args, **kwargs)
+
 	def _cached_graph(self, mol_batch):
 		key = tuple(mol_batch)
 		cached = self._graph_cache.get(key)
 		if cached is None:
 			fatoms, fbonds, agraph, bgraph, scope = mol2graph(mol_batch)
 			cached = (create_var(fatoms), create_var(fbonds), create_var(agraph), create_var(bgraph), scope)
-			if len(self._graph_cache) < 20000:
+			# Shuffled training batches rarely repeat. Retaining their device
+			# tensors for every epoch can exhaust GPU memory on full runs.
+			if len(key) == 1 and len(self._graph_cache) < 20000:
 				self._graph_cache[key] = cached
 		return cached
 

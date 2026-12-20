@@ -124,6 +124,8 @@ class bFTRXNVAE(nn.Module):
 		self.n_class = 2
 		# Each part (fragment tree / reaction tree) has latent_size // 2 binary bits.
 		# FT_mean / RXN_mean output 2 logits per bit (= latent_size numbers).
+		if latent_size <= 0 or latent_size % 2:
+			raise ValueError("latent_size must be positive and even")
 		self.binary_size = latent_size // 2
 		self.device = device
 		
@@ -231,7 +233,7 @@ class bFTRXNVAE(nn.Module):
 	def gumbel_sample(self, shape):
 		# 直接在目标设备上生成噪声，避免跨设备传输
 		device = next(self.parameters()).device  # 获取模型当前设备
-		u = torch.rand(shape).to(device)  # 在 GPU 上生成均匀分布
+		u = torch.rand(shape, device=device)  # 在 GPU 上生成均匀分布
 		gumbel = -torch.log(-torch.log(u + 1e-20) + 1e-20)  # Gumbel 噪声
 		return gumbel
 
@@ -243,6 +245,13 @@ class bFTRXNVAE(nn.Module):
 
 		encoder_outputs, root_vecs = self.fragment_encoder(ft_trees)
 		root_vecs_rxn = self.rxn_encoder(rxn_trees)
+		ft, rxn, kl, consistency = self.sample_latents(root_vecs, root_vecs_rxn, temp)
+		fragment_losses = self.fragment_decoder(ft_trees, ft)
+		reaction_losses = self.rxn_decoder(rxn_trees, rxn, encoder_outputs)
+		return self.combine_losses(fragment_losses, reaction_losses, kl, consistency, beta)
+
+	def sample_latents(self, root_vecs, root_vecs_rxn, temp):
+		batch_size = len(root_vecs)
 		ft_mean = self.FT_mean(root_vecs)
 		rxn_mean = self.RXN_mean(root_vecs_rxn)
 		# One Gumbel-softmax over the 2 classes of each latent bit:
@@ -255,26 +264,19 @@ class bFTRXNVAE(nn.Module):
 		g_ft_vecs, ft_kl = self.gumbel_softmax(q_ft, log_ft, temp)
 		g_rxn_vecs, rxn_kl = self.gumbel_softmax(q_rxn, log_rxn, temp)
 
-		# [ECC] Code consistency regularisation on the sampled bits
 		ecc_consistency_loss = 0.0
 		if self.ecc_codec is not None:
-			g_ft_binary = torch.argmax(g_ft_vecs.view(batch_size, self.binary_size, self.n_class), dim=-1).float()
-			ft_encoded = self.ecc_codec.encode(self.ecc_codec.decode(g_ft_binary))
-			ecc_consistency_loss += F.mse_loss(g_ft_binary, ft_encoded)
-
-			g_rxn_binary = torch.argmax(g_rxn_vecs.view(batch_size, self.binary_size, self.n_class), dim=-1).float()
-			rxn_encoded = self.ecc_codec.encode(self.ecc_codec.decode(g_rxn_binary))
-			ecc_consistency_loss += F.mse_loss(g_rxn_binary, rxn_encoded)
-
-			g_ft_vecs = F.one_hot(ft_encoded.long(), num_classes=self.n_class).float().view(batch_size, self.binary_size * self.n_class)
-			g_rxn_vecs = F.one_hot(rxn_encoded.long(), num_classes=self.n_class).float().view(batch_size, self.binary_size * self.n_class)
+			g_ft_vecs, ft_loss = self._project_ecc(g_ft_vecs)
+			g_rxn_vecs, rxn_loss = self._project_ecc(g_rxn_vecs)
+			ecc_consistency_loss = ft_loss + rxn_loss
 
 		kl_loss = ft_kl + rxn_kl
 
-		# g_ft_vecs / g_rxn_vecs have shape (batch, latent_size): the decoder input size
-		pred_loss, stop_loss, pred_acc, stop_acc = self.fragment_decoder(ft_trees, g_ft_vecs)
-		molecule_distance_loss, template_loss, molecule_label_loss, template_acc, label_acc = self.rxn_decoder(rxn_trees, g_rxn_vecs, encoder_outputs)
-		
+		return g_ft_vecs, g_rxn_vecs, kl_loss, ecc_consistency_loss
+
+	def combine_losses(self, fragment_losses, reaction_losses, kl_loss, ecc_consistency_loss, beta):
+		pred_loss, stop_loss, pred_acc, stop_acc = fragment_losses
+		molecule_distance_loss, template_loss, molecule_label_loss, template_acc, label_acc = reaction_losses
 		rxn_decoding_loss = template_loss  + molecule_label_loss# + molecule_distance_loss
 		fragment_decoding_loss = pred_loss + stop_loss
 		
@@ -284,6 +286,14 @@ class bFTRXNVAE(nn.Module):
 
 		return total_loss, pred_loss, stop_loss, template_loss, molecule_label_loss, pred_acc, stop_acc, template_acc, label_acc, kl_loss, molecule_distance_loss
 	
+	def _project_ecc(self, samples):
+		# Straight-through estimator: hard majority vote forward, soft gradients backward.
+		pairs = samples.reshape(-1, self.binary_size, self.n_class)
+		bits = pairs.argmax(dim=-1).float()
+		code = self.ecc_codec.encode(self.ecc_codec.decode(bits))
+		hard = F.one_hot(code.long(), self.n_class).to(samples.dtype).reshape_as(samples)
+		return hard + (samples - samples.detach()), F.mse_loss(pairs[..., 1].float(), code)
+
 	def encode_posteriors(self, ftrxn_tree_batch):
 		"""
 		Encode batch and return posterior probabilities for latent metrics.

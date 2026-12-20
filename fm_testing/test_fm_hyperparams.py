@@ -8,27 +8,26 @@ from trained VAE models to find optimal settings for different target metrics.
 
 import torch
 import numpy as np
-import pandas as pd
 import os
 import sys
 import json
 from pathlib import Path
 from itertools import product
 from sklearn.metrics import r2_score, mean_squared_error
-import matplotlib.pyplot as plt
-import seaborn as sns
 from tqdm import tqdm
 
 # Add parent directory to path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from brxngenerator.core.binary_vae_utils import FactorizationMachineSurrogate, prepare_dataset
-from rxnft_vae.vae import bFTRXNVAE
+from brxngenerator.core.vae import bFTRXNVAE
+from brxngenerator.utils import core as config
+from mainstream import load_routes
 
 class FMHyperparamTester:
     def __init__(self, 
                  vae_model_path,
                  data_pairs_path=None, 
-                 device='cpu',
+                 device=None,
                  output_dir='./fm_testing/hyperparams_results'):
         """
         Initialize FM hyperparameter tester
@@ -41,7 +40,7 @@ class FMHyperparamTester:
         """
         self.vae_model_path = vae_model_path
         self.data_pairs_path = data_pairs_path
-        self.device = device
+        self.device = device or config.DEVICE
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
         
@@ -53,129 +52,31 @@ class FMHyperparamTester:
         """Load trained VAE model"""
         print(f"Loading VAE model from: {self.vae_model_path}")
         
-        # Load model state
-        checkpoint = torch.load(self.vae_model_path, map_location=self.device)
-        
-        # Extract model parameters from checkpoint
-        if 'model_state_dict' in checkpoint:
-            model_state = checkpoint['model_state_dict']
-        else:
-            model_state = checkpoint
-            
-        # Initialize VAE model (you may need to adjust these parameters based on your model)
-        vae_model = bFTRXNVAE(
-            device=self.device,
-            hidden_size=200,  # Adjust based on your model
-            latent_size=100,  # Adjust based on your model  
-            depth=2,          # Adjust based on your model
-            beta=1.0
-        )
-        
-        vae_model.load_state_dict(model_state)
-        vae_model.eval()
-        
-        print(f"✓ VAE model loaded successfully")
-        return vae_model
-        
+        checkpoint = torch.load(self.vae_model_path, map_location=self.device, weights_only=True)
+        weights = checkpoint.get("model_state_dict", checkpoint)
+        fragments, reactants, templates, self.pairs = load_routes(self.data_pairs_path or config.DATA_FILENAME)
+        latent, hidden = weights["FT_mean.weight"].shape
+        model = bFTRXNVAE(fragments, reactants, templates, hidden, latent,
+                          config.DEPTH, self.device).to(self.device)
+        model.load_state_dict(weights)
+        return model.eval()
+
     def load_molecular_data(self, subset_size=None):
-        """Load molecular data pairs for testing"""
-        if self.data_pairs_path:
-            # Load custom data pairs
-            print(f"Loading molecular data from: {self.data_pairs_path}")
-            # Implement your data loading logic here
-            raise NotImplementedError("Custom data loading not implemented yet")
-        else:
-            # Use default data from brxngenerator
-            print("Loading default molecular data...")
-            try:
-                from brxngenerator.core.data_loader import get_data_pairs
-                data_pairs = get_data_pairs()
-                
-                if subset_size and len(data_pairs) > subset_size:
-                    # Use random subset for faster testing
-                    np.random.seed(42)
-                    indices = np.random.choice(len(data_pairs), subset_size, replace=False)
-                    data_pairs = [data_pairs[i] for i in indices]
-                    
-                print(f"✓ Loaded {len(data_pairs)} molecular data pairs")
-                return data_pairs
-                
-            except ImportError:
-                print("⚠️  Default data loader not available, generating synthetic molecular-like data")
-                return self.generate_synthetic_molecular_data(subset_size or 1000)
-    
-    def generate_synthetic_molecular_data(self, n_samples=1000):
-        """Generate synthetic data that mimics molecular latent vectors"""
-        print(f"Generating {n_samples} synthetic molecular-like samples...")
-        
-        # This is a placeholder - in real usage, you'd load actual molecular data
-        # For testing purposes, we'll create data that has similar properties to real molecules
-        latent_size = self.vae_model.latent_size
-        
-        # Generate synthetic latent vectors
-        synthetic_latents = []
-        synthetic_qed_scores = []
-        synthetic_logp_scores = []
-        
-        for _ in range(n_samples):
-            # Generate latent vector with molecular-like properties
-            latent = np.random.binomial(1, 0.3, size=latent_size).astype(np.float32)
-            
-            # Generate realistic QED scores (0-1, higher is better)
-            qed_score = np.random.beta(2, 3)  # Skewed towards lower values like real QED
-            
-            # Generate realistic logP scores (typically -3 to 7)
-            logp_score = np.random.normal(2.0, 1.5)
-            
-            synthetic_latents.append(latent)
-            synthetic_qed_scores.append(qed_score)
-            synthetic_logp_scores.append(logp_score)
-        
-        return {
-            'latents': np.array(synthetic_latents),
-            'qed_scores': np.array(synthetic_qed_scores),
-            'logp_scores': np.array(synthetic_logp_scores)
-        }
-    
+        if subset_size and subset_size < len(self.pairs):
+            indices = np.random.default_rng(42).choice(len(self.pairs), subset_size, replace=False)
+            return [self.pairs[i] for i in indices]
+        return self.pairs
+
     def prepare_fm_dataset(self, data_pairs, metric='qed', ecc_type='none', ecc_R=3):
         """Prepare dataset for FM training using the VAE model"""
         print(f"Preparing FM dataset for metric: {metric}")
         
-        if isinstance(data_pairs, dict):  # Synthetic data
-            latents = torch.FloatTensor(data_pairs['latents'])
-            if metric == 'qed':
-                scores = data_pairs['qed_scores'].reshape(-1, 1)
-            elif metric == 'logp':
-                scores = data_pairs['logp_scores'].reshape(-1, 1)
-            else:
-                raise ValueError(f"Unknown metric: {metric}")
-                
-            # Use first half of latent vector as per original logic
-            half_latents = latents[:, :latents.shape[1] // 2]
-            
-            latents_np = half_latents.detach().cpu().numpy()
-            n = latents_np.shape[0]
-            
-            # Train/test split
-            permutation = np.random.permutation(n)
-            train_idx, test_idx = permutation[:int(0.9 * n)], permutation[int(0.9 * n):]
-            
-            X_train, X_test = latents_np[train_idx, :], latents_np[test_idx, :]
-            y_train, y_test = -scores[train_idx], -scores[test_idx]  # Negative for maximization
-            
-        else:  # Real molecular data pairs
-            # Use the prepare_dataset function from binary_vae_utils
-            logp_paths = {}  # You'd need to provide actual logp paths for logp metric
-            X_train, y_train, X_test, y_test = prepare_dataset(
-                model=self.vae_model,
-                data_pairs=data_pairs,
-                latent_size=self.vae_model.latent_size,
-                metric=metric,
-                logp_paths=logp_paths,
-                ecc_type=ecc_type,
-                ecc_R=ecc_R
-            )
-        
+        paths = dict(logP=config.LOGP_VALUES_PATH, SA=config.SA_SCORES_PATH,
+                     cycle=config.CYCLE_SCORES_PATH)
+        X_train, y_train, X_test, y_test = prepare_dataset(
+            self.vae_model, data_pairs, self.vae_model.latent_size, metric, paths,
+            ecc_type=ecc_type, ecc_R=ecc_R)
+
         print(f"Dataset prepared: X_train={X_train.shape}, y_train={y_train.shape}")
         return X_train, y_train, X_test, y_test
     
@@ -184,6 +85,7 @@ class FMHyperparamTester:
                                       max_epoch, patience, param_init, metric, seed=42):
         """Test a single hyperparameter combination"""
         
+        torch.manual_seed(seed)
         # Convert to tensors
         X_train_tensor = torch.FloatTensor(X_train)
         y_train_tensor = torch.FloatTensor(y_train)
@@ -215,8 +117,8 @@ class FMHyperparamTester:
             model = fm_surrogate.model
             model.eval()
             with torch.no_grad():
-                y_pred_train = model(X_train_tensor).cpu().numpy()
-                y_pred_test = model(X_test_tensor).cpu().numpy()
+                y_pred_train = model(X_train_tensor.to(self.device)).cpu().numpy()
+                y_pred_test = model(X_test_tensor.to(self.device)).cpu().numpy()
             
             # Calculate metrics
             train_mse = mean_squared_error(y_train, y_pred_train)
@@ -261,6 +163,8 @@ class FMHyperparamTester:
         print(f"Dataset Size: {subset_size}")
         print(f"Random Seeds: {n_seeds}")
         
+        import pandas as pd
+
         # Define hyperparameter grid
         hyperparams = {
             'k_factors': [10, 20, 40],
@@ -365,6 +269,7 @@ class FMHyperparamTester:
                 
                 summary_stats.append(stats)
         
+        import pandas as pd
         summary_df = pd.DataFrame(summary_stats)
         
         # Rank by test R² performance
@@ -377,6 +282,8 @@ class FMHyperparamTester:
         """Create visualization plots for hyperparameter analysis"""
         
         # Set style
+        import matplotlib.pyplot as plt
+        import seaborn as sns
         plt.style.use('default')
         sns.set_palette("husl")
         
@@ -484,8 +391,8 @@ def main():
     """Main function to run FM hyperparameter testing"""
     
     # Configuration
-    vae_model_path = "/Users/guanjiezou/CliecyPro/brxngenerator-2/weights/compare_baseline/best_model.pt"
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    vae_model_path = config.WEIGHTS_SAVE_PATH
+    device = config.DEVICE
     
     print(f"Using device: {device}")
     

@@ -1,0 +1,1027 @@
+[Warning] Visualization dependencies not available. Some plotting functions will be disabled.
+cuda is  True
+loading data.....
+size of reactant dic: 9766
+size of template dic: 5567
+size of fgm_trees: 20080
+size of rxn_trees: 20080
+size of fragment dic: 271
+device: cuda:0
+hidden size: 100 latent_size: 100 batch size: 1000 depth: 2
+beta: 1.0 lr: 0.001
+[ECC] VAE without ECC: binary_size=50
+size of data pairs: 20080
+training size: 19080
+valid size: 1000
+[GPU] Training on cuda:0 with CUDNN benchmark enabled
+<workspace>/final/../trainvae.py:98: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler() if device.type == 'cuda' else None
+Preparation seconds 68.442
+
+Training Epochs:   0%|          | 0/100 [00:00<?, ?epoch/s]<workspace>/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+Training Epochs:   0%|          | 0/100 [00:01<?, ?epoch/s, val_loss=79.1689, patience=0/10]---> pred loss: 83.59083251953125 pred acc: tensor(0.2191)
+---> stop loss: 21.200663757324218 stop acc: tensor(0.6524)
+---> template loss: 8.149605560302735 tempalte acc: 0.00800275281071663
+---> molecule label loss: 7.822516632080078 molecule acc: 0.2845001220703125
+---> kl loss: 0.2573321580886841
+---> reconstruction loss: 120.76356168679357
+Best model updated at epoch 0, val_loss = 79.168922
+Epoch 0 seconds 2.0062 validation 79.168922
+
+Training Epochs:   1%|          | 1/100 [00:02<03:19,  2.01s/epoch, val_loss=79.1689, patience=0/10]
+Training Epochs:   1%|          | 1/100 [00:02<03:19,  2.01s/epoch, val_loss=70.5358, patience=0/10]---> pred loss: 51.12563781738281 pred acc: tensor(0.2912)
+---> stop loss: 14.602793884277343 stop acc: tensor(0.8169)
+---> template loss: 7.4762321472167965 tempalte acc: 0.024896642565727232
+---> molecule label loss: 5.798043823242187 molecule acc: 0.3825561285018921
+---> kl loss: 0.6843853950500488
+---> reconstruction loss: 79.00237028246403
+Best model updated at epoch 1, val_loss = 70.535835
+Epoch 1 seconds 0.7803 validation 70.535835
+
+Training Epochs:   2%|▏         | 2/100 [00:02<02:06,  1.29s/epoch, val_loss=70.5358, patience=0/10]
+Training Epochs:   2%|▏         | 2/100 [00:03<02:06,  1.29s/epoch, val_loss=65.5572, patience=0/10]---> pred loss: 46.57996826171875 pred acc: tensor(0.3257)
+---> stop loss: 11.97989273071289 stop acc: tensor(0.8517)
+---> template loss: 7.208538818359375 tempalte acc: 0.032720109820365904
+---> molecule label loss: 5.583234786987305 molecule acc: 0.3838214635848999
+---> kl loss: 0.6926506519317627
+---> reconstruction loss: 71.35131361417055
+Best model updated at epoch 2, val_loss = 65.557159
+Epoch 2 seconds 0.7789 validation 65.557159
+
+Training Epochs:   3%|▎         | 3/100 [00:03<01:42,  1.06s/epoch, val_loss=65.5572, patience=0/10]
+Training Epochs:   3%|▎         | 3/100 [00:04<01:42,  1.06s/epoch, val_loss=61.5122, patience=0/10]---> pred loss: 42.94920349121094 pred acc: tensor(0.3499)
+---> stop loss: 10.194720458984374 stop acc: tensor(0.8780)
+---> template loss: 6.810219573974609 tempalte acc: 0.05087452530860901
+---> molecule label loss: 5.513284301757812 molecule acc: 0.38297922611236573
+---> kl loss: 0.6977447986602783
+---> reconstruction loss: 65.46708033382654
+Best model updated at epoch 3, val_loss = 61.512154
+Epoch 3 seconds 0.7999 validation 61.512154
+
+Training Epochs:   4%|▍         | 4/100 [00:04<01:31,  1.05epoch/s, val_loss=61.5122, patience=0/10]
+Training Epochs:   4%|▍         | 4/100 [00:05<01:31,  1.05epoch/s, val_loss=57.8756, patience=0/10]---> pred loss: 39.75033264160156 pred acc: tensor(0.3797)
+---> stop loss: 8.905974578857421 stop acc: tensor(0.8953)
+---> template loss: 6.324031829833984 tempalte acc: 0.08041781783103943
+---> molecule label loss: 5.406203079223633 molecule acc: 0.3821937084197998
+---> kl loss: 0.7515640258789062
+---> reconstruction loss: 60.38619064674378
+Best model updated at epoch 4, val_loss = 57.875610
+Epoch 4 seconds 0.8015 validation 57.875610
+
+Training Epochs:   5%|▌         | 5/100 [00:05<01:25,  1.11epoch/s, val_loss=57.8756, patience=0/10]
+Training Epochs:   5%|▌         | 5/100 [00:05<01:25,  1.11epoch/s, val_loss=54.9299, patience=0/10]---> pred loss: 36.70344848632813 pred acc: tensor(0.4292)
+---> stop loss: 8.056574249267578 stop acc: tensor(0.9050)
+---> template loss: 5.829182052612305 tempalte acc: 0.11410256624221801
+---> molecule label loss: 5.275336456298828 molecule acc: 0.38277039527893064
+---> kl loss: 0.8093711853027343
+---> reconstruction loss: 55.864160071525575
+Best model updated at epoch 5, val_loss = 54.929890
+Epoch 5 seconds 0.7899 validation 54.929890
+
+Training Epochs:   6%|▌         | 6/100 [00:05<01:21,  1.16epoch/s, val_loss=54.9299, patience=0/10]
+Training Epochs:   6%|▌         | 6/100 [00:06<01:21,  1.16epoch/s, val_loss=52.6623, patience=0/10]---> pred loss: 34.242706298828125 pred acc: tensor(0.4753)
+---> stop loss: 7.512622833251953 stop acc: tensor(0.9114)
+---> template loss: 5.358084106445313 tempalte acc: 0.14780548810958863
+---> molecule label loss: 5.132900238037109 molecule acc: 0.382871150970459
+---> kl loss: 0.8414762496948243
+---> reconstruction loss: 52.24592175959587
+Best model updated at epoch 6, val_loss = 52.662334
+Epoch 6 seconds 0.8058 validation 52.662334
+
+Training Epochs:   7%|▋         | 7/100 [00:06<01:18,  1.19epoch/s, val_loss=52.6623, patience=0/10]
+Training Epochs:   7%|▋         | 7/100 [00:07<01:18,  1.19epoch/s, val_loss=50.9312, patience=0/10]---> pred loss: 32.38545532226563 pred acc: tensor(0.5088)
+---> stop loss: 7.064889526367187 stop acc: tensor(0.9173)
+---> template loss: 4.978647994995117 tempalte acc: 0.17787272930145265
+---> molecule label loss: 4.9744720458984375 molecule acc: 0.3831905126571655
+---> kl loss: 0.8570907592773438
+---> reconstruction loss: 49.403055513229376
+Best model updated at epoch 7, val_loss = 50.931187
+Epoch 7 seconds 0.7656 validation 50.931187
+
+Training Epochs:   8%|▊         | 8/100 [00:07<01:15,  1.22epoch/s, val_loss=50.9312, patience=0/10]
+Training Epochs:   8%|▊         | 8/100 [00:08<01:15,  1.22epoch/s, val_loss=49.2125, patience=0/10]---> pred loss: 30.756045532226562 pred acc: tensor(0.5311)
+---> stop loss: 6.745503234863281 stop acc: tensor(0.9206)
+---> template loss: 4.641708755493164 tempalte acc: 0.2152885913848877
+---> molecule label loss: 4.826092529296875 molecule acc: 0.3832093715667725
+---> kl loss: 0.861754035949707
+---> reconstruction loss: 46.96894135411262
+Best model updated at epoch 8, val_loss = 49.212463
+Epoch 8 seconds 0.7777 validation 49.212463
+
+Training Epochs:   9%|▉         | 9/100 [00:08<01:13,  1.24epoch/s, val_loss=49.2125, patience=0/10]
+Training Epochs:   9%|▉         | 9/100 [00:09<01:13,  1.24epoch/s, val_loss=48.0665, patience=0/10]---> pred loss: 29.524148559570314 pred acc: tensor(0.5509)
+---> stop loss: 6.408366394042969 stop acc: tensor(0.9248)
+---> template loss: 4.2883953094482425 tempalte acc: 0.25392842292785645
+---> molecule label loss: 4.667826080322266 molecule acc: 0.38527843952178953
+---> kl loss: 0.8790065765380859
+---> reconstruction loss: 44.888318093547824
+Best model updated at epoch 9, val_loss = 48.066536
+Epoch 9 seconds 0.7638 validation 48.066536
+
+Training Epochs:  10%|█         | 10/100 [00:09<01:11,  1.26epoch/s, val_loss=48.0665, patience=0/10]
+Training Epochs:  10%|█         | 10/100 [00:09<01:11,  1.26epoch/s, val_loss=47.0875, patience=0/10]---> pred loss: 28.51783142089844 pred acc: tensor(0.5667)
+---> stop loss: 6.137791442871094 stop acc: tensor(0.9290)
+---> template loss: 4.019551849365234 tempalte acc: 0.28787732124328613
+---> molecule label loss: 4.505943679809571 molecule acc: 0.38899030685424807
+---> kl loss: 0.9015281677246094
+---> reconstruction loss: 43.180689179649356
+Best model updated at epoch 10, val_loss = 47.087524
+Epoch 10 seconds 0.7630 validation 47.087524
+
+Training Epochs:  11%|█         | 11/100 [00:09<01:09,  1.28epoch/s, val_loss=47.0875, patience=0/10]
+Training Epochs:  11%|█         | 11/100 [00:10<01:09,  1.28epoch/s, val_loss=46.3089, patience=0/10]---> pred loss: 27.563623046875 pred acc: tensor(0.5792)
+---> stop loss: 5.912300109863281 stop acc: tensor(0.9307)
+---> template loss: 3.8237636566162108 tempalte acc: 0.30675134658813474
+---> molecule label loss: 4.3656047821044925 molecule acc: 0.392263388633728
+---> kl loss: 0.9181340217590332
+---> reconstruction loss: 41.66485837656498
+Best model updated at epoch 11, val_loss = 46.308918
+Epoch 11 seconds 0.7844 validation 46.308918
+
+Training Epochs:  12%|█▏        | 12/100 [00:10<01:08,  1.28epoch/s, val_loss=46.3089, patience=0/10]
+Training Epochs:  12%|█▏        | 12/100 [00:11<01:08,  1.28epoch/s, val_loss=45.6253, patience=0/10]---> pred loss: 26.834536743164062 pred acc: tensor(0.5906)
+---> stop loss: 5.745182037353516 stop acc: tensor(0.9327)
+---> template loss: 3.60217170715332 tempalte acc: 0.33715598583221434
+---> molecule label loss: 4.175259399414062 molecule acc: 0.400197696685791
+---> kl loss: 0.9399094581604004
+---> reconstruction loss: 40.356703294587135
+Best model updated at epoch 12, val_loss = 45.625252
+Epoch 12 seconds 0.7682 validation 45.625252
+
+Training Epochs:  13%|█▎        | 13/100 [00:11<01:07,  1.28epoch/s, val_loss=45.6253, patience=0/10]
+Training Epochs:  13%|█▎        | 13/100 [00:12<01:07,  1.28epoch/s, val_loss=44.8359, patience=0/10]---> pred loss: 26.192071533203126 pred acc: tensor(0.6000)
+---> stop loss: 5.540743255615235 stop acc: tensor(0.9356)
+---> template loss: 3.4078861236572267 tempalte acc: 0.3639502048492432
+---> molecule label loss: 4.030374908447266 molecule acc: 0.403976583480835
+---> kl loss: 0.9591553688049317
+---> reconstruction loss: 39.17062246815205
+Best model updated at epoch 13, val_loss = 44.835938
+Epoch 13 seconds 0.7683 validation 44.835938
+
+Training Epochs:  14%|█▍        | 14/100 [00:12<01:06,  1.29epoch/s, val_loss=44.8359, patience=0/10]
+Training Epochs:  14%|█▍        | 14/100 [00:12<01:06,  1.29epoch/s, val_loss=44.3253, patience=0/10]---> pred loss: 25.550633239746094 pred acc: tensor(0.6101)
+---> stop loss: 5.395932006835937 stop acc: tensor(0.9374)
+---> template loss: 3.2195919036865233 tempalte acc: 0.3934443712234497
+---> molecule label loss: 3.8730934143066404 molecule acc: 0.4108152389526367
+---> kl loss: 0.9752379417419433
+---> reconstruction loss: 38.038786281638146
+Best model updated at epoch 14, val_loss = 44.325256
+Epoch 14 seconds 0.7685 validation 44.325256
+
+Training Epochs:  15%|█▌        | 15/100 [00:12<01:05,  1.29epoch/s, val_loss=44.3253, patience=0/10]
+Training Epochs:  15%|█▌        | 15/100 [00:13<01:05,  1.29epoch/s, val_loss=43.7863, patience=0/10]---> pred loss: 25.124061584472656 pred acc: tensor(0.6176)
+---> stop loss: 5.305384826660156 stop acc: tensor(0.9390)
+---> template loss: 3.114162063598633 tempalte acc: 0.4072579383850098
+---> molecule label loss: 3.7712940216064452 molecule acc: 0.41486415863037107
+---> kl loss: 0.9828683853149414
+---> reconstruction loss: 37.31444104710579
+Best model updated at epoch 15, val_loss = 43.786304
+Epoch 15 seconds 0.7657 validation 43.786304
+
+Training Epochs:  16%|█▌        | 16/100 [00:13<01:04,  1.30epoch/s, val_loss=43.7863, patience=0/10]
+Training Epochs:  16%|█▌        | 16/100 [00:14<01:04,  1.30epoch/s, val_loss=43.8934, patience=0/10]---> pred loss: 24.539413452148438 pred acc: tensor(0.6252)
+---> stop loss: 5.203413391113282 stop acc: tensor(0.9396)
+---> template loss: 2.977522277832031 tempalte acc: 0.4303563117980957
+---> molecule label loss: 3.6468162536621094 molecule acc: 0.4227283000946045
+---> kl loss: 0.9952452659606934
+---> reconstruction loss: 36.366699928679466
+No improvement for 1/10 epochs
+Epoch 16 seconds 0.7546 validation 43.893410
+
+Training Epochs:  17%|█▋        | 17/100 [00:14<01:03,  1.30epoch/s, val_loss=43.8934, patience=0/10]
+Training Epochs:  17%|█▋        | 17/100 [00:15<01:03,  1.30epoch/s, val_loss=42.8259, patience=1/10]---> pred loss: 24.05345458984375 pred acc: tensor(0.6322)
+---> stop loss: 5.1722572326660154 stop acc: tensor(0.9394)
+---> template loss: 2.8108541488647463 tempalte acc: 0.455659008026123
+---> molecule label loss: 3.5188465118408203 molecule acc: 0.4302668571472168
+---> kl loss: 1.004368782043457
+---> reconstruction loss: 35.554939109659195
+Best model updated at epoch 17, val_loss = 42.825867
+Epoch 17 seconds 0.7683 validation 42.825867
+
+Training Epochs:  18%|█▊        | 18/100 [00:15<01:02,  1.30epoch/s, val_loss=42.8259, patience=1/10]
+Training Epochs:  18%|█▊        | 18/100 [00:15<01:02,  1.30epoch/s, val_loss=42.3529, patience=0/10]---> pred loss: 23.469375610351562 pred acc: tensor(0.6386)
+---> stop loss: 4.946092224121093 stop acc: tensor(0.9424)
+---> template loss: 2.709337043762207 tempalte acc: 0.4703664779663086
+---> molecule label loss: 3.4206878662109377 molecule acc: 0.43721375465393064
+---> kl loss: 1.01416015625
+---> reconstruction loss: 34.54500895996094
+Best model updated at epoch 18, val_loss = 42.352901
+Epoch 18 seconds 0.7656 validation 42.352901
+
+Training Epochs:  19%|█▉        | 19/100 [00:15<01:02,  1.30epoch/s, val_loss=42.3529, patience=0/10]
+Training Epochs:  19%|█▉        | 19/100 [00:16<01:02,  1.30epoch/s, val_loss=42.0854, patience=0/10]---> pred loss: 23.03583221435547 pred acc: tensor(0.6451)
+---> stop loss: 4.876625061035156 stop acc: tensor(0.9440)
+---> template loss: 2.614085578918457 tempalte acc: 0.48530240058898927
+---> molecule label loss: 3.341819000244141 molecule acc: 0.44312033653259275
+---> kl loss: 1.0183266639709472
+---> reconstruction loss: 33.86788323559284
+Best model updated at epoch 19, val_loss = 42.085442
+Epoch 19 seconds 0.7663 validation 42.085442
+
+Training Epochs:  20%|██        | 20/100 [00:16<01:01,  1.30epoch/s, val_loss=42.0854, patience=0/10]
+Training Epochs:  20%|██        | 20/100 [00:17<01:01,  1.30epoch/s, val_loss=41.6245, patience=0/10]---> pred loss: 22.740003967285155 pred acc: tensor(0.6499)
+---> stop loss: 4.795266723632812 stop acc: tensor(0.9449)
+---> template loss: 2.5031673431396486 tempalte acc: 0.5053539276123047
+---> molecule label loss: 3.2586803436279297 molecule acc: 0.4498086929321289
+---> kl loss: 1.0091620445251466
+---> reconstruction loss: 33.29712152481079
+Best model updated at epoch 20, val_loss = 41.624458
+Epoch 20 seconds 0.7657 validation 41.624458
+
+Training Epochs:  21%|██        | 21/100 [00:17<01:00,  1.30epoch/s, val_loss=41.6245, patience=0/10]
+Training Epochs:  21%|██        | 21/100 [00:18<01:00,  1.30epoch/s, val_loss=41.4422, patience=0/10]---> pred loss: 22.290481567382812 pred acc: tensor(0.6549)
+---> stop loss: 4.7144828796386715 stop acc: tensor(0.9456)
+---> template loss: 2.4446725845336914 tempalte acc: 0.5135100364685059
+---> molecule label loss: 3.1878747940063477 molecule acc: 0.456251859664917
+---> kl loss: 0.9899692535400391
+---> reconstruction loss: 32.637511825561525
+Best model updated at epoch 21, val_loss = 41.442196
+Epoch 21 seconds 0.7671 validation 41.442196
+
+Training Epochs:  22%|██▏       | 22/100 [00:18<00:59,  1.30epoch/s, val_loss=41.4422, patience=0/10]
+Training Epochs:  22%|██▏       | 22/100 [00:19<00:59,  1.30epoch/s, val_loss=41.3437, patience=0/10]---> pred loss: 21.975668334960936 pred acc: tensor(0.6591)
+---> stop loss: 4.669149780273438 stop acc: tensor(0.9458)
+---> template loss: 2.356520652770996 tempalte acc: 0.533208179473877
+---> molecule label loss: 3.109614372253418 molecule acc: 0.4616973400115967
+---> kl loss: 0.9781904220581055
+---> reconstruction loss: 32.110954475402835
+Best model updated at epoch 22, val_loss = 41.343746
+Epoch 22 seconds 0.7660 validation 41.343746
+
+Training Epochs:  23%|██▎       | 23/100 [00:19<00:59,  1.30epoch/s, val_loss=41.3437, patience=0/10]
+Training Epochs:  23%|██▎       | 23/100 [00:19<00:59,  1.30epoch/s, val_loss=41.0446, patience=0/10]---> pred loss: 21.626002502441406 pred acc: tensor(0.6631)
+---> stop loss: 4.6406597137451175 stop acc: tensor(0.9463)
+---> template loss: 2.2919309616088865 tempalte acc: 0.5418009757995605
+---> molecule label loss: 3.036931037902832 molecule acc: 0.47003927230834963
+---> kl loss: 0.9677356719970703
+---> reconstruction loss: 31.595521163940433
+Best model updated at epoch 23, val_loss = 41.044613
+Epoch 23 seconds 0.7652 validation 41.044613
+
+Training Epochs:  24%|██▍       | 24/100 [00:19<00:58,  1.31epoch/s, val_loss=41.0446, patience=0/10]
+Training Epochs:  24%|██▍       | 24/100 [00:20<00:58,  1.31epoch/s, val_loss=40.4729, patience=0/10]---> pred loss: 21.35528564453125 pred acc: tensor(0.6672)
+---> stop loss: 4.565251159667969 stop acc: tensor(0.9472)
+---> template loss: 2.205906105041504 tempalte acc: 0.5570021152496338
+---> molecule label loss: 2.9575407028198244 molecule acc: 0.4767457008361816
+---> kl loss: 0.9608610153198243
+---> reconstruction loss: 31.083981513977047
+Best model updated at epoch 24, val_loss = 40.472939
+Epoch 24 seconds 0.7655 validation 40.472939
+
+Training Epochs:  25%|██▌       | 25/100 [00:20<00:57,  1.31epoch/s, val_loss=40.4729, patience=0/10]
+Training Epochs:  25%|██▌       | 25/100 [00:21<00:57,  1.31epoch/s, val_loss=40.2890, patience=0/10]---> pred loss: 20.96593017578125 pred acc: tensor(0.6707)
+---> stop loss: 4.463833236694336 stop acc: tensor(0.9480)
+---> template loss: 2.1441318511962892 tempalte acc: 0.5705389976501465
+---> molecule label loss: 2.899282455444336 molecule acc: 0.4819336891174316
+---> kl loss: 0.9556729316711425
+---> reconstruction loss: 30.47317533493042
+Best model updated at epoch 25, val_loss = 40.288998
+Epoch 25 seconds 0.7664 validation 40.288998
+
+Training Epochs:  26%|██▌       | 26/100 [00:21<00:56,  1.31epoch/s, val_loss=40.2890, patience=0/10]
+Training Epochs:  26%|██▌       | 26/100 [00:22<00:56,  1.31epoch/s, val_loss=39.9935, patience=0/10]---> pred loss: 20.800509643554687 pred acc: tensor(0.6748)
+---> stop loss: 4.449706268310547 stop acc: tensor(0.9487)
+---> template loss: 2.0764217376708984 tempalte acc: 0.5788810729980469
+---> molecule label loss: 2.827067184448242 molecule acc: 0.49092626571655273
+---> kl loss: 0.9523076057434082
+---> reconstruction loss: 30.15370435714722
+Best model updated at epoch 26, val_loss = 39.993500
+Epoch 26 seconds 0.7681 validation 39.993500
+
+Training Epochs:  27%|██▋       | 27/100 [00:22<00:55,  1.30epoch/s, val_loss=39.9935, patience=0/10]
+Training Epochs:  27%|██▋       | 27/100 [00:22<00:55,  1.30epoch/s, val_loss=39.7598, patience=0/10]---> pred loss: 20.559977722167968 pred acc: tensor(0.6781)
+---> stop loss: 4.377356338500976 stop acc: tensor(0.9502)
+---> template loss: 2.072604942321777 tempalte acc: 0.5781687259674072
+---> molecule label loss: 2.807535743713379 molecule acc: 0.49176983833312987
+---> kl loss: 0.9472738265991211
+---> reconstruction loss: 29.817478370666503
+Best model updated at epoch 27, val_loss = 39.759766
+Epoch 27 seconds 0.7658 validation 39.759766
+
+Training Epochs:  28%|██▊       | 28/100 [00:22<00:55,  1.30epoch/s, val_loss=39.7598, patience=0/10]
+Training Epochs:  28%|██▊       | 28/100 [00:23<00:55,  1.30epoch/s, val_loss=39.6559, patience=0/10]---> pred loss: 20.4068603515625 pred acc: tensor(0.6807)
+---> stop loss: 4.316613006591797 stop acc: tensor(0.9506)
+---> template loss: 2.0079910278320314 tempalte acc: 0.5891283512115478
+---> molecule label loss: 2.747956085205078 molecule acc: 0.4986858367919922
+---> kl loss: 0.9425502777099609
+---> reconstruction loss: 29.479422378540036
+Best model updated at epoch 28, val_loss = 39.655922
+Epoch 28 seconds 0.7670 validation 39.655922
+
+Training Epochs:  29%|██▉       | 29/100 [00:23<00:54,  1.30epoch/s, val_loss=39.6559, patience=0/10]
+Training Epochs:  29%|██▉       | 29/100 [00:24<00:54,  1.30epoch/s, val_loss=39.6351, patience=0/10]---> pred loss: 20.07933654785156 pred acc: tensor(0.6850)
+---> stop loss: 4.296547698974609 stop acc: tensor(0.9505)
+---> template loss: 1.9221097946166992 tempalte acc: 0.6050489902496338
+---> molecule label loss: 2.676191520690918 molecule acc: 0.5084278583526611
+---> kl loss: 0.9417671203613281
+---> reconstruction loss: 28.9741813659668
+Best model updated at epoch 29, val_loss = 39.635113
+Epoch 29 seconds 0.7660 validation 39.635113
+
+Training Epochs:  30%|███       | 30/100 [00:24<00:53,  1.30epoch/s, val_loss=39.6351, patience=0/10]
+Training Epochs:  30%|███       | 30/100 [00:25<00:53,  1.30epoch/s, val_loss=39.2719, patience=0/10]---> pred loss: 19.86743621826172 pred acc: tensor(0.6885)
+---> stop loss: 4.239296722412109 stop acc: tensor(0.9514)
+---> template loss: 1.8515722274780273 tempalte acc: 0.6197784900665283
+---> molecule label loss: 2.5920843124389648 molecule acc: 0.5175925731658936
+---> kl loss: 0.9411551475524902
+---> reconstruction loss: 28.550391483306885
+Best model updated at epoch 30, val_loss = 39.271866
+Epoch 30 seconds 0.7666 validation 39.271866
+
+Training Epochs:  31%|███       | 31/100 [00:25<00:52,  1.30epoch/s, val_loss=39.2719, patience=0/10]
+Training Epochs:  31%|███       | 31/100 [00:25<00:52,  1.30epoch/s, val_loss=39.1246, patience=0/10]---> pred loss: 19.660311889648437 pred acc: tensor(0.6901)
+---> stop loss: 4.224246597290039 stop acc: tensor(0.9511)
+---> template loss: 1.8029712677001952 tempalte acc: 0.6335457801818848
+---> molecule label loss: 2.540810966491699 molecule acc: 0.527397346496582
+---> kl loss: 0.9407550811767578
+---> reconstruction loss: 28.228336715698244
+Best model updated at epoch 31, val_loss = 39.124611
+Epoch 31 seconds 0.7665 validation 39.124611
+
+Training Epochs:  32%|███▏      | 32/100 [00:25<00:52,  1.30epoch/s, val_loss=39.1246, patience=0/10]
+Training Epochs:  32%|███▏      | 32/100 [00:26<00:52,  1.30epoch/s, val_loss=39.0509, patience=0/10]---> pred loss: 19.615135192871094 pred acc: tensor(0.6914)
+---> stop loss: 4.197750854492187 stop acc: tensor(0.9524)
+---> template loss: 1.7591754913330078 tempalte acc: 0.6428452491760254
+---> molecule label loss: 2.4986026763916014 molecule acc: 0.5301923274993896
+---> kl loss: 0.9392641067504883
+---> reconstruction loss: 28.070666313171387
+Best model updated at epoch 32, val_loss = 39.050922
+Epoch 32 seconds 0.7662 validation 39.050922
+
+Training Epochs:  33%|███▎      | 33/100 [00:26<00:51,  1.30epoch/s, val_loss=39.0509, patience=0/10]
+Training Epochs:  33%|███▎      | 33/100 [00:27<00:51,  1.30epoch/s, val_loss=38.9819, patience=0/10]---> pred loss: 19.524783325195312 pred acc: tensor(0.6924)
+---> stop loss: 4.145584487915039 stop acc: tensor(0.9525)
+---> template loss: 1.7320667266845704 tempalte acc: 0.6466868400573731
+---> molecule label loss: 2.4792478561401365 molecule acc: 0.5347537517547607
+---> kl loss: 0.9398974418640137
+---> reconstruction loss: 27.8816876411438
+Best model updated at epoch 33, val_loss = 38.981934
+Epoch 33 seconds 0.7679 validation 38.981934
+
+Training Epochs:  34%|███▍      | 34/100 [00:27<00:50,  1.30epoch/s, val_loss=38.9819, patience=0/10]
+Training Epochs:  34%|███▍      | 34/100 [00:28<00:50,  1.30epoch/s, val_loss=38.9537, patience=0/10]---> pred loss: 19.40357666015625 pred acc: tensor(0.6929)
+---> stop loss: 4.119414520263672 stop acc: tensor(0.9526)
+---> template loss: 1.7115909576416015 tempalte acc: 0.6501416683197021
+---> molecule label loss: 2.4504886627197267 molecule acc: 0.5388973236083985
+---> kl loss: 0.9374625205993652
+---> reconstruction loss: 27.685071659088134
+Best model updated at epoch 34, val_loss = 38.953690
+Epoch 34 seconds 0.7660 validation 38.953690
+
+Training Epochs:  35%|███▌      | 35/100 [00:28<00:49,  1.30epoch/s, val_loss=38.9537, patience=0/10]
+Training Epochs:  35%|███▌      | 35/100 [00:28<00:49,  1.30epoch/s, val_loss=38.9456, patience=0/10]---> pred loss: 19.20748291015625 pred acc: tensor(0.6958)
+---> stop loss: 4.086849594116211 stop acc: tensor(0.9534)
+---> template loss: 1.6788858413696288 tempalte acc: 0.6562565326690674
+---> molecule label loss: 2.416426658630371 molecule acc: 0.5448529243469238
+---> kl loss: 0.9397294998168946
+---> reconstruction loss: 27.389643669128418
+Best model updated at epoch 35, val_loss = 38.945564
+Epoch 35 seconds 0.7664 validation 38.945564
+
+Training Epochs:  36%|███▌      | 36/100 [00:29<00:49,  1.30epoch/s, val_loss=38.9456, patience=0/10]
+Training Epochs:  36%|███▌      | 36/100 [00:29<00:49,  1.30epoch/s, val_loss=38.8696, patience=0/10]---> pred loss: 19.1329833984375 pred acc: tensor(0.6967)
+---> stop loss: 4.064281845092774 stop acc: tensor(0.9537)
+---> template loss: 1.6512916564941407 tempalte acc: 0.6640387535095215
+---> molecule label loss: 2.3924657821655275 molecule acc: 0.5465875148773194
+---> kl loss: 0.9379049301147461
+---> reconstruction loss: 27.24102573394775
+Best model updated at epoch 36, val_loss = 38.869598
+Epoch 36 seconds 0.7671 validation 38.869598
+
+Training Epochs:  37%|███▋      | 37/100 [00:29<00:48,  1.30epoch/s, val_loss=38.8696, patience=0/10]
+Training Epochs:  37%|███▋      | 37/100 [00:30<00:48,  1.30epoch/s, val_loss=38.9297, patience=0/10]---> pred loss: 19.07250213623047 pred acc: tensor(0.6985)
+---> stop loss: 4.041096496582031 stop acc: tensor(0.9541)
+---> template loss: 1.6348434448242188 tempalte acc: 0.664482831954956
+---> molecule label loss: 2.3597347259521486 molecule acc: 0.5534648418426513
+---> kl loss: 0.9387456893920898
+---> reconstruction loss: 27.1081750869751
+No improvement for 1/10 epochs
+Epoch 37 seconds 0.7556 validation 38.929657
+
+Training Epochs:  38%|███▊      | 38/100 [00:30<00:47,  1.31epoch/s, val_loss=38.9297, patience=0/10]
+Training Epochs:  38%|███▊      | 38/100 [00:31<00:47,  1.31epoch/s, val_loss=38.6150, patience=1/10]---> pred loss: 18.94928436279297 pred acc: tensor(0.6996)
+---> stop loss: 4.0625659942626955 stop acc: tensor(0.9534)
+---> template loss: 1.6095720291137696 tempalte acc: 0.6693572998046875
+---> molecule label loss: 2.3367185592651367 molecule acc: 0.5549400806427002
+---> kl loss: 0.9385781288146973
+---> reconstruction loss: 26.958141231536864
+Best model updated at epoch 38, val_loss = 38.614960
+Epoch 38 seconds 0.7659 validation 38.614960
+
+Training Epochs:  39%|███▉      | 39/100 [00:31<00:46,  1.31epoch/s, val_loss=38.6150, patience=1/10]
+Training Epochs:  39%|███▉      | 39/100 [00:32<00:46,  1.31epoch/s, val_loss=38.6981, patience=0/10]---> pred loss: 18.862336730957033 pred acc: tensor(0.7006)
+---> stop loss: 4.007262420654297 stop acc: tensor(0.9544)
+---> template loss: 1.594258689880371 tempalte acc: 0.672662353515625
+---> molecule label loss: 2.315254974365234 molecule acc: 0.5573797702789307
+---> kl loss: 0.9382946968078614
+---> reconstruction loss: 26.779109477996826
+No improvement for 1/10 epochs
+Epoch 39 seconds 0.7544 validation 38.698071
+
+Training Epochs:  40%|████      | 40/100 [00:32<00:45,  1.31epoch/s, val_loss=38.6981, patience=0/10]
+Training Epochs:  40%|████      | 40/100 [00:32<00:45,  1.31epoch/s, val_loss=38.6103, patience=1/10]---> pred loss: 18.837826538085938 pred acc: tensor(0.7016)
+---> stop loss: 3.995911407470703 stop acc: tensor(0.9545)
+---> template loss: 1.5815223693847655 tempalte acc: 0.6748350143432618
+---> molecule label loss: 2.3101436614990236 molecule acc: 0.5580857753753662
+---> kl loss: 0.9399573326110839
+---> reconstruction loss: 26.72540521621704
+Best model updated at epoch 40, val_loss = 38.610336
+Epoch 40 seconds 0.7654 validation 38.610336
+
+Training Epochs:  41%|████      | 41/100 [00:32<00:44,  1.31epoch/s, val_loss=38.6103, patience=1/10]
+Training Epochs:  41%|████      | 41/100 [00:33<00:44,  1.31epoch/s, val_loss=38.4713, patience=0/10]---> pred loss: 18.678263854980468 pred acc: tensor(0.7029)
+---> stop loss: 3.954483413696289 stop acc: tensor(0.9550)
+---> template loss: 1.5518754959106444 tempalte acc: 0.6810630321502685
+---> molecule label loss: 2.2801324844360353 molecule acc: 0.5638010978698731
+---> kl loss: 0.9367751121520996
+---> reconstruction loss: 26.464756870269778
+Best model updated at epoch 41, val_loss = 38.471264
+Epoch 41 seconds 0.7678 validation 38.471264
+
+Training Epochs:  42%|████▏     | 42/100 [00:33<00:44,  1.31epoch/s, val_loss=38.4713, patience=0/10]
+Training Epochs:  42%|████▏     | 42/100 [00:34<00:44,  1.31epoch/s, val_loss=38.4480, patience=0/10]---> pred loss: 18.581501770019532 pred acc: tensor(0.7051)
+---> stop loss: 3.939456558227539 stop acc: tensor(0.9550)
+---> template loss: 1.536996841430664 tempalte acc: 0.682025671005249
+---> molecule label loss: 2.243437576293945 molecule acc: 0.570399808883667
+---> kl loss: 0.9362181663513184
+---> reconstruction loss: 26.301391696929933
+Best model updated at epoch 42, val_loss = 38.447964
+Epoch 42 seconds 0.7683 validation 38.447964
+
+Training Epochs:  43%|████▎     | 43/100 [00:34<00:43,  1.31epoch/s, val_loss=38.4480, patience=0/10]
+Training Epochs:  43%|████▎     | 43/100 [00:35<00:43,  1.31epoch/s, val_loss=38.4070, patience=0/10]---> pred loss: 18.474749755859374 pred acc: tensor(0.7069)
+---> stop loss: 3.9342323303222657 stop acc: tensor(0.9552)
+---> template loss: 1.5041205406188964 tempalte acc: 0.6874027252197266
+---> molecule label loss: 2.223871421813965 molecule acc: 0.5727861881256103
+---> kl loss: 0.936744499206543
+---> reconstruction loss: 26.136973762512206
+Best model updated at epoch 43, val_loss = 38.407021
+Epoch 43 seconds 0.7706 validation 38.407021
+
+Training Epochs:  44%|████▍     | 44/100 [00:35<00:42,  1.30epoch/s, val_loss=38.4070, patience=0/10]
+Training Epochs:  44%|████▍     | 44/100 [00:35<00:42,  1.30epoch/s, val_loss=38.3888, patience=0/10]---> pred loss: 18.380645751953125 pred acc: tensor(0.7088)
+---> stop loss: 3.9445049285888674 stop acc: tensor(0.9550)
+---> template loss: 1.4953272819519043 tempalte acc: 0.690077829360962
+---> molecule label loss: 2.2059675216674806 molecule acc: 0.5756145000457764
+---> kl loss: 0.9372214317321778
+---> reconstruction loss: 26.0264443397522
+Best model updated at epoch 44, val_loss = 38.388844
+Epoch 44 seconds 0.7686 validation 38.388844
+
+Training Epochs:  45%|████▌     | 45/100 [00:35<00:42,  1.30epoch/s, val_loss=38.3888, patience=0/10]
+Training Epochs:  45%|████▌     | 45/100 [00:36<00:42,  1.30epoch/s, val_loss=38.3980, patience=0/10]---> pred loss: 18.350601196289062 pred acc: tensor(0.7092)
+---> stop loss: 3.914437484741211 stop acc: tensor(0.9555)
+---> template loss: 1.4790594100952148 tempalte acc: 0.6947626113891602
+---> molecule label loss: 2.179808807373047 molecule acc: 0.5796494483947754
+---> kl loss: 0.9375078201293945
+---> reconstruction loss: 25.923905754089358
+No improvement for 1/10 epochs
+Epoch 45 seconds 0.7558 validation 38.398045
+
+Training Epochs:  46%|████▌     | 46/100 [00:36<00:41,  1.31epoch/s, val_loss=38.3980, patience=0/10]
+Training Epochs:  46%|████▌     | 46/100 [00:37<00:41,  1.31epoch/s, val_loss=38.3004, patience=1/10]---> pred loss: 18.297439575195312 pred acc: tensor(0.7098)
+---> stop loss: 3.929149627685547 stop acc: tensor(0.9555)
+---> template loss: 1.4735143661499024 tempalte acc: 0.6948643684387207
+---> molecule label loss: 2.168467712402344 molecule acc: 0.5827121257781982
+---> kl loss: 0.9359197616577148
+---> reconstruction loss: 25.868569374084473
+Best model updated at epoch 46, val_loss = 38.300381
+Epoch 46 seconds 0.7690 validation 38.300381
+
+Training Epochs:  47%|████▋     | 47/100 [00:37<00:40,  1.31epoch/s, val_loss=38.3004, patience=1/10]
+Training Epochs:  47%|████▋     | 47/100 [00:38<00:40,  1.31epoch/s, val_loss=38.0917, patience=0/10]---> pred loss: 18.176873779296876 pred acc: tensor(0.7110)
+---> stop loss: 3.8638561248779295 stop acc: tensor(0.9560)
+---> template loss: 1.449783992767334 tempalte acc: 0.696678876876831
+---> molecule label loss: 2.148661231994629 molecule acc: 0.5856029510498046
+---> kl loss: 0.9358452796936035
+---> reconstruction loss: 25.63917303085327
+Best model updated at epoch 47, val_loss = 38.091660
+Epoch 47 seconds 0.7668 validation 38.091660
+
+Training Epochs:  48%|████▊     | 48/100 [00:38<00:39,  1.31epoch/s, val_loss=38.0917, patience=0/10]
+Training Epochs:  48%|████▊     | 48/100 [00:38<00:39,  1.31epoch/s, val_loss=38.1121, patience=0/10]---> pred loss: 18.058920288085936 pred acc: tensor(0.7120)
+---> stop loss: 3.8535411834716795 stop acc: tensor(0.9560)
+---> template loss: 1.433297061920166 tempalte acc: 0.7017955780029297
+---> molecule label loss: 2.1272466659545897 molecule acc: 0.5894680023193359
+---> kl loss: 0.9362569808959961
+---> reconstruction loss: 25.473002052307127
+No improvement for 1/10 epochs
+Epoch 48 seconds 0.7561 validation 38.112144
+
+Training Epochs:  49%|████▉     | 49/100 [00:38<00:38,  1.31epoch/s, val_loss=38.1121, patience=0/10]
+Training Epochs:  49%|████▉     | 49/100 [00:39<00:38,  1.31epoch/s, val_loss=38.1435, patience=1/10]---> pred loss: 18.00481719970703 pred acc: tensor(0.7139)
+---> stop loss: 3.8139621734619142 stop acc: tensor(0.9570)
+---> template loss: 1.3976990699768066 tempalte acc: 0.7099743366241456
+---> molecule label loss: 2.0996917724609374 molecule acc: 0.591529369354248
+---> kl loss: 0.9348383903503418
+---> reconstruction loss: 25.316168689727782
+No improvement for 2/10 epochs
+Epoch 49 seconds 0.7556 validation 38.143467
+
+Training Epochs:  50%|█████     | 50/100 [00:39<00:38,  1.31epoch/s, val_loss=38.1435, patience=1/10]
+Training Epochs:  50%|█████     | 50/100 [00:40<00:38,  1.31epoch/s, val_loss=38.0740, patience=2/10]---> pred loss: 17.839453125 pred acc: tensor(0.7151)
+---> stop loss: 3.807627487182617 stop acc: tensor(0.9567)
+---> template loss: 1.3912115097045898 tempalte acc: 0.708505392074585
+---> molecule label loss: 2.089955139160156 molecule acc: 0.59526686668396
+---> kl loss: 0.9364450454711915
+---> reconstruction loss: 25.128246116638184
+Best model updated at epoch 50, val_loss = 38.074017
+Epoch 50 seconds 0.7648 validation 38.074017
+
+Training Epochs:  51%|█████     | 51/100 [00:40<00:37,  1.31epoch/s, val_loss=38.0740, patience=2/10]
+Training Epochs:  51%|█████     | 51/100 [00:41<00:37,  1.31epoch/s, val_loss=37.9470, patience=0/10]---> pred loss: 17.859938049316405 pred acc: tensor(0.7165)
+---> stop loss: 3.793869400024414 stop acc: tensor(0.9571)
+---> template loss: 1.3870907783508302 tempalte acc: 0.710047721862793
+---> molecule label loss: 2.066605567932129 molecule acc: 0.5981586933135986
+---> kl loss: 0.9367482185363769
+---> reconstruction loss: 25.107502269744874
+Best model updated at epoch 51, val_loss = 37.947021
+Epoch 51 seconds 0.7647 validation 37.947021
+
+Training Epochs:  52%|█████▏    | 52/100 [00:41<00:36,  1.31epoch/s, val_loss=37.9470, patience=0/10]
+Training Epochs:  52%|█████▏    | 52/100 [00:41<00:36,  1.31epoch/s, val_loss=38.0473, patience=0/10]---> pred loss: 17.77028045654297 pred acc: tensor(0.7166)
+---> stop loss: 3.773801803588867 stop acc: tensor(0.9573)
+---> template loss: 1.3603904724121094 tempalte acc: 0.7158211708068848
+---> molecule label loss: 2.044056701660156 molecule acc: 0.6017820358276367
+---> kl loss: 0.9395727157592774
+---> reconstruction loss: 24.948525428771973
+No improvement for 1/10 epochs
+Epoch 52 seconds 0.7538 validation 38.047302
+
+Training Epochs:  53%|█████▎    | 53/100 [00:41<00:35,  1.32epoch/s, val_loss=38.0473, patience=0/10]
+Training Epochs:  53%|█████▎    | 53/100 [00:42<00:35,  1.32epoch/s, val_loss=38.0144, patience=1/10]---> pred loss: 17.690426635742188 pred acc: tensor(0.7177)
+---> stop loss: 3.7860641479492188 stop acc: tensor(0.9569)
+---> template loss: 1.359818172454834 tempalte acc: 0.7137292385101318
+---> molecule label loss: 2.044519805908203 molecule acc: 0.6027907848358154
+---> kl loss: 0.9388992309570312
+---> reconstruction loss: 24.880830383300783
+No improvement for 2/10 epochs
+Epoch 53 seconds 0.7540 validation 38.014355
+
+Training Epochs:  54%|█████▍    | 54/100 [00:42<00:34,  1.32epoch/s, val_loss=38.0144, patience=1/10]
+Training Epochs:  54%|█████▍    | 54/100 [00:43<00:34,  1.32epoch/s, val_loss=37.9416, patience=2/10]---> pred loss: 17.61847839355469 pred acc: tensor(0.7179)
+---> stop loss: 3.715098190307617 stop acc: tensor(0.9581)
+---> template loss: 1.321157741546631 tempalte acc: 0.7206718921661377
+---> molecule label loss: 2.0031661987304688 molecule acc: 0.6071620941162109
+---> kl loss: 0.9361785888671875
+---> reconstruction loss: 24.657901000976565
+Best model updated at epoch 54, val_loss = 37.941555
+Epoch 54 seconds 0.7659 validation 37.941555
+
+Training Epochs:  55%|█████▌    | 55/100 [00:43<00:34,  1.31epoch/s, val_loss=37.9416, patience=2/10]
+Training Epochs:  55%|█████▌    | 55/100 [00:44<00:34,  1.31epoch/s, val_loss=37.8295, patience=0/10]---> pred loss: 17.481291198730467 pred acc: tensor(0.7206)
+---> stop loss: 3.7299560546875 stop acc: tensor(0.9580)
+---> template loss: 1.3071904182434082 tempalte acc: 0.7261951923370361
+---> molecule label loss: 1.9981496810913086 molecule acc: 0.6104147911071778
+---> kl loss: 0.9371551513671875
+---> reconstruction loss: 24.516586303710938
+Best model updated at epoch 55, val_loss = 37.829468
+Epoch 55 seconds 0.7668 validation 37.829468
+
+Training Epochs:  56%|█████▌    | 56/100 [00:44<00:33,  1.31epoch/s, val_loss=37.8295, patience=0/10]
+Training Epochs:  56%|█████▌    | 56/100 [00:45<00:33,  1.31epoch/s, val_loss=37.7257, patience=0/10]---> pred loss: 17.423486328125 pred acc: tensor(0.7207)
+---> stop loss: 3.7048511505126953 stop acc: tensor(0.9580)
+---> template loss: 1.298551654815674 tempalte acc: 0.7268263816833496
+---> molecule label loss: 1.9584125518798827 molecule acc: 0.6150368213653564
+---> kl loss: 0.938469409942627
+---> reconstruction loss: 24.38530378341675
+Best model updated at epoch 56, val_loss = 37.725731
+Epoch 56 seconds 0.7681 validation 37.725731
+
+Training Epochs:  57%|█████▋    | 57/100 [00:45<00:32,  1.31epoch/s, val_loss=37.7257, patience=0/10]
+Training Epochs:  57%|█████▋    | 57/100 [00:45<00:32,  1.31epoch/s, val_loss=37.6972, patience=0/10]---> pred loss: 17.41455078125 pred acc: tensor(0.7218)
+---> stop loss: 3.7089599609375 stop acc: tensor(0.9579)
+---> template loss: 1.272850227355957 tempalte acc: 0.733168077468872
+---> molecule label loss: 1.9473459243774414 molecule acc: 0.618614912033081
+---> kl loss: 0.9378435134887695
+---> reconstruction loss: 24.34370403289795
+Best model updated at epoch 57, val_loss = 37.697170
+Epoch 57 seconds 0.7677 validation 37.697170
+
+Training Epochs:  58%|█████▊    | 58/100 [00:45<00:32,  1.31epoch/s, val_loss=37.6972, patience=0/10]
+Training Epochs:  58%|█████▊    | 58/100 [00:46<00:32,  1.31epoch/s, val_loss=37.6550, patience=0/10]---> pred loss: 17.252621459960938 pred acc: tensor(0.7224)
+---> stop loss: 3.654749298095703 stop acc: tensor(0.9586)
+---> template loss: 1.272316837310791 tempalte acc: 0.7315658569335938
+---> molecule label loss: 1.9280529022216797 molecule acc: 0.6228502750396728
+---> kl loss: 0.9365935325622559
+---> reconstruction loss: 24.10773935317993
+Best model updated at epoch 58, val_loss = 37.654987
+Epoch 58 seconds 0.7657 validation 37.654987
+
+Training Epochs:  59%|█████▉    | 59/100 [00:46<00:31,  1.31epoch/s, val_loss=37.6550, patience=0/10]
+Training Epochs:  59%|█████▉    | 59/100 [00:47<00:31,  1.31epoch/s, val_loss=37.6390, patience=0/10]---> pred loss: 17.223347473144532 pred acc: tensor(0.7232)
+---> stop loss: 3.656537628173828 stop acc: tensor(0.9588)
+---> template loss: 1.2407994270324707 tempalte acc: 0.736976146697998
+---> molecule label loss: 1.917238998413086 molecule acc: 0.6221858501434326
+---> kl loss: 0.9362054824829101
+---> reconstruction loss: 24.03792629241943
+Best model updated at epoch 59, val_loss = 37.639015
+Epoch 59 seconds 0.7677 validation 37.639015
+
+Training Epochs:  60%|██████    | 60/100 [00:47<00:30,  1.31epoch/s, val_loss=37.6390, patience=0/10]
+Training Epochs:  60%|██████    | 60/100 [00:48<00:30,  1.31epoch/s, val_loss=37.5039, patience=0/10]---> pred loss: 17.12672576904297 pred acc: tensor(0.7260)
+---> stop loss: 3.665452575683594 stop acc: tensor(0.9587)
+---> template loss: 1.2199546813964843 tempalte acc: 0.7465116500854492
+---> molecule label loss: 1.8729068756103515 molecule acc: 0.6302074432373047
+---> kl loss: 0.9350399017333985
+---> reconstruction loss: 23.885040664672854
+Best model updated at epoch 60, val_loss = 37.503872
+Epoch 60 seconds 0.7673 validation 37.503872
+
+Training Epochs:  61%|██████    | 61/100 [00:48<00:29,  1.30epoch/s, val_loss=37.5039, patience=0/10]
+Training Epochs:  61%|██████    | 61/100 [00:48<00:29,  1.30epoch/s, val_loss=37.5034, patience=0/10]---> pred loss: 16.999740600585938 pred acc: tensor(0.7260)
+---> stop loss: 3.61279411315918 stop acc: tensor(0.9591)
+---> template loss: 1.1892059326171875 tempalte acc: 0.7517402172088623
+---> molecule label loss: 1.855276107788086 molecule acc: 0.6351499557495117
+---> kl loss: 0.9364689826965332
+---> reconstruction loss: 23.657015514373782
+Best model updated at epoch 61, val_loss = 37.503376
+Epoch 61 seconds 0.7658 validation 37.503376
+
+Training Epochs:  62%|██████▏   | 62/100 [00:48<00:29,  1.30epoch/s, val_loss=37.5034, patience=0/10]
+Training Epochs:  62%|██████▏   | 62/100 [00:49<00:29,  1.30epoch/s, val_loss=37.4813, patience=0/10]---> pred loss: 16.982159423828126 pred acc: tensor(0.7278)
+---> stop loss: 3.6168827056884765 stop acc: tensor(0.9591)
+---> template loss: 1.1832030296325684 tempalte acc: 0.7528607368469238
+---> molecule label loss: 1.8514183044433594 molecule acc: 0.6367685317993164
+---> kl loss: 0.9360170364379883
+---> reconstruction loss: 23.63366527557373
+Best model updated at epoch 62, val_loss = 37.481274
+Epoch 62 seconds 0.7652 validation 37.481274
+
+Training Epochs:  63%|██████▎   | 63/100 [00:49<00:28,  1.31epoch/s, val_loss=37.4813, patience=0/10]
+Training Epochs:  63%|██████▎   | 63/100 [00:50<00:28,  1.31epoch/s, val_loss=37.4314, patience=0/10]---> pred loss: 16.996131896972656 pred acc: tensor(0.7284)
+---> stop loss: 3.598810577392578 stop acc: tensor(0.9595)
+---> template loss: 1.182448959350586 tempalte acc: 0.7535802841186523
+---> molecule label loss: 1.8316926956176758 molecule acc: 0.6410400390625
+---> kl loss: 0.9369550704956054
+---> reconstruction loss: 23.60908679962158
+Best model updated at epoch 63, val_loss = 37.431396
+Epoch 63 seconds 0.7679 validation 37.431396
+
+Training Epochs:  64%|██████▍   | 64/100 [00:50<00:27,  1.30epoch/s, val_loss=37.4314, patience=0/10]
+Training Epochs:  64%|██████▍   | 64/100 [00:51<00:27,  1.30epoch/s, val_loss=37.4021, patience=0/10]---> pred loss: 16.951243591308593 pred acc: tensor(0.7271)
+---> stop loss: 3.5713172912597657 stop acc: tensor(0.9595)
+---> template loss: 1.1772943496704102 tempalte acc: 0.7549950122833252
+---> molecule label loss: 1.8219718933105469 molecule acc: 0.641910982131958
+---> kl loss: 0.9361773490905761
+---> reconstruction loss: 23.521825885772703
+Best model updated at epoch 64, val_loss = 37.402069
+Epoch 64 seconds 0.7693 validation 37.402069
+
+Training Epochs:  65%|██████▌   | 65/100 [00:51<00:26,  1.30epoch/s, val_loss=37.4021, patience=0/10]
+Training Epochs:  65%|██████▌   | 65/100 [00:51<00:26,  1.30epoch/s, val_loss=37.4373, patience=0/10]---> pred loss: 16.87187042236328 pred acc: tensor(0.7294)
+---> stop loss: 3.5837387084960937 stop acc: tensor(0.9596)
+---> template loss: 1.1650616645812988 tempalte acc: 0.7592389106750488
+---> molecule label loss: 1.8195323944091797 molecule acc: 0.6413393974304199
+---> kl loss: 0.9381523132324219
+---> reconstruction loss: 23.440204620361328
+No improvement for 1/10 epochs
+Epoch 65 seconds 0.7551 validation 37.437347
+
+Training Epochs:  66%|██████▌   | 66/100 [00:51<00:25,  1.31epoch/s, val_loss=37.4373, patience=0/10]
+Training Epochs:  66%|██████▌   | 66/100 [00:52<00:25,  1.31epoch/s, val_loss=37.5024, patience=1/10]---> pred loss: 16.88902130126953 pred acc: tensor(0.7286)
+---> stop loss: 3.581755447387695 stop acc: tensor(0.9594)
+---> template loss: 1.1485224723815919 tempalte acc: 0.7606051921844482
+---> molecule label loss: 1.801417922973633 molecule acc: 0.6435281753540039
+---> kl loss: 0.9383249282836914
+---> reconstruction loss: 23.42071590423584
+No improvement for 2/10 epochs
+Epoch 66 seconds 0.7542 validation 37.502449
+
+Training Epochs:  67%|██████▋   | 67/100 [00:52<00:25,  1.31epoch/s, val_loss=37.5024, patience=1/10]
+Training Epochs:  67%|██████▋   | 67/100 [00:53<00:25,  1.31epoch/s, val_loss=37.3856, patience=2/10]---> pred loss: 16.86896514892578 pred acc: tensor(0.7289)
+---> stop loss: 3.5793407440185545 stop acc: tensor(0.9599)
+---> template loss: 1.152970314025879 tempalte acc: 0.7605491638183594
+---> molecule label loss: 1.8002885818481444 molecule acc: 0.6432729721069336
+---> kl loss: 0.9375197410583496
+---> reconstruction loss: 23.401562595367434
+Best model updated at epoch 67, val_loss = 37.385567
+Epoch 67 seconds 0.7665 validation 37.385567
+
+Training Epochs:  68%|██████▊   | 68/100 [00:53<00:24,  1.31epoch/s, val_loss=37.3856, patience=2/10]
+Training Epochs:  68%|██████▊   | 68/100 [00:54<00:24,  1.31epoch/s, val_loss=37.3696, patience=0/10]---> pred loss: 16.80798797607422 pred acc: tensor(0.7301)
+---> stop loss: 3.5840904235839846 stop acc: tensor(0.9593)
+---> template loss: 1.148933219909668 tempalte acc: 0.7612069129943848
+---> molecule label loss: 1.7947750091552734 molecule acc: 0.6466552734375
+---> kl loss: 0.936391544342041
+---> reconstruction loss: 23.33578405380249
+Best model updated at epoch 68, val_loss = 37.369633
+Epoch 68 seconds 0.7656 validation 37.369633
+
+Training Epochs:  69%|██████▉   | 69/100 [00:54<00:23,  1.31epoch/s, val_loss=37.3696, patience=0/10]
+Training Epochs:  69%|██████▉   | 69/100 [00:54<00:23,  1.31epoch/s, val_loss=37.4042, patience=0/10]---> pred loss: 16.766726684570312 pred acc: tensor(0.7311)
+---> stop loss: 3.5700733184814455 stop acc: tensor(0.9597)
+---> template loss: 1.1432350158691407 tempalte acc: 0.7626357555389405
+---> molecule label loss: 1.7879661560058593 molecule acc: 0.6470333099365234
+---> kl loss: 0.9392006874084473
+---> reconstruction loss: 23.26800146102905
+No improvement for 1/10 epochs
+Epoch 69 seconds 0.7549 validation 37.404152
+
+Training Epochs:  70%|███████   | 70/100 [00:54<00:22,  1.31epoch/s, val_loss=37.4042, patience=0/10]
+Training Epochs:  70%|███████   | 70/100 [00:55<00:22,  1.31epoch/s, val_loss=37.3241, patience=1/10]---> pred loss: 16.746360778808594 pred acc: tensor(0.7319)
+---> stop loss: 3.538218307495117 stop acc: tensor(0.9602)
+---> template loss: 1.1364316940307617 tempalte acc: 0.7635261535644531
+---> molecule label loss: 1.7749555587768555 molecule acc: 0.6491567611694335
+---> kl loss: 0.9393711090087891
+---> reconstruction loss: 23.195966720581055
+Best model updated at epoch 70, val_loss = 37.324074
+Epoch 70 seconds 0.7668 validation 37.324074
+
+Training Epochs:  71%|███████   | 71/100 [00:55<00:22,  1.31epoch/s, val_loss=37.3241, patience=1/10]
+Training Epochs:  71%|███████   | 71/100 [00:56<00:22,  1.31epoch/s, val_loss=37.3340, patience=0/10]---> pred loss: 16.678883361816407 pred acc: tensor(0.7317)
+---> stop loss: 3.557205581665039 stop acc: tensor(0.9598)
+---> template loss: 1.1236228942871094 tempalte acc: 0.7661958694458008
+---> molecule label loss: 1.7653768539428711 molecule acc: 0.6498724460601807
+---> kl loss: 0.9376607894897461
+---> reconstruction loss: 23.125090980529784
+No improvement for 1/10 epochs
+Epoch 71 seconds 0.7552 validation 37.333961
+
+Training Epochs:  72%|███████▏  | 72/100 [00:56<00:21,  1.31epoch/s, val_loss=37.3340, patience=0/10]
+Training Epochs:  72%|███████▏  | 72/100 [00:57<00:21,  1.31epoch/s, val_loss=37.2753, patience=1/10]---> pred loss: 16.646099853515626 pred acc: tensor(0.7327)
+---> stop loss: 3.5632244110107423 stop acc: tensor(0.9599)
+---> template loss: 1.115208053588867 tempalte acc: 0.7678447246551514
+---> molecule label loss: 1.7526205062866211 molecule acc: 0.6532666683197021
+---> kl loss: 0.9376466751098633
+---> reconstruction loss: 23.077152824401853
+Best model updated at epoch 72, val_loss = 37.275337
+Epoch 72 seconds 0.7668 validation 37.275337
+
+Training Epochs:  73%|███████▎  | 73/100 [00:57<00:20,  1.31epoch/s, val_loss=37.2753, patience=1/10]
+Training Epochs:  73%|███████▎  | 73/100 [00:58<00:20,  1.31epoch/s, val_loss=37.2709, patience=0/10]---> pred loss: 16.627880859375 pred acc: tensor(0.7329)
+---> stop loss: 3.521826171875 stop acc: tensor(0.9604)
+---> template loss: 1.1163990020751953 tempalte acc: 0.7649785041809082
+---> molecule label loss: 1.7493253707885743 molecule acc: 0.6546046733856201
+---> kl loss: 0.937741756439209
+---> reconstruction loss: 23.015430545806886
+Best model updated at epoch 73, val_loss = 37.270882
+Epoch 73 seconds 0.7690 validation 37.270882
+
+Training Epochs:  74%|███████▍  | 74/100 [00:58<00:19,  1.31epoch/s, val_loss=37.2709, patience=0/10]
+Training Epochs:  74%|███████▍  | 74/100 [00:58<00:19,  1.31epoch/s, val_loss=37.2365, patience=0/10]---> pred loss: 16.566534423828124 pred acc: tensor(0.7326)
+---> stop loss: 3.513666534423828 stop acc: tensor(0.9605)
+---> template loss: 1.0958325386047363 tempalte acc: 0.7724133014678956
+---> molecule label loss: 1.735928726196289 molecule acc: 0.655207347869873
+---> kl loss: 0.9386789321899414
+---> reconstruction loss: 22.911957359313966
+Best model updated at epoch 74, val_loss = 37.236454
+Epoch 74 seconds 0.7696 validation 37.236454
+
+Training Epochs:  75%|███████▌  | 75/100 [00:58<00:19,  1.31epoch/s, val_loss=37.2365, patience=0/10]
+Training Epochs:  75%|███████▌  | 75/100 [00:59<00:19,  1.31epoch/s, val_loss=37.2458, patience=0/10]---> pred loss: 16.498109436035158 pred acc: tensor(0.7334)
+---> stop loss: 3.5112045288085936 stop acc: tensor(0.9603)
+---> template loss: 1.0982922554016112 tempalte acc: 0.7708367824554443
+---> molecule label loss: 1.7445327758789062 molecule acc: 0.653917646408081
+---> kl loss: 0.9365236282348632
+---> reconstruction loss: 22.852137565612793
+No improvement for 1/10 epochs
+Epoch 75 seconds 0.7567 validation 37.245811
+
+Training Epochs:  76%|███████▌  | 76/100 [00:59<00:18,  1.31epoch/s, val_loss=37.2458, patience=0/10]
+Training Epochs:  76%|███████▌  | 76/100 [01:00<00:18,  1.31epoch/s, val_loss=37.2348, patience=1/10]---> pred loss: 16.49267120361328 pred acc: tensor(0.7349)
+---> stop loss: 3.4916534423828125 stop acc: tensor(0.9607)
+---> template loss: 1.086106014251709 tempalte acc: 0.7728991508483887
+---> molecule label loss: 1.7248703002929688 molecule acc: 0.6576870441436767
+---> kl loss: 0.9387015342712403
+---> reconstruction loss: 22.795301151275638
+Best model updated at epoch 76, val_loss = 37.234848
+Epoch 76 seconds 0.7668 validation 37.234848
+
+Training Epochs:  77%|███████▋  | 77/100 [01:00<00:17,  1.31epoch/s, val_loss=37.2348, patience=1/10]
+Training Epochs:  77%|███████▋  | 77/100 [01:01<00:17,  1.31epoch/s, val_loss=37.2772, patience=0/10]---> pred loss: 16.448088073730467 pred acc: tensor(0.7345)
+---> stop loss: 3.4845123291015625 stop acc: tensor(0.9608)
+---> template loss: 1.0738840103149414 tempalte acc: 0.7744079113006592
+---> molecule label loss: 1.7085391998291015 molecule acc: 0.659807825088501
+---> kl loss: 0.9398893356323242
+---> reconstruction loss: 22.71502552032471
+No improvement for 1/10 epochs
+Epoch 77 seconds 0.7553 validation 37.277248
+
+Training Epochs:  78%|███████▊  | 78/100 [01:01<00:16,  1.31epoch/s, val_loss=37.2772, patience=0/10]
+Training Epochs:  78%|███████▊  | 78/100 [01:01<00:16,  1.31epoch/s, val_loss=37.3299, patience=1/10]---> pred loss: 16.459051513671874 pred acc: tensor(0.7347)
+---> stop loss: 3.4882476806640623 stop acc: tensor(0.9611)
+---> template loss: 1.0760828018188477 tempalte acc: 0.7753936767578125
+---> molecule label loss: 1.701777458190918 molecule acc: 0.6625620365142822
+---> kl loss: 0.939819622039795
+---> reconstruction loss: 22.725156879425047
+No improvement for 2/10 epochs
+Epoch 78 seconds 0.7551 validation 37.329899
+
+Training Epochs:  79%|███████▉  | 79/100 [01:01<00:15,  1.32epoch/s, val_loss=37.3299, patience=1/10]
+Training Epochs:  79%|███████▉  | 79/100 [01:02<00:15,  1.32epoch/s, val_loss=37.2540, patience=2/10]---> pred loss: 16.427154541015625 pred acc: tensor(0.7347)
+---> stop loss: 3.5183700561523437 stop acc: tensor(0.9602)
+---> template loss: 1.0730650901794434 tempalte acc: 0.7757638454437256
+---> molecule label loss: 1.7102516174316407 molecule acc: 0.6585238456726075
+---> kl loss: 0.9386163711547851
+---> reconstruction loss: 22.72884426116943
+No improvement for 3/10 epochs
+Epoch 79 seconds 0.7556 validation 37.254013
+
+Training Epochs:  80%|████████  | 80/100 [01:02<00:15,  1.32epoch/s, val_loss=37.2540, patience=2/10]
+Training Epochs:  80%|████████  | 80/100 [01:03<00:15,  1.32epoch/s, val_loss=37.1789, patience=3/10]---> pred loss: 16.352357482910158 pred acc: tensor(0.7362)
+---> stop loss: 3.473086929321289 stop acc: tensor(0.9609)
+---> template loss: 1.0639373779296875 tempalte acc: 0.776732063293457
+---> molecule label loss: 1.7034873962402344 molecule acc: 0.6596333980560303
+---> kl loss: 0.9382137298583985
+---> reconstruction loss: 22.592871475219727
+Best model updated at epoch 80, val_loss = 37.178886
+Epoch 80 seconds 0.7666 validation 37.178886
+
+Training Epochs:  81%|████████  | 81/100 [01:03<00:14,  1.31epoch/s, val_loss=37.1789, patience=3/10]
+Training Epochs:  81%|████████  | 81/100 [01:04<00:14,  1.31epoch/s, val_loss=37.2147, patience=0/10]---> pred loss: 16.331935119628906 pred acc: tensor(0.7368)
+---> stop loss: 3.490065002441406 stop acc: tensor(0.9608)
+---> template loss: 1.0637800216674804 tempalte acc: 0.7765501022338868
+---> molecule label loss: 1.6891490936279296 molecule acc: 0.664714765548706
+---> kl loss: 0.9396111488342285
+---> reconstruction loss: 22.574922847747803
+No improvement for 1/10 epochs
+Epoch 81 seconds 0.7557 validation 37.214680
+
+Training Epochs:  82%|████████▏ | 82/100 [01:04<00:13,  1.32epoch/s, val_loss=37.2147, patience=0/10]
+Training Epochs:  82%|████████▏ | 82/100 [01:04<00:13,  1.32epoch/s, val_loss=37.2203, patience=1/10]---> pred loss: 16.309346008300782 pred acc: tensor(0.7371)
+---> stop loss: 3.464473342895508 stop acc: tensor(0.9613)
+---> template loss: 1.0657608032226562 tempalte acc: 0.776131010055542
+---> molecule label loss: 1.6987516403198242 molecule acc: 0.6617042541503906
+---> kl loss: 0.937532615661621
+---> reconstruction loss: 22.538335609436036
+No improvement for 2/10 epochs
+Epoch 82 seconds 0.7550 validation 37.220284
+
+Training Epochs:  83%|████████▎ | 83/100 [01:04<00:12,  1.32epoch/s, val_loss=37.2203, patience=1/10]
+Training Epochs:  83%|████████▎ | 83/100 [01:05<00:12,  1.32epoch/s, val_loss=37.1417, patience=2/10]---> pred loss: 16.275593566894532 pred acc: tensor(0.7376)
+---> stop loss: 3.471145248413086 stop acc: tensor(0.9610)
+---> template loss: 1.0569849014282227 tempalte acc: 0.7780256748199463
+---> molecule label loss: 1.6741750717163086 molecule acc: 0.6657887935638428
+---> kl loss: 0.9392128944396972
+---> reconstruction loss: 22.477899837493894
+Best model updated at epoch 83, val_loss = 37.141666
+Epoch 83 seconds 0.7678 validation 37.141666
+
+Training Epochs:  84%|████████▍ | 84/100 [01:05<00:12,  1.31epoch/s, val_loss=37.1417, patience=2/10]
+Training Epochs:  84%|████████▍ | 84/100 [01:06<00:12,  1.31epoch/s, val_loss=37.1574, patience=0/10]---> pred loss: 16.249530029296874 pred acc: tensor(0.7380)
+---> stop loss: 3.439278411865234 stop acc: tensor(0.9616)
+---> template loss: 1.0405362129211426 tempalte acc: 0.7834015369415284
+---> molecule label loss: 1.6632658004760743 molecule acc: 0.669179105758667
+---> kl loss: 0.9406242370605469
+---> reconstruction loss: 22.39260940551758
+No improvement for 1/10 epochs
+Epoch 84 seconds 0.7556 validation 37.157425
+
+Training Epochs:  85%|████████▌ | 85/100 [01:06<00:11,  1.32epoch/s, val_loss=37.1574, patience=0/10]
+Training Epochs:  85%|████████▌ | 85/100 [01:07<00:11,  1.32epoch/s, val_loss=37.1596, patience=1/10]---> pred loss: 16.23412628173828 pred acc: tensor(0.7383)
+---> stop loss: 3.4532539367675783 stop acc: tensor(0.9614)
+---> template loss: 1.0294720649719238 tempalte acc: 0.7844053268432617
+---> molecule label loss: 1.6593782424926757 molecule acc: 0.6684446334838867
+---> kl loss: 0.9415018081665039
+---> reconstruction loss: 22.376228904724123
+No improvement for 2/10 epochs
+Epoch 85 seconds 0.7555 validation 37.159607
+
+Training Epochs:  86%|████████▌ | 86/100 [01:07<00:10,  1.32epoch/s, val_loss=37.1596, patience=1/10]
+Training Epochs:  86%|████████▌ | 86/100 [01:07<00:10,  1.32epoch/s, val_loss=37.1240, patience=2/10]---> pred loss: 16.15955810546875 pred acc: tensor(0.7396)
+---> stop loss: 3.4342655181884765 stop acc: tensor(0.9617)
+---> template loss: 1.021924114227295 tempalte acc: 0.7851677894592285
+---> molecule label loss: 1.6410715103149414 molecule acc: 0.671016263961792
+---> kl loss: 0.9407424926757812
+---> reconstruction loss: 22.256822204589845
+Best model updated at epoch 86, val_loss = 37.124039
+Epoch 86 seconds 0.7668 validation 37.124039
+
+Training Epochs:  87%|████████▋ | 87/100 [01:07<00:09,  1.31epoch/s, val_loss=37.1240, patience=2/10]
+Training Epochs:  87%|████████▋ | 87/100 [01:08<00:09,  1.31epoch/s, val_loss=37.0754, patience=0/10]---> pred loss: 16.150889587402343 pred acc: tensor(0.7399)
+---> stop loss: 3.4283462524414063 stop acc: tensor(0.9614)
+---> template loss: 1.0197914123535157 tempalte acc: 0.7871627807617188
+---> molecule label loss: 1.6411958694458009 molecule acc: 0.6727668285369873
+---> kl loss: 0.9402652740478515
+---> reconstruction loss: 22.24022178649902
+Best model updated at epoch 87, val_loss = 37.075436
+Epoch 87 seconds 0.7694 validation 37.075436
+
+Training Epochs:  88%|████████▊ | 88/100 [01:08<00:09,  1.31epoch/s, val_loss=37.0754, patience=0/10]
+Training Epochs:  88%|████████▊ | 88/100 [01:09<00:09,  1.31epoch/s, val_loss=37.0931, patience=0/10]---> pred loss: 16.150201416015626 pred acc: tensor(0.7394)
+---> stop loss: 3.4561119079589844 stop acc: tensor(0.9610)
+---> template loss: 1.0250582695007324 tempalte acc: 0.7883422374725342
+---> molecule label loss: 1.6408500671386719 molecule acc: 0.6721834182739258
+---> kl loss: 0.9383376121520997
+---> reconstruction loss: 22.27222146987915
+No improvement for 1/10 epochs
+Epoch 88 seconds 0.7561 validation 37.093086
+
+Training Epochs:  89%|████████▉ | 89/100 [01:09<00:08,  1.31epoch/s, val_loss=37.0931, patience=0/10]
+Training Epochs:  89%|████████▉ | 89/100 [01:10<00:08,  1.31epoch/s, val_loss=37.0506, patience=1/10]---> pred loss: 16.063002014160155 pred acc: tensor(0.7407)
+---> stop loss: 3.4054893493652343 stop acc: tensor(0.9618)
+---> template loss: 1.0205228805541993 tempalte acc: 0.7863545894622803
+---> molecule label loss: 1.633866310119629 molecule acc: 0.6735345363616944
+---> kl loss: 0.9401053428649903
+---> reconstruction loss: 22.1228798866272
+Best model updated at epoch 89, val_loss = 37.050602
+Epoch 89 seconds 0.7667 validation 37.050602
+
+Training Epochs:  90%|█████████ | 90/100 [01:10<00:07,  1.31epoch/s, val_loss=37.0506, patience=1/10]
+Training Epochs:  90%|█████████ | 90/100 [01:10<00:07,  1.31epoch/s, val_loss=37.0269, patience=0/10]---> pred loss: 16.035136413574218 pred acc: tensor(0.7409)
+---> stop loss: 3.3961746215820314 stop acc: tensor(0.9620)
+---> template loss: 0.9898540496826171 tempalte acc: 0.7935530662536621
+---> molecule label loss: 1.606034278869629 molecule acc: 0.6791517734527588
+---> kl loss: 0.9394332885742187
+---> reconstruction loss: 22.027203369140626
+Best model updated at epoch 90, val_loss = 37.026886
+Epoch 90 seconds 0.7678 validation 37.026886
+
+Training Epochs:  91%|█████████ | 91/100 [01:10<00:06,  1.31epoch/s, val_loss=37.0269, patience=0/10]
+Training Epochs:  91%|█████████ | 91/100 [01:11<00:06,  1.31epoch/s, val_loss=37.0271, patience=0/10]---> pred loss: 16.045787048339843 pred acc: tensor(0.7415)
+---> stop loss: 3.400008773803711 stop acc: tensor(0.9620)
+---> template loss: 0.9850527763366699 tempalte acc: 0.796532154083252
+---> molecule label loss: 1.5983342170715331 molecule acc: 0.681364107131958
+---> kl loss: 0.9397006034851074
+---> reconstruction loss: 22.029179096221924
+No improvement for 1/10 epochs
+Epoch 91 seconds 0.7556 validation 37.027115
+
+Training Epochs:  92%|█████████▏| 92/100 [01:11<00:06,  1.31epoch/s, val_loss=37.0271, patience=0/10]
+Training Epochs:  92%|█████████▏| 92/100 [01:12<00:06,  1.31epoch/s, val_loss=37.0820, patience=1/10]---> pred loss: 15.980253601074219 pred acc: tensor(0.7431)
+---> stop loss: 3.4095325469970703 stop acc: tensor(0.9618)
+---> template loss: 0.9863077163696289 tempalte acc: 0.79373779296875
+---> molecule label loss: 1.597669506072998 molecule acc: 0.6809040546417237
+---> kl loss: 0.9392153739929199
+---> reconstruction loss: 21.97376527786255
+No improvement for 2/10 epochs
+Epoch 92 seconds 0.7554 validation 37.082031
+
+Training Epochs:  93%|█████████▎| 93/100 [01:12<00:05,  1.32epoch/s, val_loss=37.0820, patience=1/10]
+Training Epochs:  93%|█████████▎| 93/100 [01:13<00:05,  1.32epoch/s, val_loss=36.9941, patience=2/10]---> pred loss: 15.951905822753906 pred acc: tensor(0.7423)
+---> stop loss: 3.3942394256591797 stop acc: tensor(0.9619)
+---> template loss: 0.9768447875976562 tempalte acc: 0.7995060443878174
+---> molecule label loss: 1.594021701812744 molecule acc: 0.681663179397583
+---> kl loss: 0.93961181640625
+---> reconstruction loss: 21.917015075683594
+Best model updated at epoch 93, val_loss = 36.994080
+Epoch 93 seconds 0.7668 validation 36.994080
+
+Training Epochs:  94%|█████████▍| 94/100 [01:13<00:04,  1.31epoch/s, val_loss=36.9941, patience=2/10]
+Training Epochs:  94%|█████████▍| 94/100 [01:14<00:04,  1.31epoch/s, val_loss=36.9253, patience=0/10]---> pred loss: 15.97985382080078 pred acc: tensor(0.7419)
+---> stop loss: 3.373007583618164 stop acc: tensor(0.9620)
+---> template loss: 0.9843064308166504 tempalte acc: 0.7977421283721924
+---> molecule label loss: 1.5900749206542968 molecule acc: 0.6806819438934326
+---> kl loss: 0.9397248268127442
+---> reconstruction loss: 21.92724294662476
+Best model updated at epoch 94, val_loss = 36.925293
+Epoch 94 seconds 0.7663 validation 36.925293
+
+Training Epochs:  95%|█████████▌| 95/100 [01:14<00:03,  1.31epoch/s, val_loss=36.9253, patience=0/10]
+Training Epochs:  95%|█████████▌| 95/100 [01:14<00:03,  1.31epoch/s, val_loss=36.9825, patience=0/10]---> pred loss: 15.927334594726563 pred acc: tensor(0.7426)
+---> stop loss: 3.3842655181884767 stop acc: tensor(0.9622)
+---> template loss: 0.9703758239746094 tempalte acc: 0.8005250930786133
+---> molecule label loss: 1.582231044769287 molecule acc: 0.6850914001464844
+---> kl loss: 0.9391573905944824
+---> reconstruction loss: 21.864205646514893
+No improvement for 1/10 epochs
+Epoch 95 seconds 0.7566 validation 36.982525
+
+Training Epochs:  96%|█████████▌| 96/100 [01:14<00:03,  1.31epoch/s, val_loss=36.9825, patience=0/10]
+Training Epochs:  96%|█████████▌| 96/100 [01:15<00:03,  1.31epoch/s, val_loss=37.0023, patience=1/10]---> pred loss: 15.862823486328125 pred acc: tensor(0.7428)
+---> stop loss: 3.3671390533447267 stop acc: tensor(0.9622)
+---> template loss: 0.9645909309387207 tempalte acc: 0.8008722305297852
+---> molecule label loss: 1.5730861663818358 molecule acc: 0.6850241184234619
+---> kl loss: 0.9403265953063965
+---> reconstruction loss: 21.767644596099856
+No improvement for 2/10 epochs
+Epoch 96 seconds 0.7556 validation 37.002258
+
+Training Epochs:  97%|█████████▋| 97/100 [01:15<00:02,  1.32epoch/s, val_loss=37.0023, patience=1/10]
+Training Epochs:  97%|█████████▋| 97/100 [01:16<00:02,  1.32epoch/s, val_loss=36.9218, patience=2/10]---> pred loss: 15.887928771972657 pred acc: tensor(0.7432)
+---> stop loss: 3.3677532196044924 stop acc: tensor(0.9623)
+---> template loss: 0.9666679382324219 tempalte acc: 0.8003832817077636
+---> molecule label loss: 1.5751996994018556 molecule acc: 0.6834919929504395
+---> kl loss: 0.9393120765686035
+---> reconstruction loss: 21.797550106048583
+Best model updated at epoch 97, val_loss = 36.921783
+Epoch 97 seconds 0.7669 validation 36.921783
+
+Training Epochs:  98%|█████████▊| 98/100 [01:16<00:01,  1.31epoch/s, val_loss=36.9218, patience=2/10]
+Training Epochs:  98%|█████████▊| 98/100 [01:17<00:01,  1.31epoch/s, val_loss=36.9373, patience=0/10]---> pred loss: 15.975860595703125 pred acc: tensor(0.7430)
+---> stop loss: 3.3950157165527344 stop acc: tensor(0.9620)
+---> template loss: 0.9670418739318848 tempalte acc: 0.7994812965393067
+---> molecule label loss: 1.5779121398925782 molecule acc: 0.6847002983093262
+---> kl loss: 0.9405731201171875
+---> reconstruction loss: 21.915830993652346
+No improvement for 1/10 epochs
+Epoch 98 seconds 0.7557 validation 36.937279
+
+Training Epochs:  99%|█████████▉| 99/100 [01:17<00:00,  1.32epoch/s, val_loss=36.9373, patience=0/10]
+Training Epochs:  99%|█████████▉| 99/100 [01:17<00:00,  1.32epoch/s, val_loss=37.0020, patience=1/10]---> pred loss: 15.90675048828125 pred acc: tensor(0.7433)
+---> stop loss: 3.398331069946289 stop acc: tensor(0.9620)
+---> template loss: 0.9666327476501465 tempalte acc: 0.7998300552368164
+---> molecule label loss: 1.569784450531006 molecule acc: 0.6855052471160888
+---> kl loss: 0.9423237800598144
+---> reconstruction loss: 21.841498851776123
+No improvement for 2/10 epochs
+Epoch 99 seconds 0.7563 validation 37.001968
+
+Training Epochs: 100%|██████████| 100/100 [01:17<00:00,  1.32epoch/s, val_loss=37.0020, patience=1/10]
+Training Epochs: 100%|██████████| 100/100 [01:17<00:00,  1.29epoch/s, val_loss=37.0020, patience=1/10]
+Best model saved: weights/hidden_size_100_latent_size_100_depth_2_beta_1.0_lr_0.001/bvae_best_model_with.pt
+Loop seconds 77.880 total 146.321
+Eager fallback batches 0

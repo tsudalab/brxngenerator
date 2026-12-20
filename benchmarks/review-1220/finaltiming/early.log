@@ -1,0 +1,56 @@
+[Warning] Visualization dependencies not available. Some plotting functions will be disabled.
+[ECC] VAE without ECC: binary_size=50
+Model -- Epoch 0 error on validation set: 0.0737, r2 on validation set: -0.6816
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4116
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4405
+Model -- Epoch 300 error on validation set: 0.0246, r2 on validation set: 0.4387
+Model -- Epoch 400 error on validation set: 0.0244, r2 on validation set: 0.4431
+Model -- Epoch 500 error on validation set: 0.0243, r2 on validation set: 0.4458
+Model -- Epoch 600 error on validation set: 0.0242, r2 on validation set: 0.4469
+Model -- Epoch 700 error on validation set: 0.0244, r2 on validation set: 0.4434
+Model -- Epoch 800 error on validation set: 0.0242, r2 on validation set: 0.4474
+Model -- Early stopping at epoch 811. Best epoch was 510 with error 0.0242.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18073
+Writing results to: ./1_qed.txt
+FM, Ising, decode 0.7215552919660695 0.07331337500363588 0.7847072500153445
+Model -- Epoch 0 error on validation set: 0.0742, r2 on validation set: -0.6933
+Model -- Epoch 100 error on validation set: 0.0258, r2 on validation set: 0.4102
+Model -- Epoch 200 error on validation set: 0.0246, r2 on validation set: 0.4373
+Model -- Epoch 300 error on validation set: 0.0243, r2 on validation set: 0.4450
+Model -- Epoch 400 error on validation set: 0.0244, r2 on validation set: 0.4420
+Model -- Epoch 500 error on validation set: 0.0244, r2 on validation set: 0.4428
+Model -- Epoch 600 error on validation set: 0.0243, r2 on validation set: 0.4455
+Model -- Epoch 700 error on validation set: 0.0243, r2 on validation set: 0.4442
+Model -- Epoch 800 error on validation set: 0.0243, r2 on validation set: 0.4444
+Model -- Epoch 900 error on validation set: 0.0244, r2 on validation set: 0.4428
+Model -- Early stopping at epoch 987. Best epoch was 686 with error 0.0241.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 2 new unique and valid molecules.
+========Training set updated. New size: 18074
+Writing results to: ./1_qed.txt
+FM, Ising, decode 0.7942499589989893 0.06590095796855167 0.6482705000089481
+Model -- Epoch 0 error on validation set: 0.0580, r2 on validation set: -0.3244
+Model -- Epoch 100 error on validation set: 0.0257, r2 on validation set: 0.4141
+Model -- Epoch 200 error on validation set: 0.0245, r2 on validation set: 0.4401
+Model -- Epoch 300 error on validation set: 0.0244, r2 on validation set: 0.4432
+Model -- Epoch 400 error on validation set: 0.0242, r2 on validation set: 0.4472
+Model -- Epoch 500 error on validation set: 0.0243, r2 on validation set: 0.4457
+Model -- Epoch 600 error on validation set: 0.0245, r2 on validation set: 0.4403
+Model -- Epoch 700 error on validation set: 0.0245, r2 on validation set: 0.4396
+Model -- Epoch 800 error on validation set: 0.0245, r2 on validation set: 0.4403
+Model -- Epoch 900 error on validation set: 0.0246, r2 on validation set: 0.4391
+Model -- Early stopping at epoch 955. Best epoch was 654 with error 0.0241.
+Best torchfm model loaded.
+========Updating dataset with new solutions=========
+Shape of new binary vector: torch.Size([1, 50])
+Generated 5 new unique and valid molecules.
+========Training set updated. New size: 18075
+Writing results to: ./1_qed.txt
+FM, Ising, decode 0.8295393330045044 0.08778037497540936 0.3467858750373125
+Total Running Time 4.352175583015196

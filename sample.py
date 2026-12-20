@@ -153,7 +153,7 @@ mpn = MPN(hidden_size, depth)
 model = bFTRXNVAE(fragmentDic, reactantDic, templateDic, hidden_size, latent_size, depth, 
                   fragment_embedding=None, reactant_embedding=None, template_embedding=None,
                   device=device, ecc_type=ecc_type, ecc_R=ecc_R).to(device)
-checkpoint = torch.load(w_save_path, map_location=device)
+checkpoint = torch.load(w_save_path, map_location=device, weights_only=True)
 model.load_state_dict(checkpoint)
 model.eval()
 print("loaded model....")

@@ -175,7 +175,7 @@ def check_aroma(cand_mol, ctr_node, nei_nodes):
         return 1000
     else:
         return -0.001 
-def enum_assemble(node, neighbors, prev_nodes=[], prev_amap=[]):
+def enum_assemble(node, neighbors, prev_nodes=[], prev_amap=[], *, first_only=False):
 	all_attach_confs = []
 	singletons = [nei_node.nid for nei_node in neighbors + prev_nodes if nei_node.mol.GetNumAtoms() == 1]
 
@@ -199,7 +199,13 @@ def enum_assemble(node, neighbors, prev_nodes=[], prev_amap=[]):
 			if smiles in cand_smiles:
 				continue
 			cand_smiles.add(smiles)
-			candidates.append(amap)
+			if first_only:
+				# Feasibility checks need just one complete legal attachment.
+				search(amap, depth + 1)
+				if all_attach_confs:
+					return
+			else:
+				candidates.append(amap)
 		if len(candidates) == 0:
 			return
 		for new_amap in candidates:
