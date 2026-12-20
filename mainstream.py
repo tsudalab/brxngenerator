@@ -10,12 +10,12 @@ import logging
 from tqdm import tqdm
 import sys
 
-# 1. 从配置文件和工具文件中导入
+# Configuration and optimization utilities
 from brxngenerator.utils import core as config
 from brxngenerator.core import binary_vae_utils
 
-# 2. 导入所有必要的第三方和自定义库
-# 确保 rxnft_vae 模块在 Python 路径中
+# Reaction trees, fragment vocabularies and the VAE
+# Run from the repository root so the package is importable.
 from brxngenerator.chemistry.reactions.reaction import ReactionTree, extract_starting_reactants, StartingReactants, Templates, extract_templates
 from brxngenerator.chemistry.fragments.fragment import FragmentVocab, FragmentTree
 from brxngenerator.core.vae import bFTRXNVAE
@@ -125,7 +125,7 @@ def main(seed_to_run, subset=None, iterations=None, weights=None, fm_epochs=None
     logging.info(f"Total Running Time: {end_time - start_time:.2f} seconds")
     print(f"\nOptimization finished. Total time: {end_time - start_time:.2f} seconds")
 
-# main.py (末尾部分)
+# Command-line entry point
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run Molecule Optimization with a specific random seed.")

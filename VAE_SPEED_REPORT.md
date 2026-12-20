@@ -1,57 +1,57 @@
-# VAE 全量训练加速实测
+# Full VAE training benchmark
 
-在 double-rtx 上使用单张 RTX 4090，参数组 0，随机种子 42。20,080 条可用路线按原顺序切分，训练 19,080 条，验证 1,000 条。每轮 19 个满批和 1 个 80 条的尾批。保留混合精度、温度与 KL 调度、验证、早停及每轮存档。
+We used one RTX 4090 on double-rtx, parameter set 0 and seed 42. The original order of the 20,080 usable routes yielded 19,080 training routes and 1,000 validation routes. Each epoch included 19 full batches and a final batch of 80 routes. We kept mixed precision, temperature and KL schedules, validation, early stopping and per-epoch checkpoints.
 
-## 时间和验证结果
+## Timing and validation
 
-| 版本 | 100 轮训练循环 | 对照倍数 | 整条命令 | 最佳验证损失 ↓ |
+| Version | Training loop (100 epochs) | Speedup | Full command | Best validation loss ↓ |
 |---|---:|---:|---:|---:|
-| 修复后原版 | 8,686 秒 | 1× | 未单独计时 | 36.915565 |
-| 快速版同步存档 | 86.681 秒 | 100.2× | 158.074 秒 | 36.896152 |
-| **快速版异步存档** | **77.880 秒** | **111.5×** | **149.673 秒** | **36.921783** |
+| Baseline with fixes | 8,686 s | 1× | No separate timing | 36.915565 |
+| Fast, synchronous checkpoints | 86.681 s | 100.2× | 158.074 s | 36.896152 |
+| **Fast, asynchronous checkpoints** | **77.880 s** | **111.5×** | **149.673 s** | **36.921783** |
 
-最终版最后 10 轮平均 0.7603 秒，按原版相同区间的 80.39 秒计算为 105.7 倍。全部 2,000 批都走快速路径。最佳验证损失出现在 epoch 97，较基线高 0.00622（0.017%）。准备阶段耗时 68.442 秒。100 倍目标适用于训练循环，尚未在含数据准备的整条命令上得到验证。
+The last ten epochs averaged 0.7603 seconds each, a 105.7× speedup over the baseline’s 80.39 seconds for the same interval. All 2,000 batches used the fast path. Validation loss reached its minimum at epoch 97, 0.00622 (0.017%) above baseline. Preparation took 68.442 seconds. The training loop exceeded the 100× target. The full command lacks a comparable baseline timing.
 
-[修复后原版日志](benchmarks/review-1220/fixed/train.log) 中前 90 轮耗时 2 小时 11 分 23 秒，恢复后的 10 轮耗时 13 分 23 秒。剔除了显存不足时未完成的那轮和中断时间。基线来自上一轮实验，硬件负载可能不同。对照版本为 [实验报告](EXPERIMENT_REPORT.md) 中的 C 组。历史 legacy 分支缺少可直接运行的完整代码。
+The [baseline log](benchmarks/review-1220/fixed/train.log) shows 2 hours 11 minutes 23 seconds for the first 90 epochs and 13 minutes 23 seconds for the final ten after resuming. We excluded downtime and the partial epoch interrupted by a GPU memory error. Hardware load may have differed during the earlier baseline run, group C in the [experiment report](EXPERIMENT_REPORT.md). The historical legacy branch lacks a complete runnable implementation.
 
-训练循环包含 CUDA 图预热、每轮重新打乱、前向与反向传播、参数更新、验证和等待存档结束。整条命令还包括 Python 启动、读取数据、RDKit 拆分分子、构建词表和打包图。两次快速训练都从随机初始化开始，机器已有 Triton 编译缓存。
+Loop timing includes CUDA graph warmup, shuffling each epoch, forward and backward passes, parameter updates, validation and the final wait for checkpoint writes. The full command also includes Python startup, input loading, RDKit fragmentation, vocabulary construction and graph packing. Both fast runs started with random weights on a machine with a warm Triton compilation cache.
 
-## 实现与复现
+## Implementation and reproduction
 
 ```bash
 OMP_NUM_THREADS=4 PYTHONHASHSEED=42 python trainvae.py -n 0 --fast --epochs 100
 ```
 
-使用带 CUDA 和 Triton 的 PyTorch 环境。本次测试使用 PyTorch 2.16.0+cu132。相同参数组共用输出目录，复现实验时请保留原权重副本。继续训练时加上 `--resume` 并提高总轮数。
+Use PyTorch with CUDA and Triton. This run used PyTorch 2.16.0+cu132. Runs with the same parameter set share an output directory, so preserve existing weights before repeating the experiment. To resume, add `--resume` and raise the total epoch count.
 
-- [打包计算](brxngenerator/core/packed_vae.py) 预处理树依赖和分子拓扑。每步仍使用当前模型参数重新计算特征。只屏蔽额外填充，保留批内原有的注意力范围。
-- [CUDA 图](brxngenerator/core/graph_training.py) 分别记录满批和尾批，重放时更新输入、随机采样、温度和 KL 系数。超出容量的批次使用动态形状计算。存档线程等待 CPU 快照复制完成，再写入临时文件并原子替换。
-- [Triton 注意力](brxngenerator/core/cuda_attention.py) 通过路线编号读取编码器输出，多次读取的梯度累加到共享缓冲区。较大隐藏层使用 PyTorch 实现。
+- [Packed computation](brxngenerator/core/packed_vae.py) preprocesses tree dependencies and molecular topology. Each step recomputes features with current weights. Masking only the additional padding preserves the original attention span within each batch.
+- [CUDA graphs](brxngenerator/core/graph_training.py) capture full and short batches separately. Replay updates inputs, random samples, temperature and KL weight. Oversized batches use dynamic shapes. The checkpoint thread waits for the CPU snapshot, writes a temporary file and replaces the checkpoint atomically.
+- [Triton attention](brxngenerator/core/cuda_attention.py) reads encoder outputs by route ID and accumulates gradients from repeated reads into a shared buffer. Larger hidden layers use the PyTorch implementation.
 
-## 正确性与局限
+## Correctness and limitations
 
-[单元测试](tests/test_packed_vae.py) 对照原树计算检查普通与 ECC 模型的前向结果及参数梯度，覆盖动态形状和填充。CPU 测试 27 项通过，另一个 CUDA 注意力测试在 double-rtx 单独通过。500 条输入子集完成保存和续训。
+[Unit tests](tests/test_packed_vae.py) compare forward results and parameter gradients with the original tree implementation for standard and ECC models, covering dynamic and padded shapes. All 27 CPU tests passed. The CUDA attention test passed separately on double-rtx. A 500-input subset verified checkpoint saving and resumption.
 
-固定同一个 1,000 条路线的随机批次和 Gumbel 噪声，GPU 全精度总损失均为 145.126724，梯度向量相对 L2 误差约 3.0×10⁻⁷。混合精度损失分别为 145.126740 和 145.126724，缩放 4096 后梯度相对误差约 2.49%。混合精度归约顺序、GPU 随机数和批次顺序都会影响训练轨迹。单次验证损失接近不能证明生成质量提升，本轮未重新做分子采样和 Ising 优化。
+With the same random batch of 1,000 routes and fixed Gumbel noise, both full-precision GPU losses were 145.126724. Relative L2 gradient error was about 3.0×10⁻⁷. Mixed-precision losses were 145.126740 and 145.126724, with about 2.49% relative gradient error at a scale of 4096. Reduction order, GPU random draws and batch order can all change training trajectories. Similar validation losses alone cannot establish better generation quality. This timing test excluded sampling and Ising optimization.
 
-另取两个不同批次，分别更改温度和 KL 系数，在相同随机数状态下对照 CUDA 图重放与逐步执行的打包版本。两次总损失分别为 142.025238 和 145.476364，两种执行方式在显示精度内相同，梯度相对误差分别为 0.083% 和 0.096%。
+On two additional batches, we varied temperature and KL weight and compared CUDA graph replay with eager packed execution from the same random states. Both methods matched at the displayed precision for total losses of 142.025238 and 145.476364. Relative gradient errors were 0.083% and 0.096%.
 
-[每轮指标](vae_speed_metrics.csv) · [同步存档日志](benchmarks/vae-speed/full/sync.log) · [异步存档日志](benchmarks/vae-speed/full/run.log) · [最佳权重](benchmarks/vae-speed/full/bvae_best_model_with.pt) · [片段词表](benchmarks/vae-speed/full/fragment_vocab.txt)
+[Per-epoch metrics](vae_speed_metrics.csv) · [Synchronous log](benchmarks/vae-speed/full/sync.log) · [Asynchronous log](benchmarks/vae-speed/full/run.log) · [Best weights](benchmarks/vae-speed/full/bvae_best_model_with.pt) · [Fragment vocabulary](benchmarks/vae-speed/full/fragment_vocab.txt)
 
-## 最佳权重的原始采样评估
+## Prior sampling with the best checkpoint
 
-本机 CPU 使用参数组 0、种子 42、Gumbel 温度 0.4，每次最多尝试解码 50 次。新模型从启动到结束耗时 124.95 秒，包含重建数据集。对照组取自上次修复重训版 C 的原始采样文件。两组均未做 Ising 优化。
+The local CPU run used parameter set 0, seed 42, Gumbel temperature 0.4 and up to 50 decoding attempts per draw. The new model took 124.95 seconds including dataset reconstruction. The baseline used the original samples from group C. Both groups used prior sampling without Ising optimization.
 
-| 指标 | 修复重训版 C | 快速版 epoch 97 |
+| Metric | C Retrained with fixes | Fast model at epoch 97 |
 |---|---:|---:|
-| 返回产物的采样次数 | 12/100 | 16/100 |
-| 唯一有效分子 | 12 | 16 |
-| 训练集外唯一分子 | 12 | 16 |
-| 平均 QED | 0.55675 | 0.67217 |
-| 中位 QED | 0.59126 | 0.68651 |
-| 最高 QED | 0.80157 | 0.92995 |
+| Draws returning a product | 12/100 | 16/100 |
+| Unique valid molecules | 12 | 16 |
+| Unique molecules absent from training | 12 | 16 |
+| Mean QED | 0.55675 | 0.67217 |
+| Median QED | 0.59126 | 0.68651 |
+| Peak QED | 0.80157 | 0.92995 |
 | QED ≥ 0.8 | 1 | 4 |
 
-RDKit 解析全部返回的产物，并按规范化 SMILES 去重后计算 QED。新颖性相对于训练集 19,074 个唯一产物。采样有效率提高 4 个百分点，但单种子小样本不足以判断稳定性。返回产物不代表路线已通过实验验证。
+RDKit parsed all products and computed QED after deduplication by canonical SMILES. Novelty used 19,074 unique training products as a reference. Sampling validity rose by four percentage points. This small single-seed sample cannot establish stability, and returning a product does not establish experimental feasibility.
 
-[逐分子对比](vae_sample_metrics.csv) · [新模型生成路线](benchmarks/vae-speed/sample/generated_reactions.txt) · [采样日志](benchmarks/vae-speed/sample/sample.log)
+[Per-molecule comparison](vae_sample_metrics.csv) · [New model routes](benchmarks/vae-speed/sample/generated_reactions.txt) · [Sampling log](benchmarks/vae-speed/sample/sample.log)

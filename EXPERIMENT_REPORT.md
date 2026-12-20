@@ -1,117 +1,117 @@
-# BRXN 全量复现实验与 legacy 对比
+# Full BRXN reproduction and legacy comparison
 
-[后续实验报告](FAST_EXPERIMENT_REPORT.md) 增加了加速训练版 D 的 100 次采样、100 轮本地 Ising 优化和 legacy 权重核验。
+The [follow-up report](FAST_EXPERIMENT_REPORT.md) adds 100 sampling draws and 100 local Ising rounds for accelerated model D, plus a check of the legacy weights.
 
-更新于 2026-12-20 17:10:30 JST。两组实验均已完成。
+Updated 2026-12-20 at 17:10:30 JST. Both training runs finished.
 
-**结论**　按采样有效率和优化平均 QED 分类，修复并重训属于情况 ④。有效路线仍为 12/100，平均 QED 从 0.59999 变为 0.59866，差距很小。QED ≥ 0.9 的唯一分子从 14 个降到 3 个。固定旧权重、只修复推理属于情况 ②，平均 QED 提高，但有效率和高分产物数量下降。单种子实验尚不支持把重训版视为质量升级。
+**Retraining with fixes fell into case 4.** Valid routes stayed at 12/100 and mean optimized QED moved from 0.59999 to 0.59866. Unique molecules with QED ≥ 0.9 fell from 14 to 3. Fixing inference alone with the same weights fell into case 2. Mean QED rose while validity and the number of high-scoring products fell. This single-seed experiment does not establish a quality gain from retraining.
 
-**速度**　最新版 100 轮优化循环实测 144.93 秒，包含数据准备的优化命令约 4 分 16 秒。122.3 倍来自同一检查点的 3 轮循环对比。全量训练耗时超过两小时，独立计时。
+**Runtime.** The updated optimization loop took 144.93 seconds for 100 rounds. The full optimization command including preparation took about 4 minutes 16 seconds. The 122.3× speedup comes from a separate three-round comparison using the same checkpoint. Full training took over two hours and was timed separately.
 
-**核验**　共重算 1,072 条输出的 QED，统一旧版负号后与文件记录完全一致。两组权重的本地与远端 SHA-256 一致。23 项测试通过，编译与差异检查通过。建议保留修正的优化方向和类别对编码，优先复测多种种子下高分产物数量，并单独对学习率衰减做消融。
+**Verification.** Recomputing QED for 1,072 records matched the saved scores after correcting the old sign convention. Local and remote SHA-256 hashes matched for both checkpoints. All 23 tests, compilation and diff checks passed. Keep the corrected objective direction and paired categorical encoding. Prioritize a multi-seed comparison of high-scoring product counts and test learning-rate decay separately.
 
-[重训最佳权重](benchmarks/review-1220/fixed/bvae_best_model_with.pt) · [词表](benchmarks/review-1220/fixed/fragment_vocab.txt) · [结果明细](benchmarks/review-1220/fixed/Results/1_qed.txt)
+[Best retrained weights](benchmarks/review-1220/fixed/bvae_best_model_with.pt) · [Vocabulary](benchmarks/review-1220/fixed/fragment_vocab.txt) · [Detailed results](benchmarks/review-1220/fixed/Results/1_qed.txt)
 
-## 对照实验
+## Controlled comparison
 
-| 指标 | 修复版 | 修复前 master（93f45b5） |
+| Metric | With fixes | Original master (93f45b5) |
 |---|---:|---:|
-| 状态 | 已完成 | 已完成 |
-| 已验证轮数 | 100 | 82 |
-| 最低验证损失 | 36.91557 | 36.14658 |
-| 最佳 epoch（从 0 起） | 95 | 71 |
-| 共同完成的第 82 轮验证损失 | 37.15078 | 36.42379 |
-| 有效路线 / 100 | 12 | 12 |
-| 采样中唯一有效分子数 | 12 | 12 |
-| 已完成优化轮数 / 100 | 100 | 100 |
-| 优化得到的唯一有效分子数 | 321 | 436 |
-| 平均 QED | 0.59866 | 0.59999 |
-| 最高 QED | 0.92568 | 0.93648 |
-| 前 10 名平均 QED | 0.88229 | 0.91520 |
+| Status | Complete | Complete |
+| Validated epochs | 100 | 82 |
+| Best validation loss | 36.91557 | 36.14658 |
+| Best epoch (zero-based) | 95 | 71 |
+| Validation loss after 82 epochs in both runs | 37.15078 | 36.42379 |
+| Valid routes / 100 | 12 | 12 |
+| Unique valid sampled molecules | 12 | 12 |
+| Completed optimization rounds / 100 | 100 | 100 |
+| Unique valid optimized molecules | 321 | 436 |
+| Mean QED | 0.59866 | 0.59999 |
+| Peak QED | 0.92568 | 0.93648 |
+| Mean QED of top 10 | 0.88229 | 0.91520 |
 
-前 82 轮内，修复版最低验证损失相对修复前变化 +2.78%。验证损失越低越好。
-修复版相对修复前，平均 QED 变化 -0.00134，最高 QED 变化 -0.01081。QED 越高越好。
+Over the first 82 epochs, the best validation loss with fixes was 2.78% higher. Lower loss is better.
+Mean QED changed by −0.00134 and peak QED by −0.01081 relative to the original version. Higher QED is better.
 
-## 结果分类
+## Outcome classification
 
-**④ 两项都未提高。有效率变化 +0 个百分点。**
+**Case 4. Neither metric improved. Sampling validity changed by zero percentage points.**
 
-| 情况 | 有效路线比例 | 优化后平均 QED | 判断 |
+| Case | Valid route rate | Mean optimized QED | Interpretation |
 |---|---|---|---|
-| ① | 提高 | 提高 | 两个环节都观察到收益 |
-| ② | 未提高 | 提高 | 关注得分提高时产物数量是否减少 |
-| ③ | 提高 | 未提高 | 采样成功率改善，平均得分未改善 |
-| ④ | 未提高 | 未提高 | 需拆分训练和推理改动做消融 |
+| 1 | Higher | Higher | Gains in both stages |
+| 2 | No increase | Higher | Check whether the product count fell as scores rose |
+| 3 | Higher | No increase | More successful draws without a gain in mean score |
+| 4 | No increase | No increase | Separate the effects of training and inference changes |
 
-按修复版相对修复前 master 的实测值分类。未提高包括持平和下降，单次结果不代表统计显著。验证损失单独考察。
+This classification compares the fixed version with the original master. No increase includes ties and declines. A single run cannot establish statistical significance. Validation loss is assessed separately.
 
-## 固定权重，区分推理和训练的影响
+## Separating inference and training effects
 
-A 和 B 共用同一份修复前权重，已逐字节核对。B 换用修复后的先验采样和正向 FM/QUBO 目标。C 延用 B 的推理流程，并用修复后的模型重新训练。三组都使用本机 Ising 求解器和同样的加速实现。
+A and B used byte-identical original weights. B corrected prior sampling and used a positive FM/QUBO objective. C kept B’s inference pipeline and retrained with the fixes. All three used the same accelerated implementation and local Ising solver.
 
-| 指标 | A 修复前 | B 仅修复推理 | C 修复并重训 |
+| Metric | A Original master | B Inference fixes only | C Retrained with fixes |
 |---|---:|---:|---:|
-| 采样有效路线 / 100 | 12 | 9 | 12 |
-| 采样唯一有效分子 | 12 | 9 | 12 |
-| 采样新颖分子 | 12 | 9 | 12 |
-| 优化唯一有效分子 | 436 | 315 | 321 |
-| 优化新颖分子 | 432 | 290 | 314 |
-| 优化新颖率 | 99.08% | 92.06% | 97.82% |
-| 优化平均 QED | 0.59999 | 0.61404 | 0.59866 |
-| 优化中位 QED | 0.64675 | 0.61813 | 0.59180 |
-| 优化最高 QED | 0.93648 | 0.94610 | 0.92568 |
-| 前 10 名平均 QED | 0.91520 | 0.90694 | 0.88229 |
-| QED ≥ 0.8 的分子数 | 103 | 42 | 30 |
-| QED ≥ 0.9 的分子数 | 14 | 3 | 3 |
-| 100 轮优化耗时（秒） | 169.29 | 124.20 | 144.93 |
+| Valid sampled routes / 100 | 12 | 9 | 12 |
+| Unique sampled molecules | 12 | 9 | 12 |
+| Novel sampled molecules | 12 | 9 | 12 |
+| Unique optimized molecules | 436 | 315 | 321 |
+| Novel optimized molecules | 432 | 290 | 314 |
+| Novelty after optimization | 99.08% | 92.06% | 97.82% |
+| Mean optimized QED | 0.59999 | 0.61404 | 0.59866 |
+| Median optimized QED | 0.64675 | 0.61813 | 0.59180 |
+| Highest optimized QED | 0.93648 | 0.94610 | 0.92568 |
+| Mean QED of top 10 | 0.91520 | 0.90694 | 0.88229 |
+| Molecules with QED ≥ 0.8 | 103 | 42 | 30 |
+| Molecules with QED ≥ 0.9 | 14 | 3 | 3 |
+| Time for 100 optimization rounds (s) | 169.29 | 124.20 | 144.93 |
 
-新颖性以训练集的 19,074 个规范化唯一 SMILES 为参照，分母为各组唯一有效分子数。有效路线依据原采样脚本返回产物的次数统计，未独立验证化学实验可行性。QED 阈值仅用于比较分布。
+Novelty compares each group’s unique valid molecules against 19,074 unique canonical training SMILES. A route counts as valid when the sampler returns a product. Laboratory feasibility was not independently verified. QED thresholds describe the score distribution.
 
-- 固定权重，替换采样和优化逻辑后，采样有效率变化 -3 个百分点，优化平均 QED 变化 +0.01405，唯一有效分子数变化 -121。
-- 固定推理逻辑，更换训练得到的权重后，采样有效率变化 +3 个百分点，优化平均 QED 变化 -0.01538，唯一有效分子数变化 +6。
+- With weights fixed, changing sampling and optimization reduced validity by 3 percentage points, raised mean optimized QED by 0.01405 and yielded 121 fewer unique valid molecules.
+- With inference fixed, switching to retrained weights raised validity by 3 percentage points, lowered mean optimized QED by 0.01538 and yielded 6 more unique valid molecules.
 
-B 与 A 同时改变分数方向和交互项系数，无法区分两者各自贡献。C 与 B 包含 S/F 特征、学习率和训练随机轨迹的影响。
+A and B differ in both score direction and interaction coefficients, so their individual effects remain uncertain. C versus B also reflects sulfur and fluorine features, the learning-rate schedule and stochastic training trajectories.
 
-![两组验证损失曲线](validation_plots/review_loss.svg)
+![Validation loss for both runs](validation_plots/review_loss.svg)
 
-[三组指标 CSV](experiment_metrics.csv) · [逐分子计分](benchmarks/review-1220/scored.csv) · [仅修复推理的实验记录](benchmarks/review-1220/inference/)
+[Three-way metrics CSV](experiment_metrics.csv) · [Per-molecule scores](benchmarks/review-1220/scored.csv) · [Inference-only records](benchmarks/review-1220/inference/)
 
-## legacy 能否作为数值基线
+## Can legacy serve as a numerical baseline?
 
-原始分支 deeeb1b 执行训练时缺少 brxngenerator.chemistry.utils，见 [启动日志](benchmarks/review-1220/legacy/legacy.log)。其 models.py 中 MPN 使用占位向量，反应解码器返回零损失与占位反应树。直接补齐导入仍无法得到可比较的生成结果。
+Training on `deeeb1b` failed because `brxngenerator.chemistry.utils` was missing. See the [startup log](benchmarks/review-1220/legacy/legacy.log). In `models.py`, the MPN uses placeholder vectors and the reaction decoder returns zero loss and a placeholder reaction tree. Restoring imports alone would leave generation incomplete.
 
-仓库的 [legacy 历史记录](benchmarks/review-1220/legacy/loss_record_with_legacy_vocab.txt) 有四段独立的 epoch 0–4，最低验证损失分别为 103.9879、101.9081、84.0768、67.8512。原始词表顺序、数据范围和对应提交无法确认，不能据此推算相对提升。README 记录的修复前 master 全量历史结果为验证损失 35.674，采样有效率 11/100。历史记录与本次重跑分开统计。
+The [legacy history](benchmarks/review-1220/legacy/loss_record_with_legacy_vocab.txt) contains four separate runs of epochs 0–4. Their minimum validation losses were 103.9879, 101.9081, 84.0768 and 67.8512. The original vocabulary order, dataset scope and commits are unknown, so relative improvements cannot be inferred. The README records a historical full run of the original master with validation loss 35.674 and validity 11/100. We keep these historical results separate from the reruns.
 
-## 版本差异与解释
+## Implementation differences
 
-- legacy 每个分支用 100 个硬二进制位，词表顺序依赖集合遍历。master 每个分支用 50 个二分类位，保存排序词表，并实现完整的反应解码。修复版让采样遵循训练的类别对格式。
-- 修复版将 S 和 F 拆成独立类别，旧权重加载时复制原 unknown 列。学习率每 30 轮减半。ECC 使用直通梯度，当前参数组未启用 ECC。
-- legacy 与修复前 master 都用负分数训练并最大化目标。修复版最大化正 QED，对称 QUBO 的非对角项减半，偏置作为常数单独保留。legacy 使用 Gurobi，本次两组都在本机使用 IsingMachineSolver。
-- 新颖性按规范化 SMILES 与训练集比较，ECE 缺少真实标签时不报告数值。此次未用代理标签估计 ECE。
+- Legacy used 100 hard bits per branch and a vocabulary ordered by set iteration. Master uses 50 two-class bits per branch, saves a sorted vocabulary and implements full reaction decoding. The fixes align sampling with the paired categorical representation used in training.
+- The fixes give sulfur and fluorine separate categories. Loading old weights copies the original unknown column. The learning rate halves every 30 epochs. ECC uses straight-through gradients and was disabled in this parameter set.
+- Legacy and the original master both trained on negative scores while maximizing the objective. The fixed version maximizes positive QED, halves off-diagonal terms in the symmetric QUBO and keeps the bias as a separate constant. Legacy used Gurobi. Both reruns used the local IsingMachineSolver.
+- Novelty compares canonical SMILES with the training set. Expected calibration error (ECE) requires ground-truth labels. We used no proxy labels to estimate ECE.
 
-## 复现条件
+## Reproduction settings
 
-double-rtx 两张 GPU 各跑一组，从头训练，参数组 0，隐藏层和潜变量宽度均为 100，深度 2，batch 1000，学习率 0.001，最多 100 轮，早停耐心 10，训练种子 42。21,218 条输入中 20,080 条成功构建片段树，前 1,000 条验证，其余 19,080 条训练。两组数据和 271 项词表的 SHA-256 相同。原文件最后一行无换行符，实际解析数比 README 多 1 条。
+Each run trained from scratch on one of the two GPUs on double-rtx. Parameter set 0 used hidden and latent widths of 100, depth 2, batch size 1,000, learning rate 0.001, up to 100 epochs, patience 10 and seed 42. Of 21,218 inputs, 20,080 yielded fragment trees. The first 1,000 served as validation and the remaining 19,080 as training. Both datasets and 271-entry vocabularies had matching SHA-256 hashes. The source lacks a final newline, so parsing returned one more record than the README count.
 
-使用各组最佳权重在本机 CPU 采样 100 次，种子 42，每次最多 50 次解码。优化种子 1，100 轮，FM 最多 10,000 个 epoch，耐心 300。两组共用二进制 FM 梯度、Adam 更新、片段前缀复用和反应批量解码，保留各自目标、矩阵和解码逻辑。由 RDKit 按规范化 SMILES 去重并重算正向 QED，避免旧文件负号影响。单种子结果不能区分各项改动的独立贡献。
+Each best checkpoint generated 100 prior draws on the local CPU with seed 42 and up to 50 decoding attempts per draw. Optimization used seed 1 and 100 rounds, with up to 10,000 FM epochs and patience 300. Both versions shared binary FM gradients, Adam updates, fragment prefix reuse and batched reaction decoding while retaining their own objectives, matrices and decoding logic. RDKit deduplicated canonical SMILES and recomputed positive QED to account for the old negative scores. One seed cannot isolate the contributions of individual changes.
 
-[修复版记录](benchmarks/review-1220/fixed/) · [修复前记录](benchmarks/review-1220/before/) · [原始复核报告](CODE_REVIEW_REPORT.md)
+[Fixed run](benchmarks/review-1220/fixed/) · [Original run](benchmarks/review-1220/before/) · [Initial code review](CODE_REVIEW_REPORT.md)
 
-## 提速实测
+## Optimization speed benchmark
 
-在同一台本地机器上，用同一份中途检查点、全量数据、种子 1 和本地 Ising 求解器各跑 3 轮。没有缩短最大训练轮数、早停耐心或每轮最多 5,000 次解码的预算。
+Both versions ran three rounds on the same local machine with the same intermediate checkpoint, full dataset, seed 1 and local Ising solver. The training epoch cap, early-stopping patience and budget of up to 5,000 decoding attempts per round stayed fixed.
 
-| 环节 | [加速前](benchmarks/review-1220/timing/pilot.log) | [加速后](benchmarks/review-1220/cli/pilot.log) | 速度比 |
+| Stage | [Before acceleration](benchmarks/review-1220/timing/pilot.log) | [After acceleration](benchmarks/review-1220/cli/pilot.log) | Speedup |
 |---|---:|---:|---:|
-| 数据加载、构图和编码 | 101.05 秒 | 120.40 秒 | 0.84 倍 |
-| 3 轮优化循环 | 481.98 秒 | 3.94 秒 | 122.3 倍 |
-| 从开始读取数据到完成 3 轮 | 583.03 秒 | 124.35 秒 | 4.69 倍 |
-| 新增不同 SMILES 数 | 11 | 9 | — |
+| Loading, graph construction and encoding | 101.05 s | 120.40 s | 0.84× |
+| Three optimization rounds | 481.98 s | 3.94 s | 122.3× |
+| Start of loading through round three | 583.03 s | 124.35 s | 4.69× |
+| New distinct SMILES | 11 | 9 | — |
 
-额外两次使用预编码数据复测，循环耗时 [4.35 秒](benchmarks/review-1220/finaltiming/early.log) 和 [4.24 秒](benchmarks/review-1220/finaltiming/run-27686.log)。计时在训练和其他任务运行期间进行，负载存在波动。以上速度比仅适用于该测试，不能据此声称训练或 100 轮完整流程提速 122 倍。
+Two additional runs on pre-encoded data took [4.35 seconds](benchmarks/review-1220/finaltiming/early.log) and [4.24 seconds](benchmarks/review-1220/finaltiming/run-27686.log) for the loop. Concurrent training and other work caused load fluctuations. The 122.3× measurement applies only to this three-round loop. It does not establish the same speedup for training or a full 100-round run.
 
-主要改动包括共享同一潜变量下的片段树前缀、只搜索首个可行拼接、缓存化学反应、批量展开反应树和直接计算二进制 FM 梯度。单次解码的独立抽样保留，随机数顺序、批次浮点舍入和随后的优化轨迹会变化。两组正式实验都使用相同的加速实现，计时测试产物未混入正式结果。
+Changes included sharing fragment prefixes for the same latent, stopping at the first feasible assembly, caching reactions, expanding reaction trees in batches and computing binary FM gradients directly. Decoding retains independent draws, but random-number order, floating-point rounding and later optimization trajectories can change. Both formal runs used the accelerated implementation and excluded products from timing tests.
 
-## 运行限制
+## Interrupted run
 
-修复版第 91 轮（epoch 90）因 GPU 显存不足中断。前 90 轮结果保留，从 epoch 89 的完整训练状态续跑。恢复时限制了批量图缓存，并让 CPU 随机数状态在主机上恢复。原始检查点没有保存 CUDA 随机数、混合精度缩放状态或当时的打乱顺序，续训不能视为与未中断运行逐位一致。两组首轮均从随机初始化开始。
+The fixed run exhausted GPU memory during its 91st epoch (epoch 90). The first 90 epochs were retained and training resumed from the full state at epoch 89. Recovery limited the batched graph cache and restored the CPU random state on the host. The original checkpoint omitted CUDA random state, mixed-precision scaling state and the current shuffle order, so bitwise agreement with uninterrupted training cannot be assumed. Both runs began with random initialization.

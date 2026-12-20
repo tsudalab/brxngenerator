@@ -1,59 +1,59 @@
-# 本地 Ising 搜索预算与 QED 对照
+# Local Ising search budgets and QED benchmarks
 
-**10 个种子全部越过历史最高均值和最高单分。** 新方法限定为单步双反应物模板，先预测组合性质，再解码。它改变了搜索空间，不能把增益归因于同一算法跑得更久，也不能推断自由多步生成质量有同样改善。
+**All 10 seeds exceeded the previous best mean and peak QED.** The new method predicts properties before decoding and restricts the search to one-step reactions with two reactants. This changes the search space. The results do not establish a benefit from longer annealing or an equivalent gain in unconstrained multistep generation.
 
-## 同种子实测
+## Comparison at seed 1
 
-| 指标 | 之前最高均值组 B | 加速重训组 D | 新方案，种子 1 |
+| Metric | B (previous best mean) | D (accelerated training) | Guided search |
 |---|---:|---:|---:|
-| 优化轮数 | 100 | 100 | 100 |
-| 唯一产物 | 315 | 302 | 595 |
-| 平均 QED | 0.61404 | 0.59459 | **0.92573** |
-| 最高 QED | 0.94610 | 0.94457 | **0.94839** |
-| 前十平均 QED | 0.90694 | 0.88424 | 0.94801 |
-| QED ≥ 0.9 的唯一产物 | 3 | 2 | **470** |
+| Optimization rounds | 100 | 100 | 100 |
+| Unique products | 315 | 302 | 595 |
+| Mean QED | 0.61404 | 0.59459 | **0.92573** |
+| Peak QED | 0.94610 | 0.94457 | **0.94839** |
+| Mean QED of top 10 | 0.90694 | 0.88424 | 0.94801 |
+| Unique products with QED ≥ 0.9 | 3 | 2 | **470** |
 
-历史 B 和 D 取自[上次对照](FAST_EXPERIMENT_REPORT.md)。新方案种子 1 计算 600 个产物，含重复的均值 0.92588。全部 600 个都计入原始记录。与 B 相比，去重均值提高 0.31169，最高分提高约 0.00229。最高分提升幅度有限。用当前 RDKit 的默认权重分别最大化八个描述符的贡献，得到约 0.94845 的理想参考值，未考虑描述符间的相互制约。
+B and D come from the [previous comparison](FAST_EXPERIMENT_REPORT.md). Guided search logged all 600 products at seed 1. Including duplicates, mean QED was 0.92588. After deduplication, mean QED exceeded B by 0.31169 and peak QED by about 0.00229. There is little room to raise the peak. Maximizing the eight descriptor contributions independently with RDKit’s default weights gives an idealized reference of about 0.94845, ignoring dependencies between descriptors.
 
-## 稳定性与对照
+## Stability and controls
 
-种子 1–10，每次 100 轮，每轮 6 个实际解码。6,000 个结果全部可由 RDKit 解析，按种子去重后均值范围 0.92152–0.92657，最高分范围 0.94812–0.94839。各种子均值的平均值 0.92416，平均每次有 464.9 个唯一产物达到 0.9。合并后 4,690 个唯一产物均未出现在 19,074 个规范化训练产物中。这里的新颖性仅指不在该训练集内。
+Each seed from 1 to 10 ran for 100 rounds with six actual decodes per round. RDKit parsed all 6,000 products. After deduplication within each seed, mean QED ranged from 0.92152 to 0.92657 and peak QED from 0.94812 to 0.94839. The average of the seed means was 0.92416. An average of 464.9 unique products per run reached 0.9. None of the 4,690 unique products across runs appeared among the 19,074 canonical training products. Novelty here refers only to absence from that training set.
 
-下表取相同的种子 1–3，各列分别跨种子平均，每种模式都解码 600 次。
+Each entry below averages the same three seeds (1–3), with 600 decodes per mode per seed.
 
-| 选择方式 | 平均 QED | 每次最高 QED 的均值 | 唯一产物 | QED ≥ 0.9 |
+| Selection method | Mean QED | Mean of run maxima | Unique products | QED ≥ 0.9 |
 |---|---:|---:|---:|---:|
-| 从匹配组合中随机选 | 0.62638 | 0.93723 | 600.0 | 8.3 |
-| 仅用预测描述符排序 | **0.92416** | 0.94836 | 589.3 | 446.3 |
-| 加入 VAE 先验和 Ising 批量选择 | 0.92368 | 0.94836 | **594.0** | **460.0** |
+| Random compatible combinations | 0.62638 | 0.93723 | 600.0 | 8.3 |
+| Predicted descriptors alone | **0.92416** | 0.94836 | 589.3 | 446.3 |
+| Descriptors, VAE prior and Ising batch selection | 0.92368 | 0.94836 | **594.0** | **460.0** |
 
-主要收益来自预估性质。与仅排序相比，完整方案多得到约 14 个高分分子，平均分略低，最高分相同。三种子不足以推断差异的统计显著性。这里没有单独分离 VAE 先验和 Ising 多样性惩罚的贡献。
+Property prediction accounted for most of the gain. Adding the VAE prior and Ising selection produced about 14 more high-scoring molecules per run, a slightly lower mean and the same peak. Three seeds are insufficient to establish statistical significance. This comparison did not isolate the individual effects of the VAE prior and the Ising diversity penalty.
 
-## 搜索过程与边界
+## Search procedure and limitations
 
-1. 使用 D 的最佳 VAE 权重和首次求解前的 FM 快照，避免复用上一轮 100 次优化的反馈。FM 只在开始时提供片段潜变量，后续不反复拟合。另有一次使用末轮 FM 的探索实验，未并入正式结果。
-2. 用 19,080 条训练路线建立 52 个双反应物模板的角色索引，候选来自 9,163 个训练起始反应物。按模板的历史样本估计描述符变化中位数，以反应物性质之和加上变化量预测产物性质。
-3. 每轮提出 5,000 个组合，按预测 QED 保留 32 个未提名组合。VAE 反应解码器评估模板与两个反应物的联合对数概率，本地 Ising 求解器在包含预测值、先验、重复惩罚和数量约束的矩阵中选 6 个。实际构建产物后才计算真实 QED，保留所有结果。原方法每轮最多 5,000 次自由解码，成功 6 次即停止。两者轮数和每轮成功上限相同，候选计算成本和生成分布不同。
-4. [核验脚本](benchmarks/search/audit.py) 重放三个模式共 9,600 条记录，重算规范化 SMILES 与 QED，核对去重输出。结果仅代表软件中的结构与 QED 评分，不能据此判断实际合成成功率、药效或安全性。
+1. Use D’s best VAE weights and the factorization machine (FM) checkpoint from before the first solve. This avoids reusing feedback from the previous 100 rounds. The FM supplies the initial fragment latent and stays fixed. The formal results exclude a pilot with the final-round FM.
+2. Index reactant roles for 52 two-reactant templates from 19,080 training routes. Candidates draw from 9,163 training reactants. For each template, estimate the median change in descriptors from historical examples and add it to the sum of reactant descriptors to predict product properties.
+3. Propose 5,000 combinations per round. Keep the 32 highest predicted QED combinations that have yet to enter a shortlist. The VAE decoder scores the joint log probability of each template and reactant pair. A local Ising solver selects six using predicted scores, the prior, repetition penalties and a cardinality constraint. Compute actual QED after constructing each product and retain every result. The original method allowed up to 5,000 free decodes per round and stopped after six successes. Both methods share the round count and success cap, but candidate costs and generation distributions differ.
+4. The [audit script](benchmarks/search/audit.py) replayed 9,600 records across the three modes, recomputed canonical SMILES and QED, and verified the deduplicated output. These structural scores cannot establish laboratory feasibility, efficacy or safety.
 
-## API 与本地预算
+## Historical API and local search budgets
 
-早期提交 `5e753f3:bvae_im.py` 第 149–160 行调用 FixstarsClient，设置 timeout=1000。按 [Amplify v0 参数文档](https://amplify.fixstars.com/en/docs/amplify/v0/reference/generated/amplify.client.FixstarsClientParameters.html)，单位为毫秒，未指定 GPU 数时按一张处理。代码遍历返回解，但解码时将它们展平，无法确认逐个独立探索了多少解。较晚的 `legacy:mainstream.py` 第 96 行用 Gurobi。
+Lines 149–160 of `5e753f3:bvae_im.py` used FixstarsClient with `timeout=1000`. The [Amplify v0 parameter reference](https://amplify.fixstars.com/en/docs/amplify/v0/reference/generated/amplify.client.FixstarsClientParameters.html) specifies milliseconds and assumes one GPU by default. The old code iterated over returned solutions, then flattened them for decoding. The number of independently explored solutions is unknown. The later `legacy:mainstream.py` used Gurobi at line 96.
 
-[官方执行说明](https://amplify.fixstars.com/en/docs/amplify/v1/amplify_ae/advanced.html) 区分 GPU 执行时间、翻转尝试和采样次数。没有找到当年的服务端响应，未调用付费 API。无法从 1 秒反推实际翻转次数，也不能把本地尝试倍数当作相对云端的倍数。
+The [execution guide](https://amplify.fixstars.com/en/docs/amplify/v1/amplify_ae/advanced.html) distinguishes GPU execution time, attempted flips and samples. Historical server responses were unavailable. This study made no paid API calls. One second alone cannot tell us the historical flip count or establish a local-to-cloud search ratio.
 
-| 本地重启数 × 每次步数 | 单次尝试数 | 12 次测试的耗时中位数 |
+| Local restarts × steps per restart | Flip attempts per solve | Median time over 12 tests |
 |---|---:|---:|
-| 64 × 2,000 | 128,000 | 0.065 秒 |
-| 512 × 8,000 | 4,096,000 | 0.526 秒 |
-| 1,024 × 16,000 | 16,384,000 | 1.824 秒 |
+| 64 × 2,000 | 128,000 | 0.065 s |
+| 512 × 8,000 | 4,096,000 | 0.526 s |
+| 1,024 × 16,000 | 16,384,000 | 1.824 s |
 
-固定 A–D 四份 FM，每份三个种子，所有 12 组在三种预算下返回完全相同的 50 位解。这不证明全局最优，只说明测试范围内未从额外搜索中观察到收益。
+For each of four fixed FMs (A–D) and three seeds, all three budgets returned the same 50-bit solution. These 12 comparisons showed no benefit from extra search within the tested range. They do not prove global optimality.
 
-另用 D 完整重跑 100 轮。每轮在同一份当轮 FM 上分别求解，默认和 32 倍预算平均耗时 0.06535 和 0.53237 秒，使用后者继续解码与反馈。100 轮逐轮解完全一样，跨轮共有 60 种位串。最终 302 条产物文件与原始 D 逐字节一致，平均 QED 0.59459，最高 0.94457。预算测试未证明云端与本地等效。
+A separate 100-round replay of D solved each round’s FM twice. The default and 32× budgets averaged 0.06535 and 0.53237 seconds per solve. The larger budget supplied the solution for decoding and feedback. Both budgets agreed in all 100 rounds, with 60 distinct bit strings across rounds. The 302-product file matched D byte for byte, with mean QED 0.59459 and peak 0.94457. Local and cloud equivalence remains untested.
 
-## 复现和明细
+## Reproduction and data
 
-[运行命令](README.md#4-template-constrained-qed-search) · [10 个种子和对照指标](guided_metrics.csv) · [种子 1 的 600 次原始记录](benchmarks/search/official/guided/1/attempts.csv) · [种子 1 去重产物](benchmarks/search/official/guided/1/1_qed.txt) · [初始 FM](benchmarks/search/initial.pt) · [预算测试](benchmarks/search/solver.csv) · [逐轮配对记录](benchmarks/search/paired/paired.csv) · [深搜产物](benchmarks/search/paired/Results/1_qed.txt)
+[Commands](README.md#4-template-constrained-qed-search) · [Ten seeds and controls](guided_metrics.csv) · [All 600 attempts at seed 1](benchmarks/search/official/guided/1/attempts.csv) · [Unique products at seed 1](benchmarks/search/official/guided/1/1_qed.txt) · [Initial FM](benchmarks/search/initial.pt) · [Budget tests](benchmarks/search/solver.csv) · [Paired solves by round](benchmarks/search/paired/paired.csv) · [Extended search products](benchmarks/search/paired/Results/1_qed.txt)
 
-完整方案每个种子的 100 轮选择与解码约 7.2–7.6 秒，另需约 10 秒建立索引，复用已训练的 VAE 和初始 FM。旧版循环还包含重复训练 FM，二者不可直接作为同算法加速比。
+With a trained VAE and initial FM, indexing took about 10 seconds. Selection and decoding took about 7.2–7.6 seconds per seed for 100 rounds. The original loop also refitted the FM repeatedly, so these timings measure different workloads.

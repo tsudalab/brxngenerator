@@ -1,60 +1,60 @@
-# 加速版全量实验与 legacy 核验
+# Full accelerated run and legacy compatibility
 
-**情况 ③，采样有效率提高，优化平均 QED 未提高。** 与上次可运行的修复前 master 相比，新模型 100 次采样多得到 4 个有效产物，100 轮优化后平均 QED 低约 0.0054。最高分从 0.93648 提高到 0.94457，但 QED ≥ 0.9 的产物从 14 个降到 2 个。需要批量高分候选时，旧版 A 在这次对照中表现更好。原始 legacy 分支无法运行，原因见下文。
+**Case 3. Sampling validity improved while mean optimized QED declined.** Compared with the original master, the accelerated model returned four more valid products per 100 draws. After 100 optimization rounds, mean QED was about 0.0054 lower. Peak QED rose from 0.93648 to 0.94457, but the number of products scoring at least 0.9 fell from 14 to 2. A produced more high-scoring candidates in this comparison. The original legacy branch failed to start, as detailed below.
 
-## 四组结果
+## Results across four configurations
 
-| 指标 | A 修复前 master | B 仅修复推理 | C 修复重训 | D 加速重训 |
+| Metric | A Original master | B Inference fixes only | C Retrained with fixes | D Accelerated training |
 |---|---:|---:|---:|---:|
-| 采样有效路线 / 100 | 12 | 9 | 12 | 16 |
-| 采样唯一有效分子 | 12 | 9 | 12 | 16 |
-| 采样新颖分子 | 12 | 9 | 12 | 16 |
-| 采样平均 QED | 0.58371 | 0.56436 | 0.55675 | 0.67217 |
-| 优化产物记录数 | 436 | 315 | 321 | 302 |
-| 优化唯一有效分子 | 436 | 315 | 321 | 302 |
-| 优化新颖分子 | 432 | 290 | 314 | 289 |
-| 优化新颖率 | 99.08% | 92.06% | 97.82% | 95.70% |
-| 优化平均 QED | 0.59999 | 0.61404 | 0.59866 | 0.59459 |
-| 优化中位 QED | 0.64675 | 0.61813 | 0.59180 | 0.58264 |
-| 优化最高 QED | 0.93648 | 0.94610 | 0.92568 | 0.94457 |
-| 前 10 名平均 QED | 0.91520 | 0.90694 | 0.88229 | 0.88424 |
-| QED ≥ 0.8 的分子数 | 103 | 42 | 30 | 33 |
-| QED ≥ 0.9 的分子数 | 14 | 3 | 3 | 2 |
-| 100 轮优化耗时（秒） | 169.29 | 124.20 | 144.93 | 139.46 |
+| Valid sampled routes / 100 | 12 | 9 | 12 | 16 |
+| Unique sampled molecules | 12 | 9 | 12 | 16 |
+| Novel sampled molecules | 12 | 9 | 12 | 16 |
+| Mean sampled QED | 0.58371 | 0.56436 | 0.55675 | 0.67217 |
+| Optimization output records | 436 | 315 | 321 | 302 |
+| Unique optimized molecules | 436 | 315 | 321 | 302 |
+| Novel optimized molecules | 432 | 290 | 314 | 289 |
+| Novelty after optimization | 99.08% | 92.06% | 97.82% | 95.70% |
+| Mean optimized QED | 0.59999 | 0.61404 | 0.59866 | 0.59459 |
+| Median optimized QED | 0.64675 | 0.61813 | 0.59180 | 0.58264 |
+| Highest optimized QED | 0.93648 | 0.94610 | 0.92568 | 0.94457 |
+| Mean QED of top 10 | 0.91520 | 0.90694 | 0.88229 | 0.88424 |
+| Molecules with QED ≥ 0.8 | 103 | 42 | 30 | 33 |
+| Molecules with QED ≥ 0.9 | 14 | 3 | 3 | 2 |
+| Time for 100 optimization rounds (s) | 169.29 | 124.20 | 144.93 | 139.46 |
 
-与使用相同推理代码的 C 相比，D 产生的唯一分子少 19 个，平均 QED 降低约 0.0041，最高分提高约 0.0189。四组共 1,374 条优化记录，按原始产物重新计算的 QED 均与统一符号后的文件数值吻合。
+D produced 19 fewer unique molecules than C using the same inference code. Mean QED fell by about 0.0041 and peak QED rose by about 0.0189. Recomputing QED from all 1,374 product records reproduced the saved scores after correcting the sign convention.
 
-![四组逐轮产物与高分分子数量](validation_plots/fast_ising.svg)
+![Cumulative products and high-scoring molecules by round across four configurations](validation_plots/fast_ising.svg)
 
-D 有 94 轮增加了产物。前 50 轮累计 160 个唯一分子，没有达到 0.9 的分子。后 50 轮新增 142 个，其中 2 个达到 0.9。
+D added products in 94 rounds. The first 50 rounds yielded 160 unique molecules, all below 0.9. The next 50 added 142 unique molecules, two of which reached 0.9.
 
-## 耗时
+## Runtime
 
-D 的训练、采样、优化三条命令分别用时 149.67、124.95、247.32 秒，串行相加约 **8 分 42 秒**，包含各阶段重复的数据准备，不含跨机传输及人工间隔。训练在 double-rtx 单卡执行，采样与优化在本机 CPU 执行。表中优化循环只计 100 轮，排除加载和初始编码。
+D took 149.67 seconds for training, 124.95 seconds for sampling and 247.32 seconds for optimization. Together these commands took about **8 minutes 42 seconds**, including repeated data preparation and excluding transfers between machines and manual pauses. Training used one GPU on double-rtx. Sampling and optimization used the local CPU. The optimization times in the table cover only the 100 rounds, excluding loading and initial encoding.
 
-## 对照版本与可复现性
+## Configurations and reproducibility
 
-| 版本 | 权重与推理方式 | 本次处理 |
+| Version | Weights and inference | Work performed |
 |---|---|---|
-| legacy 分支 `deeeb1b` | 原始历史快照 | 单独检出代码并重试采样入口，启动失败 |
-| A 修复前 master `93f45b5` | 修复前权重、原先验和目标方向 | 重算上次输出 |
-| B 仅修复推理 | A 的权重、修复后的先验和目标方向 | 重算上次输出 |
-| C 修复重训 | 修复后常规训练的最佳权重、与 B 相同的推理 | 重算上次输出 |
-| D 加速重训 | 快速训练的最佳权重、与 C 相同的推理 | 使用刚完成的全量训练与采样，新增 100 轮本地优化 |
+| Legacy branch `deeeb1b` | Historical snapshot | Checked out separately. Sampling failed at startup. |
+| A Original master `93f45b5` | Original weights, prior and objective direction | Rescored previous outputs |
+| B Inference fixes only | A’s weights, corrected prior and objective direction | Rescored previous outputs |
+| C Retrained with fixes | Best weights from standard retraining, same inference as B | Rescored previous outputs |
+| D Accelerated training | Best accelerated checkpoint, same inference as C | Used the new full training and sampling run and added 100 local optimization rounds |
 
-### 为什么没有 legacy 的分数
+### Why legacy has no scores
 
-原始分支的 [采样入口](benchmarks/vae-speed/legacy-check/check.log) 和 [训练入口](benchmarks/review-1220/legacy/legacy.log) 均缺少 `brxngenerator.chemistry.utils`。分支内 `brxngenerator/models/models.py` 的 MPN 使用占位向量，反应解码返回占位反应树。即使修复导入也无法按原逻辑完成实验。
+The legacy [sampling entry point](benchmarks/vae-speed/legacy-check/check.log) and [training entry point](benchmarks/review-1220/legacy/legacy.log) both require the missing `brxngenerator.chemistry.utils` module. In `brxngenerator/models/models.py`, the MPN uses placeholder vectors and the reaction decoder returns a placeholder tree. Fixing imports alone would leave the experiment incomplete.
 
-用 PyTorch 只读取参数组 0 的权重，核对三个嵌入矩阵的行数。legacy 的片段、反应物、模板分别为 23、36、33，本次全量模型为 271、9,766、5,567。直接替换权重无法对齐词表。legacy 历史损失文件只有四段 5 轮记录，未保存可配对的全量采样和优化结果。因此这里将 A 作为可运行的旧版参照，legacy 指标记为不可用，不能把 A 的分数归给 legacy。
+Loading only the weights for parameter set 0 in PyTorch revealed 23 fragment, 36 reactant and 33 template embedding rows in legacy. The full model has 271, 9,766 and 5,567 respectively. The vocabularies are incompatible. The legacy loss file contains four five-epoch runs without matching full sampling and optimization results. A is the runnable historical reference. Legacy metrics remain unavailable.
 
-### 统一口径
+### Evaluation protocol
 
-- 训练参数组 0，种子 42，无 ECC。按原顺序切分 19,080 条训练路线与 1,000 条验证路线。D 使用第 98 轮权重（epoch 97）。两种训练版本的片段词表逐字节相同。
-- 本地 CPU 先验采样 100 次，种子 42，温度 0.4，每次最多尝试解码 50 次。有效路线表示返回了产物，尚未核验实验合成可行性。
-- 优化从模型编码的原始路线开始，独立于前面 100 次采样。使用本地 IsingMachine 模拟退火求解器、种子 1、100 轮，FM 最多 10,000 个 epoch，早停耐心 300。未使用 Gurobi。
-- 用 RDKit 规范化产物 SMILES，分组去重并重算正向 QED，统一旧文件的负号。新颖性参照训练集 19,074 个唯一分子。每个分子的评分只计一次。单次实验没有估计跨随机种子的波动，不能说明训练加速本身造成了质量变化。
+- Training used parameter set 0, seed 42 and no ECC. The original ordering gave 19,080 training routes and 1,000 validation routes. D used the 98th checkpoint (epoch 97). Both training versions had byte-identical fragment vocabularies.
+- Prior sampling used 100 local CPU draws with seed 42, temperature 0.4 and up to 50 decoding attempts per draw. A valid draw returned a product. Laboratory feasibility remains untested.
+- Optimization started from the original routes encoded by the model, independently of the 100 prior draws. The local IsingMachine simulated annealing solver ran for 100 rounds with seed 1. FM training allowed up to 10,000 epochs with patience 300. The runs did not use Gurobi.
+- RDKit canonicalized product SMILES and recomputed positive QED after deduplication within each group, correcting the historical sign convention. Each molecule counted once. Novelty used the 19,074 unique training molecules as its reference. A single run cannot estimate variation across seeds or establish that training acceleration caused the observed differences.
 
-## 原始记录
+## Records
 
-[四组指标](fast_experiment_metrics.csv) · [逐轮数据](fast_experiment_rounds.csv) · [逐分子评分](benchmarks/vae-speed/scored.csv) · [新版本优化路线](benchmarks/vae-speed/opt/Results/1_qed.txt) · [优化日志](benchmarks/vae-speed/opt/opt.log) · [采样明细](vae_sample_metrics.csv) · [训练与采样报告](VAE_SPEED_REPORT.md) · [上次实验](EXPERIMENT_REPORT.md)
+[Four-way metrics](fast_experiment_metrics.csv) · [Per-round data](fast_experiment_rounds.csv) · [Molecular scores](benchmarks/vae-speed/scored.csv) · [Optimized routes from D](benchmarks/vae-speed/opt/Results/1_qed.txt) · [Optimization log](benchmarks/vae-speed/opt/opt.log) · [Sampling details](vae_sample_metrics.csv) · [Training and sampling report](VAE_SPEED_REPORT.md) · [Earlier experiment](EXPERIMENT_REPORT.md)

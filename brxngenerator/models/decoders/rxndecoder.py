@@ -380,7 +380,7 @@ class RXNDecoder(nn.Module):
 		product_id = template_node.parents[0].id
 		for n in range(n_reactants):
 			if n == 0:
-				cpu_data = template_node.template_type.cpu()  # 显式移动到 CPU
+				cpu_data = template_node.template_type.cpu()  # Move the template ID to CPU.
 				temp_id = long_var(cpu_data)
 				# temp_id = long_var(template_node.template_type)
 				pre_xs = self.template_embedding(temp_id)
@@ -458,7 +458,7 @@ class RXNDecoder(nn.Module):
 				n_reactants = self.templateDic.get_n_reacts(template_type.item())
 				for n in range(n_reactants):
 					if n==0:
-						cpu_data = template_node.template_type.cpu()  # 显式移动到 CPU
+						cpu_data = template_node.template_type.cpu()  # Move the template ID to CPU.
 						temp_id = long_var(cpu_data)
 						# temp_id = long_var(template_node.template_type)
 						pre_xs = self.template_embedding(temp_id)

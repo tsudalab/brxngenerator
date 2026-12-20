@@ -96,7 +96,7 @@ class FTDecoder(nn.Module):
 					sort_wid = torch.multinomial(pred_score, 5)
 					sort_wid=sort_wid[0,:]
 					# sort_wid = sort_wid.numpy()
-					sort_wid = sort_wid.cpu().numpy()  # 正确：先移动至 CPU
+					sort_wid = sort_wid.cpu().numpy()  # Move to CPU before converting to NumPy.
 				else:
 					_, sort_wid = torch.sort(pred_score, dim=1, descending=True)
 					sort_wid = sort_wid[0,:].numpy()

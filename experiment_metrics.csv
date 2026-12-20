@@ -1,14 +1,14 @@
-﻿指标,A 修复前,B 仅修复推理,C 修复并重训
-采样有效路线 / 100,12,9,12
-采样唯一有效分子,12,9,12
-采样新颖分子,12,9,12
-优化唯一有效分子,436,315,321
-优化新颖分子,432,290,314
-优化新颖率,99.08%,92.06%,97.82%
-优化平均 QED,0.59999,0.61404,0.59866
-优化中位 QED,0.64675,0.61813,0.59180
-优化最高 QED,0.93648,0.94610,0.92568
-前 10 名平均 QED,0.91520,0.90694,0.88229
-QED ≥ 0.8 的分子数,103,42,30
-QED ≥ 0.9 的分子数,14,3,3
-100 轮优化耗时（秒）,169.29,124.20,144.93
+﻿Metric,A Original master,B Inference fixes only,C Retrained with fixes
+Valid sampled routes / 100,12,9,12
+Unique sampled molecules,12,9,12
+Novel sampled molecules,12,9,12
+Unique optimized molecules,436,315,321
+Novel optimized molecules,432,290,314
+Novelty after optimization,99.08%,92.06%,97.82%
+Mean optimized QED,0.59999,0.61404,0.59866
+Median optimized QED,0.64675,0.61813,0.59180
+Highest optimized QED,0.93648,0.94610,0.92568
+Mean QED of top 10,0.91520,0.90694,0.88229
+Molecules with QED ≥ 0.8,103,42,30
+Molecules with QED ≥ 0.9,14,3,3
+Time for 100 optimization rounds (s),169.29,124.20,144.93

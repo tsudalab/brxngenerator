@@ -231,10 +231,10 @@ class bFTRXNVAE(nn.Module):
 	# 	return -torch.log(-torch.log(U + eps) + eps)
  
 	def gumbel_sample(self, shape):
-		# 直接在目标设备上生成噪声，避免跨设备传输
-		device = next(self.parameters()).device  # 获取模型当前设备
-		u = torch.rand(shape, device=device)  # 在 GPU 上生成均匀分布
-		gumbel = -torch.log(-torch.log(u + 1e-20) + 1e-20)  # Gumbel 噪声
+		# Generate noise on the model device to avoid cross-device transfers.
+		device = next(self.parameters()).device  # Current model device
+		u = torch.rand(shape, device=device)  # Uniform samples
+		gumbel = -torch.log(-torch.log(u + 1e-20) + 1e-20)  # Gumbel noise
 		return gumbel
 
 	def forward(self, ftrxn_tree_batch, beta, a = 1.0, b = 1.0, epsilon_std=0.1, temp=0.8):
